@@ -212,6 +212,8 @@ Depois siga **`docs/VALIDATION.md`**, em checklist: sensor de virar o celular, s
 
 ## 9. RevenueCat: Pro e moedas (opcional)
 
+> **Assinatura desligada por enquanto (dezembro de 2026).** O app vende só as compras avulsas: pacotes de moedas (`coins_<número>`, consumíveis) e `remove_ads` (não consumível). **Não crie nem envie para revisão** os produtos `monthly`, `yearly` e `lifetime`, nem o paywall: o código do Pro está comentado para voltar depois. Os passos abaixo que falam do Pro valem para quando a assinatura voltar.
+
 O SDK (`react-native-purchases` e `react-native-purchases-ui`) já está no app. Sem chave, tudo fica desligado e o app segue normal.
 
 **O que o código já faz**
