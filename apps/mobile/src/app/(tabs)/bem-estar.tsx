@@ -8,6 +8,8 @@ import { GoalPicker } from '@/components/GoalPicker';
 import { MissionsCard } from '@/components/MissionsCard';
 import { MonthCalendar } from '@/components/MonthCalendar';
 import { UsageCard } from '@/components/UsageCard';
+import { OfflineLogCard } from '@/components/OfflineLogCard';
+import { offlineDays } from '@/lib/offline';
 import { useApp } from '@/store/useApp';
 import {
   afterMissInsight, balanceScore, dayKey, fullCupsAverage, hourly, lastDays, longestSession, moodSummary, streak, triggerCounts, weekTotals,
@@ -88,10 +90,15 @@ export default function BemEstar() {
   const [tab, setTab] = useState<Tab>('resumo');
   const goal = settings.goalMin;
 
-  const empty = sessions.length === 0;
+  // Nos números de tempo offline entram os copos e o tempo com o celular guardado (lib/offline.ts). Meta, sequência e equilíbrio seguem só pelos copos.
+  const offlineLog = useApp((s) => s.offlineLog);
+  const offline = offlineDays(sessions, offlineLog, { sleepMin: settings.sleepMin, includeAuto: settings.autoOffline }, 14, now);
+  const offlineMin = offline.slice(7).reduce((a, d) => a + d.totalMin, 0);
+  const offlineDelta = offlineMin - offline.slice(0, 7).reduce((a, d) => a + d.totalMin, 0);
+  const week = lastDays(sessions, 7).map((d, i) => ({ ...d, minutes: offline[7 + i].totalMin }));
+  const empty = sessions.length === 0 && Object.keys(offlineLog).length === 0;
   const score = balanceScore(sessions, goal);
   const wk = weekTotals(sessions);
-  const week = lastDays(sessions, 7);
   const fullAvg = fullCupsAverage(sessions, 30, now);
   const days = streak(sessions);
   const best = longestSession(sessions, now - 7 * 86_400_000);
@@ -179,7 +186,7 @@ export default function BemEstar() {
           </Txt>
 
           <View style={{ flexDirection: 'row', gap: 8 }}>
-            <Kpi label={t('wb.kpiOffline')} value={minutesLabel(wk.minutes)} note={t('wb.vsPrev', { sign: wk.deltaMinutes >= 0 ? '+' : '−', time: minutesLabel(Math.abs(wk.deltaMinutes)) })} good={wk.deltaMinutes >= 0} />
+            <Kpi label={t('wb.kpiOffline')} value={minutesLabel(offlineMin)} note={t('wb.vsPrev', { sign: offlineDelta >= 0 ? '+' : '−', time: minutesLabel(Math.abs(offlineDelta)) })} good={offlineDelta >= 0} />
             <Kpi label={t('wb.kpiBest')} value={best ? minutesLabel(best.elapsedMs / 60_000) : '—'} note={best ? formatDateShort(lang, best.startedAt) : undefined} />
           </View>
           <View style={{ flexDirection: 'row', gap: 8 }}>
@@ -189,6 +196,8 @@ export default function BemEstar() {
           <View style={{ flexDirection: 'row', gap: 8 }}>
             <Kpi label={t('wb.kpiFullAvg')} value={dec(fullAvg.perDay)} note={t('wb.fullAvgNote', { n: fullAvg.span, a: dec(fullAvg.perActiveDay) })} good={fullAvg.perDay >= 1} />
           </View>
+
+          <OfflineLogCard />
 
           <UsageCard />
 

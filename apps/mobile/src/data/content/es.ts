@@ -2,6 +2,114 @@ import type { Content } from './types';
 
 // Las frases son traducciones libres hechas para la app. Consulta la obra original para citar.
 export const es: Content = {
+  "help": [
+    {
+      "id": "cup",
+      "title": "La taza",
+      "body": [
+        "Elige la cafetera en Inicio y toca Empezar, o pon el móvil boca abajo.",
+        "La taza se llena mientras estás lejos. Cuenta por el reloj, así que sigue bien con la pantalla apagada.",
+        "Coger el móvil termina la taza. ¿Paraste antes? Te llevas lo que se llenó. Menos de 30 segundos no cuenta.",
+        "Si al voltear no empieza la taza, calibra el sensor en Ajustes."
+      ]
+    },
+    {
+      "id": "offline",
+      "title": "El móvil guardado también cuenta",
+      "body": [
+        "Con el acceso de uso (en iPhone, Tiempo en pantalla), el tiempo con la pantalla bloqueada se vuelve tiempo offline solo. No hace falta abrir la app ni empezar una taza.",
+        "Mirar la hora o una notificación en la pantalla de bloqueo no lo rompe: solo cuenta como uso el tiempo desbloqueado.",
+        "Solo queda fuera tu sueño mínimo (6 h por defecto; cámbialo en Ajustes, de 4 a 9 h). El tiempo de las tazas no cuenta dos veces.",
+        "Ese tiempo aparece en Inicio, en el registro de Bienestar y en el ranking semanal. La meta, la racha y el equilibrio siguen contando solo las tazas.",
+        "En iPhone el tiempo de pantalla es una estimación de 15 en 15 minutos y no hay conteo de desbloqueos."
+      ]
+    },
+    {
+      "id": "coins",
+      "title": "Monedas y tienda",
+      "body": [
+        "En la taza, cada minuto es 1 moneda. Cafetera, taza y paquete de café pueden subir la ganancia.",
+        "Por el móvil guardado: 1 moneda cada 10 minutos después del sueño mínimo, sin tope diario. Cada día se paga al día siguiente.",
+        "Las misiones, la práctica del día y los artículos también dan monedas. Compran cafeteras, tazas y cafés en la Guía.",
+        "Los check-ins en días seguidos y el tiempo offline dan descuento en las cafeteras."
+      ]
+    },
+    {
+      "id": "notices",
+      "title": "Avisos",
+      "body": [
+        "En Ajustes activas la frase de la mañana, el recordatorio del check-in y el resumen del día a las 20 h.",
+        "En Android hay además un aviso a los 100 desbloqueos y una taza fija que muestra su nivel.",
+        "Los me gusta y comentarios llegan sin decir quién fue.",
+        "Con la app cerrada el sistema decide cuándo actualizar, así que un aviso puede tardar. En iPhone puede tardar más."
+      ]
+    },
+    {
+      "id": "community",
+      "title": "Comunidad y ranking",
+      "body": [
+        "Elige un apodo, busca amigos por apodo y acepta las solicitudes.",
+        "Publicaciones, fotos, me gusta y comentarios solo los ven tú y tus amigos.",
+        "El ranking suma el tiempo offline desde el lunes y se envía solo. Entre amigos aparece siempre; en el general solo si lo activas.",
+        "En el ranking el descuento de sueño nunca baja de 6 h. Puedes desactivar el tiempo automático en Ajustes."
+      ]
+    },
+    {
+      "id": "wellbeing",
+      "title": "Bienestar",
+      "body": [
+        "Resumen trae las misiones, la meta, el registro offline y el uso del móvil.",
+        "El equilibrio va de 0 a 100: la mitad es la meta diaria, 30% tazas terminadas y 20% la racha.",
+        "Un día entra en la racha con al menos 10 minutos en tazas.",
+        "En Patrones ves tus mejores horas, qué interrumpe tus tazas, ánimo y energía."
+      ]
+    },
+    {
+      "id": "pomodoro",
+      "title": "Pomodoro",
+      "body": [
+        "En Inicio, cambia al modo Pomodoro: 25 minutos de foco y 5 de pausa, con una pausa larga cada 4 focos.",
+        "Los tiempos se ajustan en Ajustes."
+      ]
+    },
+    {
+      "id": "latte",
+      "title": "Latte art",
+      "body": [
+        "En Aprender lees los pasos de la leche, el vertido y cada diseño.",
+        "En el simulador el dedo es el pico de la jarra: quieto, el charco crece; rápido, el trazo se afina.",
+        "Cada taza admite un solo vertido. Termina con un tirón rápido que cruce el diseño.",
+        "El sonido se puede apagar en el propio simulador."
+      ]
+    },
+    {
+      "id": "widgets",
+      "title": "Widgets",
+      "body": [
+        "Hay cinco widgets: frase del día, taza en curso, racha y monedas, meta de hoy y misiones.",
+        "En Android, mantén pulsado un hueco de la pantalla de inicio y elige Widgets. En iPhone, mantén pulsada la pantalla, toca Editar y luego Añadir widget."
+      ]
+    },
+    {
+      "id": "tips",
+      "title": "Consejos",
+      "body": [
+        "Empieza con una taza corta a una hora fija, como justo después de comer.",
+        "Deja el móvil en otra habitación: boca abajo ayuda, lejos ayuda más.",
+        "¿Lo cogiste antes de tiempo? Anota por qué. Los patrones muestran lo que más te arrastra.",
+        "La primera hora del día sin pantalla vale oro, y ahora cuenta sola."
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "Tus datos",
+      "body": [
+        "Pantalla, desbloqueos y horarios se quedan en el aparato. La app no sabe qué apps usas.",
+        "A la comunidad solo va el total semanal de tiempo offline y de tazas.",
+        "La política completa y el borrado de la cuenta están en Ajustes."
+      ]
+    }
+  ],
   creator: {
     title: 'Por qué existe esta app',
     byline: 'André Luis Teixeira, quien construyó Flip & Brew',

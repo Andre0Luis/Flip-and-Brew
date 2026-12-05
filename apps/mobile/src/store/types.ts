@@ -65,6 +65,20 @@ export type Settings = {
   passiveCoins: boolean;
   /** sono mínimo descontado todo dia do tempo bloqueado, em minutos (limites em lib/passive.ts) */
   sleepMin: number;
+  /** o tempo com a tela bloqueada conta como offline nos registros (lib/offline.ts), com o acesso ao uso */
+  autoOffline: boolean;
+  /** o total automático da semana também vai para o ranking */
+  rankAuto: boolean;
+  /** aviso ao chegar a 100 desbloqueios no dia (só Android) */
+  notifyUnlocks: boolean;
+  /** resumo do dia às 20h */
+  notifyReport: boolean;
+  /** aviso de curtida ou comentário novo, sem dizer de quem */
+  notifyCommunity: boolean;
+  /** aviso fixo na barra com o nível do copo (só Android) */
+  cupNotification: boolean;
+  /** sons no simulador de latte art */
+  latteSound: boolean;
   /** modo do botão de começar no Início: café (tempo da cafeteira) ou pomodoro (25 min de foco) */
   focusMode: 'coffee' | 'pomodoro';
   /** tempos do Pomodoro, ajustáveis em Ajustes */

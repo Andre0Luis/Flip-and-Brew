@@ -4,7 +4,7 @@ import { Button, Card, Txt } from '@/components/ui';
 import { useI18n } from '@/i18n';
 import { useSystemUsage } from '@/hooks/useSystemUsage';
 import { minutesLabel } from '@/lib/format';
-import { PASSIVE_MAX_COINS_PER_DAY, PASSIVE_MIN_PER_COIN, SLEEP_LIMITS, eligibleMin, normalizeSleep, passiveCoins } from '@/lib/passive';
+import { PASSIVE_MIN_PER_COIN, SLEEP_LIMITS, eligibleMin, normalizeSleep, passiveCoins } from '@/lib/passive';
 import { todayStats } from '@/lib/stats';
 import { summarizeUsage } from '@/lib/usage';
 import { useApp } from '@/store/useApp';
@@ -30,7 +30,7 @@ export function PassiveSettings() {
     <Card style={{ gap: 12 }}>
       <Txt v="title">{t('passive.title')}</Txt>
       <Txt v="small" color="muted">
-        {t('passive.hint', { n: PASSIVE_MIN_PER_COIN, max: PASSIVE_MAX_COINS_PER_DAY })}
+        {t('passive.hint', { n: PASSIVE_MIN_PER_COIN })}
       </Txt>
       {!usage.permitted ? (
         <>

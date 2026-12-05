@@ -2,6 +2,114 @@ import type { Content } from './types';
 
 // Quotes are free translations made for the app. Check the original work before citing.
 export const en: Content = {
+  "help": [
+    {
+      "id": "cup",
+      "title": "The cup",
+      "body": [
+        "Pick a brewer on Home and tap Start, or flip the phone face down.",
+        "The cup fills while you stay away. It counts by the clock, so it stays right with the screen off.",
+        "Picking the phone up ends the cup. Stopped early? You keep what filled. Under 30 seconds does not count.",
+        "If flipping does not start a cup, calibrate the sensor in Settings."
+      ]
+    },
+    {
+      "id": "offline",
+      "title": "A phone left alone counts too",
+      "body": [
+        "With usage access (on iPhone, Screen Time), locked-screen time becomes offline time on its own. No need to open the app or start a cup.",
+        "Checking the time or a notification on the lock screen does not break it: only unlocked time counts as use.",
+        "Only your minimum sleep is left out (6 h by default; change it in Settings, 4 to 9 h). Cup time is not counted twice.",
+        "This time shows on Home, in the Wellbeing log and in the weekly ranking. Goal, streak and balance still count cups only.",
+        "On iPhone, screen time is an estimate in 15 minute steps and there is no unlock count."
+      ]
+    },
+    {
+      "id": "coins",
+      "title": "Coins and shop",
+      "body": [
+        "In a cup, every minute is 1 coin. Brewer, cup and coffee pack can raise the gain.",
+        "For a phone left alone: 1 coin every 10 minutes after your minimum sleep, with no daily cap. Each day is paid the next day.",
+        "Missions, the daily practice and articles earn too. Coins buy brewers, cups and coffees in the Guide.",
+        "Check-ins on consecutive days and offline time give discounts on brewers."
+      ]
+    },
+    {
+      "id": "notices",
+      "title": "Notices",
+      "body": [
+        "In Settings you can turn on the morning quote, the check-in reminder and the daily summary at 8 pm.",
+        "Android also has a notice at 100 unlocks and a pinned cup showing its level.",
+        "Likes and comments arrive without saying who it was.",
+        "With the app closed the system decides when to update, so a notice may be late. On iPhone it can take longer."
+      ]
+    },
+    {
+      "id": "community",
+      "title": "Community and ranking",
+      "body": [
+        "Choose a handle, find friends by handle and accept requests.",
+        "Posts, photos, likes and comments are only visible to you and your friends.",
+        "The ranking adds up offline time since Monday and is sent on its own. Among friends it always shows; globally only if you turn it on.",
+        "In the ranking the sleep discount is never under 6 h. You can turn off automatic time in Settings."
+      ]
+    },
+    {
+      "id": "wellbeing",
+      "title": "Wellbeing",
+      "body": [
+        "Summary brings missions, your goal, the offline log and phone usage.",
+        "Balance goes from 0 to 100: half is the daily goal, 30% finished cups and 20% streak.",
+        "A day joins the streak with at least 10 minutes in cups.",
+        "Patterns shows your strongest hours, what interrupts your cups, mood and energy."
+      ]
+    },
+    {
+      "id": "pomodoro",
+      "title": "Pomodoro",
+      "body": [
+        "On Home, switch to Pomodoro mode: 25 minutes of focus and a 5 minute break, with a long break every 4 rounds.",
+        "Times can be changed in Settings."
+      ]
+    },
+    {
+      "id": "latte",
+      "title": "Latte art",
+      "body": [
+        "In Learn you can read the steps for the milk, the pour and each design.",
+        "In the simulator your finger is the pitcher spout: hold still and the pool grows; move fast and the line thins.",
+        "Each cup takes a single pour. Finish with a quick pull through the design.",
+        "Sound can be turned off in the simulator itself."
+      ]
+    },
+    {
+      "id": "widgets",
+      "title": "Widgets",
+      "body": [
+        "There are five widgets: daily quote, current cup, streak and coins, today’s goal and missions.",
+        "On Android, hold an empty spot on the home screen and choose Widgets. On iPhone, hold the screen, tap Edit and then Add widget."
+      ]
+    },
+    {
+      "id": "tips",
+      "title": "Tips",
+      "body": [
+        "Start with a short cup at a fixed time, such as right after lunch.",
+        "Leave the phone in another room: face down helps, far away helps more.",
+        "Picked it up early? Note why. Patterns show what pulls you the most.",
+        "The first hour of the day without a screen is gold, and now it counts on its own."
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "Your data",
+      "body": [
+        "Screen time, unlocks and hours stay on the device. The app does not know which apps you use.",
+        "Only your weekly total of offline time and cups goes to the community.",
+        "The full policy and account deletion are in Settings."
+      ]
+    }
+  ],
   creator: {
     title: 'Why this app exists',
     byline: 'André Luis Teixeira, who built Flip & Brew',

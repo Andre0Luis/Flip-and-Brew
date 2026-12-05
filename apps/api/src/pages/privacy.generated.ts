@@ -14,7 +14,7 @@ export const privacy: Record<PageLang, Page> = {
       {
         "title": "Acesso ao uso e Tempo de Uso (opcional)",
         "body": [
-          "Se você permitir, o app lê do Android quantas vezes o celular foi desbloqueado e por quanto tempo a tela ficou ligada. No iPhone, com a autorização do Tempo de Uso, o app recebe só uma estimativa do tempo de tela de cada dia, de 15 em 15 minutos, que uma extensão do próprio app grava no aparelho. Esses números ficam no aparelho e não mostram quais apps você usa. Com eles o app calcula, no próprio aparelho, as moedas pelo tempo com a tela bloqueada. Você pode revogar a permissão a qualquer momento nas configurações do Android ou, no iPhone, em Ajustes › Tempo de Uso."
+          "Se você permitir, o app lê do Android quando a tela ligou, apagou, foi bloqueada e desbloqueada, para saber quantas vezes o celular foi desbloqueado e por quanto tempo foi usado. No iPhone, com a autorização do Tempo de Uso, o app recebe só uma estimativa do tempo de tela de cada dia, de 15 em 15 minutos, que uma extensão do próprio app grava no aparelho. Esses detalhes ficam no aparelho e não mostram quais apps você usa. Com eles o app calcula, no próprio aparelho, o tempo offline e as moedas. Se você usa a Comunidade e deixa ligada a opção de somar o tempo automático no ranking, só o total de minutos offline da semana é enviado ao servidor, nunca o tempo de tela, os desbloqueios ou os horários. Você pode desligar essa opção em Ajustes e revogar a permissão a qualquer momento nas configurações do Android ou, no iPhone, em Ajustes › Tempo de Uso."
         ]
       },
       {
@@ -26,7 +26,7 @@ export const privacy: Record<PageLang, Page> = {
       {
         "title": "Notificações (opcional)",
         "body": [
-          "Os avisos (copo pronto, frase do dia de manhã e lembrete do check-in) são notificações locais, criadas no próprio aparelho, sem passar por servidor. Cada um liga e desliga em Ajustes."
+          "Os avisos (copo pronto, frase da manhã, lembrete do check-in, resumo do dia, alerta de 100 desbloqueios, copo fixo na barra e novidades da comunidade) são criados no próprio aparelho. Para os da comunidade, o app consulta o nosso servidor de tempos em tempos e o aviso não diz quem curtiu ou comentou. Cada um liga e desliga em Ajustes."
         ]
       },
       {
@@ -62,7 +62,7 @@ export const privacy: Record<PageLang, Page> = {
       {
         "title": "Comunidade, fotos e ranking",
         "body": [
-          "Na Comunidade você escolhe um apelido, adiciona amigos e publica posts com título, legenda e até 3 fotos. As fotos são reduzidas e compactadas no seu aparelho antes do envio e ficam num armazenamento privado: só você e os seus amigos as veem, por links que vencem em uma hora. Você pode apagar os seus posts e comentários quando quiser. O ranking da semana usa o seu tempo offline e o número de copos da semana; entre amigos ele aparece sempre, e no ranking geral só se você ligar essa opção. Você pode bloquear alguém, e quem você bloqueia deixa de ver o que você publica."
+          "Na Comunidade você escolhe um apelido, adiciona amigos e publica posts com título, legenda e até 3 fotos. As fotos são reduzidas e compactadas no seu aparelho antes do envio e ficam num armazenamento privado: só você e os seus amigos as veem, por links que vencem em uma hora. Você pode apagar os seus posts e comentários quando quiser. O ranking da semana usa o seu tempo offline (os copos e, se você deixar, o tempo com o celular guardado) e o número de copos da semana; entre amigos ele aparece sempre, e no ranking geral só se você ligar essa opção. Você pode bloquear alguém, e quem você bloqueia deixa de ver o que você publica."
         ]
       },
       {
@@ -85,7 +85,7 @@ export const privacy: Record<PageLang, Page> = {
       {
         "title": "Usage access and Screen Time (optional)",
         "body": [
-          "If you allow it, the app reads from Android how many times the phone was unlocked and how long the screen was on. On iPhone, with Screen Time access, the app only gets an estimate of each day's screen time, in 15-minute steps, which an extension of the app itself saves on the device. These numbers stay on the device and do not show which apps you use. The app uses them, on the device itself, to work out coins for the time the screen stayed locked. You can revoke the permission at any time in Android settings or, on iPhone, in Settings › Screen Time."
+          "If you allow it, the app reads from Android when the screen turned on, turned off, locked and unlocked, to know how many times the phone was unlocked and for how long it was used. On iPhone, with Screen Time permission, the app only gets an estimate of each day’s screen time, in 15 minute steps, written on the device by the app’s own extension. These details stay on the device and do not show which apps you use. With them the app calculates offline time and coins on the device. If you use the Community and keep the option to add automatic time to the ranking, only your weekly total of offline minutes is sent to the server, never screen time, unlocks or hours. You can turn this off in Settings and revoke the permission at any time in Android settings or, on iPhone, in Settings › Screen Time."
         ]
       },
       {
@@ -97,7 +97,7 @@ export const privacy: Record<PageLang, Page> = {
       {
         "title": "Notifications (optional)",
         "body": [
-          "The notices (cup ready, quote of the day in the morning and check-in reminder) are local notifications created on the device itself, without going through a server. You turn each one on or off in Settings."
+          "Notices (cup ready, morning quote, check-in reminder, daily summary, 100 unlocks, pinned cup and community news) are created on the device. For community ones the app checks our server from time to time, and the notice never says who liked or commented. Each one can be turned on or off in Settings."
         ]
       },
       {
@@ -133,7 +133,7 @@ export const privacy: Record<PageLang, Page> = {
       {
         "title": "Community, photos and ranking",
         "body": [
-          "In Community you choose a handle, add friends and publish posts with a title, caption and up to 3 photos. Photos are resized and compressed on your device before upload and are kept in private storage: only you and your friends see them, through links that expire after an hour. You can delete your posts and comments at any time. The weekly ranking uses your offline time and the number of cups for the week; among friends it always shows, and in the global ranking only if you turn that option on. You can block someone, and people you block can no longer see what you publish."
+          "In Community you choose a handle, add friends and publish posts with a title, caption and up to 3 photos. Photos are resized and compressed on your device before upload and are kept in private storage: only you and your friends see them, through links that expire after an hour. You can delete your posts and comments at any time. The weekly ranking uses your offline time (cups and, if you allow it, time with the phone left alone) and the number of cups for the week; among friends it always shows, and in the global ranking only if you turn that option on. You can block someone, and people you block can no longer see what you publish."
         ]
       },
       {
@@ -156,7 +156,7 @@ export const privacy: Record<PageLang, Page> = {
       {
         "title": "Acceso al uso y Tiempo de uso (opcional)",
         "body": [
-          "Si lo permites, la app lee de Android cuántas veces se desbloqueó el móvil y cuánto tiempo estuvo encendida la pantalla. En el iPhone, con la autorización de Tiempo de uso, la app solo recibe una estimación del tiempo de pantalla de cada día, de 15 en 15 minutos, que una extensión de la propia app guarda en el dispositivo. Esos números se quedan en el dispositivo y no muestran qué apps usas. Con ellos la app calcula, en el propio dispositivo, las monedas por el tiempo con la pantalla bloqueada. Puedes revocar el permiso en cualquier momento en los ajustes de Android o, en el iPhone, en Ajustes › Tiempo de uso."
+          "Si lo permites, la app lee de Android cuándo la pantalla se encendió, se apagó, se bloqueó y se desbloqueó, para saber cuántas veces se desbloqueó el móvil y cuánto tiempo se usó. En iPhone, con el permiso de Tiempo en pantalla, la app recibe solo una estimación del tiempo de pantalla de cada día, de 15 en 15 minutos, que una extensión de la propia app guarda en el aparato. Esos detalles se quedan en el aparato y no muestran qué apps usas. Con ellos la app calcula en el aparato el tiempo offline y las monedas. Si usas la Comunidad y dejas activada la opción de sumar el tiempo automático al ranking, solo se envía al servidor el total de minutos offline de la semana, nunca el tiempo de pantalla, los desbloqueos ni los horarios. Puedes desactivarlo en Ajustes y revocar el permiso cuando quieras en los ajustes de Android o, en iPhone, en Ajustes › Tiempo en pantalla."
         ]
       },
       {
@@ -168,7 +168,7 @@ export const privacy: Record<PageLang, Page> = {
       {
         "title": "Notificaciones (opcional)",
         "body": [
-          "Los avisos (taza lista, frase del día por la mañana y recordatorio del check-in) son notificaciones locales, creadas en el propio dispositivo, sin pasar por un servidor. Activas o desactivas cada uno en Ajustes."
+          "Los avisos (taza lista, frase de la mañana, recordatorio del check-in, resumen del día, 100 desbloqueos, taza fija y novedades de la comunidad) se crean en el aparato. Para los de la comunidad, la app consulta nuestro servidor cada cierto tiempo y el aviso nunca dice quién dio me gusta o comentó. Cada uno se activa o desactiva en Ajustes."
         ]
       },
       {
@@ -204,7 +204,7 @@ export const privacy: Record<PageLang, Page> = {
       {
         "title": "Comunidad, fotos y ranking",
         "body": [
-          "En la Comunidad eliges un apodo, añades amigos y publicas entradas con título, descripción y hasta 3 fotos. Las fotos se reducen y comprimen en tu dispositivo antes de enviarlas y se guardan en un almacenamiento privado: solo tú y tus amigos las ven, mediante enlaces que caducan en una hora. Puedes borrar tus publicaciones y comentarios cuando quieras. El ranking semanal usa tu tiempo sin móvil y el número de vasos de la semana; entre amigos aparece siempre, y en el ranking general solo si activas esa opción. Puedes bloquear a alguien, y quien bloqueas deja de ver lo que publicas."
+          "En la Comunidad eliges un apodo, añades amigos y publicas entradas con título, descripción y hasta 3 fotos. Las fotos se reducen y comprimen en tu dispositivo antes de enviarlas y se guardan en un almacenamiento privado: solo tú y tus amigos las ven, mediante enlaces que caducan en una hora. Puedes borrar tus publicaciones y comentarios cuando quieras. El ranking semanal usa tu tiempo sin móvil (las tazas y, si lo permites, el tiempo con el móvil guardado) y el número de vasos de la semana; entre amigos aparece siempre, y en el ranking general solo si activas esa opción. Puedes bloquear a alguien, y quien bloqueas deja de ver lo que publicas."
         ]
       },
       {

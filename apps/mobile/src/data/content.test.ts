@@ -79,3 +79,11 @@ test('as lições de latte art existem e têm os mesmos passos nos três idiomas
     }
   }
 });
+
+test('a ajuda tem os mesmos assuntos e o mesmo número de linhas nos três idiomas', () => {
+  const shape = (l: (typeof LANGS)[number]) => CONTENT[l].help.map((h) => `${h.id}:${h.body.length}`);
+  for (const l of LANGS) {
+    assert.deepEqual(shape(l), shape('pt'), l);
+    for (const h of CONTENT[l].help) assert.ok(filled(h.title) && h.body.every(filled), `${l}:${h.id}`);
+  }
+});

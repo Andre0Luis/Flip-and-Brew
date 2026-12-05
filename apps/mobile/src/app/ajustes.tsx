@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { Switch, View } from 'react-native';
+import { View } from 'react-native';
 import Constants from 'expo-constants';
 import { useRouter } from 'expo-router';
-import { Button, Card, Screen, Segmented, Txt } from '@/components/ui';
+import { Button, Card, Screen, Segmented, SwitchRow, Txt } from '@/components/ui';
 import { useApp } from '@/store/useApp';
 import { useCalibrate } from '@/engine/useCalibrate';
 import { ensureNotificationPermission } from '@/lib/notifications';
@@ -10,6 +10,7 @@ import { cloudAvailable } from '@/lib/cloud';
 import { useTestTools } from '@/lib/admin';
 import { GoalPicker } from '@/components/GoalPicker';
 import { PassiveSettings } from '@/components/PassiveSettings';
+import { OfflineSettings } from '@/components/OfflineSettings';
 import { useAuth } from '@/store/useAuth';
 import { usePro } from '@/store/usePro';
 import { SUBSCRIPTIONS_ENABLED } from '@/lib/proRules';
@@ -18,7 +19,6 @@ import { adsEnabled } from '@/lib/ads';
 import { presentCustomerCenter, presentPaywall, purchasesConfigured } from '@/lib/purchases';
 import type { Language, ThemeMode } from '@/store/types';
 import { LANGS, dictionaries, useI18n } from '@/i18n';
-import { useTheme } from '@/theme/ThemeProvider';
 import { DEFAULT_POMO, normalizePomo, POMO_LIMITS } from '@/lib/pomodoro';
 import { normalizeHour, REMINDER_HOURS } from '@/lib/reminders';
 
@@ -29,23 +29,6 @@ const POMO_FIELDS = [
   { key: 'cycle', label: 'pomo.cycleLabel' },
 ] as const;
 
-
-function Row({ title, hint, value, onChange }: { title: string; hint: string; value: boolean; onChange: (v: boolean) => void }) {
-  const { c } = useTheme();
-  return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-      <View style={{ flex: 1, gap: 2 }}>
-        <Txt v="title" style={{ fontSize: 15 }}>
-          {title}
-        </Txt>
-        <Txt v="small" color="muted">
-          {hint}
-        </Txt>
-      </View>
-      <Switch value={value} onValueChange={onChange} trackColor={{ true: c.accent, false: c.line }} thumbColor={c.surface} accessibilityLabel={title} />
-    </View>
-  );
-}
 
 function HourRow({ kind, hour, onChange }: { kind: 'morning' | 'checkin'; hour: number; onChange: (h: number) => void }) {
   const { t } = useI18n();
@@ -138,7 +121,7 @@ export default function Ajustes() {
       </Card>
 
       <Card style={{ gap: 14 }}>
-        <Row title={t('set.autoTitle')} hint={t('set.autoHint')} value={settings.autoStart} onChange={(v) => set({ autoStart: v })} />
+        <SwitchRow title={t('set.autoTitle')} hint={t('set.autoHint')} value={settings.autoStart} onChange={(v) => set({ autoStart: v })} />
         <View style={{ gap: 8 }}>
           <Txt v="small" color="muted">
             {t('set.calibrateHelp')}
@@ -190,9 +173,9 @@ export default function Ajustes() {
         <Txt v="small" color="muted">
           {t('daily.hint')}
         </Txt>
-        <Row title={t('daily.morning')} hint={t('daily.morningHint')} value={settings.dailyMorning} onChange={(v) => void toggleDaily('dailyMorning', v)} />
+        <SwitchRow title={t('daily.morning')} hint={t('daily.morningHint')} value={settings.dailyMorning} onChange={(v) => void toggleDaily('dailyMorning', v)} />
         {settings.dailyMorning && <HourRow kind="morning" hour={settings.morningHour} onChange={(h) => set({ morningHour: h })} />}
-        <Row title={t('daily.checkin')} hint={t('daily.checkinHint')} value={settings.dailyCheckin} onChange={(v) => void toggleDaily('dailyCheckin', v)} />
+        <SwitchRow title={t('daily.checkin')} hint={t('daily.checkinHint')} value={settings.dailyCheckin} onChange={(v) => void toggleDaily('dailyCheckin', v)} />
         {settings.dailyCheckin && <HourRow kind="checkin" hour={settings.checkinHour} onChange={(h) => set({ checkinHour: h })} />}
         {notifyMsg && (
           <Txt v="small" color="bad" accessibilityLiveRegion="polite">
@@ -201,11 +184,13 @@ export default function Ajustes() {
         )}
       </Card>
 
+      <OfflineSettings />
+
       <PassiveSettings />
 
       <Card style={{ gap: 10 }}>
-        <Row title={t('set.dim')} hint={t('set.dimHint')} value={settings.dimDuringBrew} onChange={(v) => set({ dimDuringBrew: v })} />
-        <Row title={t('set.notify')} hint={t('set.notifyHint')} value={settings.notifyOnDone} onChange={toggleNotify} />
+        <SwitchRow title={t('set.dim')} hint={t('set.dimHint')} value={settings.dimDuringBrew} onChange={(v) => set({ dimDuringBrew: v })} />
+        <SwitchRow title={t('set.notify')} hint={t('set.notifyHint')} value={settings.notifyOnDone} onChange={toggleNotify} />
         {notifyMsg && (
           <Txt v="small" color="bad" accessibilityLiveRegion="polite">
             {notifyMsg}
@@ -216,7 +201,7 @@ export default function Ajustes() {
       {showDev && (
       <Card style={{ gap: 14 }}>
         <Txt v="title">{t('set.testTools')}</Txt>
-        <Row title={t('set.quick')} hint={t('set.quickHint')} value={settings.quickBrew} onChange={(v) => set({ quickBrew: v })} />
+        <SwitchRow title={t('set.quick')} hint={t('set.quickHint')} value={settings.quickBrew} onChange={(v) => set({ quickBrew: v })} />
         <Button label={t('set.demo')} tone="quiet" onPress={loadDemo} />
         <Button label={t('set.testUser')} tone="quiet" onPress={loadTestUser} />
         <Button label={t('set.plus500')} tone="quiet" onPress={() => addCoins(500)} />
@@ -296,6 +281,7 @@ export default function Ajustes() {
       )}
 
       <Card style={{ gap: 10 }}>
+        <Button label={t('help.open')} tone="quiet" onPress={() => router.push('/ajuda')} />
         <Button label={t('creator.open')} tone="quiet" onPress={() => router.push('/criador')} />
         <Button label={t('set.intro')} tone="quiet" onPress={() => setOnboarded(false)} />
         <Button label={t('set.tutorial')} tone="quiet" onPress={() => { setTutorialDone(false); router.dismissTo('/'); }} />

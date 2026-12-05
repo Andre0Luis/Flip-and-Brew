@@ -2,6 +2,7 @@ import { Platform } from 'react-native';
 import Constants, { ExecutionEnvironment } from 'expo-constants';
 import { translate, type Lang } from '@/i18n';
 import { quoteOfDay } from '@/data/quotes';
+import { REPORT_PREFIX } from './alerts';
 import { REMINDER_PREFIX, type ReminderPlan } from './reminders';
 
 // Notificação local, silenciosa, avisando que o copo encheu. Só existe no aparelho e só quando a pessoa liga em Ajustes.
@@ -125,12 +126,80 @@ export async function syncDailyReminders(plan: ReminderPlan[], lang: Lang): Prom
   }
 }
 
-/** Chama `cb` quando a pessoa toca num lembrete diário com o app aberto ou em segundo plano. Devolve a função para parar. */
-export function onDailyReminderTap(cb: () => void): () => void {
+/** Chama `cb` com a tela a abrir quando a pessoa toca num aviso com o app aberto ou em segundo plano. Devolve a função para parar. */
+export function onNotificationTap(cb: (route: string) => void): () => void {
   const N = mod();
   if (!N) return () => {};
   const sub = N.addNotificationResponseReceivedListener((r) => {
-    if (r.notification.request.content.data?.daily) cb();
+    const data = r.notification.request.content.data;
+    if (typeof data?.route === 'string') cb(data.route);
+    else if (data?.daily) cb('/');
   });
   return () => sub.remove();
+}
+
+const INSIGHT_CHANNEL = 'insights';
+/** Começo dos identificadores dos avisos que também aparecem com o app aberto. */
+const SHOWN_IN_FOREGROUND = ['alert-', REPORT_PREFIX, 'community-'];
+
+/** Sem um manipulador, o Expo não mostra nada com o app aberto. Só os avisos de uso, resumo e comunidade aparecem. */
+export function showAlertsInForeground(): void {
+  mod()?.setNotificationHandler({
+    handleNotification: async (n) => {
+      const show = SHOWN_IN_FOREGROUND.some((p) => n.request.identifier.startsWith(p));
+      return { shouldShowBanner: show, shouldShowList: show, shouldPlaySound: false, shouldSetBadge: false };
+    },
+  });
+}
+
+async function insightChannel(N: NonNullable<ReturnType<typeof mod>>, lang: Lang) {
+  if (Platform.OS !== 'android') return;
+  await N.setNotificationChannelAsync(INSIGHT_CHANNEL, {
+    name: translate(lang, 'alerts.channel'),
+    importance: N.AndroidImportance.DEFAULT,
+    sound: null,
+    vibrationPattern: null,
+    enableVibrate: false,
+  });
+}
+
+/** Mostra um aviso agora. `route` é a tela que abre ao tocar. Devolve false sem permissão. */
+export async function presentAlert(id: string, content: { title: string; body: string; route: string }, lang: Lang): Promise<boolean> {
+  const N = mod();
+  if (!N) return false;
+  try {
+    if (!(await N.getPermissionsAsync()).granted) return false;
+    await insightChannel(N, lang);
+    await N.scheduleNotificationAsync({
+      identifier: id,
+      content: { title: content.title, body: content.body, sound: false, data: { route: content.route } },
+      trigger: Platform.OS === 'android' ? { channelId: INSIGHT_CHANNEL } : null,
+    });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export type ReportNotice = { id: string; at: number; title: string; body: string };
+
+/** Troca os resumos agendados pelos novos. Com a lista vazia, só apaga. */
+export async function syncDayReports(list: ReportNotice[], lang: Lang): Promise<void> {
+  const N = mod();
+  if (!N) return;
+  try {
+    const old = await N.getAllScheduledNotificationsAsync();
+    await Promise.all(old.filter((n) => n.identifier.startsWith(REPORT_PREFIX)).map((n) => N.cancelScheduledNotificationAsync(n.identifier).catch(() => {})));
+    if (!list.length || !(await N.getPermissionsAsync()).granted) return;
+    await insightChannel(N, lang);
+    for (const r of list) {
+      await N.scheduleNotificationAsync({
+        identifier: r.id,
+        content: { title: r.title, body: r.body, sound: false, data: { route: '/bem-estar' } },
+        trigger: { type: N.SchedulableTriggerInputTypes.DATE, date: new Date(r.at), channelId: INSIGHT_CHANNEL },
+      });
+    }
+  } catch {
+    // sem resumo o app segue igual
+  }
 }

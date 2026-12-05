@@ -9,7 +9,7 @@ export type Release = {
 
 /** A mais nova vem primeiro. Para anunciar uma versão nova, acrescente um item aqui e as chaves nos três idiomas. */
 export const RELEASES: readonly Release[] = [
-  { id: 'r2', items: ['news.r2.latte', 'news.r2.prices', 'news.r2.buy', 'news.r2.noSubs', 'news.r2.safe'] },
+  { id: 'r2', items: ['news.r2.offline', 'news.r2.alerts', 'news.r2.latte', 'news.r2.community', 'news.r2.widgets', 'news.r2.help', 'news.r2.prices', 'news.r2.noSubs'] },
 ];
 
 export const LATEST_RELEASE = RELEASES[0].id;

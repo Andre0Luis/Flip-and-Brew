@@ -8,6 +8,8 @@ import { useI18n, type Key } from '@/i18n';
 import { getBackend } from '@/lib/cloud';
 import type { AppNotification } from '@/lib/cloud/apiClient';
 import { communityErrorKey, personName, type CommunityErrorKey } from '@/lib/community';
+import { useCached } from '@/hooks/useCached';
+import { useAuth } from '@/store/useAuth';
 import { useTheme } from '@/theme/ThemeProvider';
 
 /** Quem curtiu ou comentou meus posts. Abrir a tela marca tudo como lido. */
@@ -16,7 +18,8 @@ export default function Avisos() {
   const { lang, t } = useI18n();
   const router = useRouter();
   const api = getBackend()?.community;
-  const [list, setList] = useState<AppNotification[] | null>(null);
+  const uid = useAuth((s) => s.user?.uid ?? '');
+  const [list, setList] = useCached<AppNotification[]>(uid, 'notifications');
   const [error, setError] = useState<CommunityErrorKey | null>(null);
 
   const load = useCallback(async () => {
@@ -29,7 +32,7 @@ export default function Avisos() {
     } catch (e) {
       setError(communityErrorKey(e));
     }
-  }, [api]);
+  }, [api, setList]);
 
   useFocusEffect(
     useCallback(() => {

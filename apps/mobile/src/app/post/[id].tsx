@@ -8,6 +8,8 @@ import { useI18n, type Key } from '@/i18n';
 import { getBackend } from '@/lib/cloud';
 import type { PostComment } from '@/lib/cloud/apiClient';
 import { communityErrorKey, personInitial, personName, type CommunityErrorKey } from '@/lib/community';
+import { useCached } from '@/hooks/useCached';
+import { useAuth } from '@/store/useAuth';
 import { useTheme } from '@/theme/ThemeProvider';
 
 /** Comentários de um post. Quem escreveu e o dono do post podem apagar. */
@@ -17,7 +19,8 @@ export default function Comentarios() {
   const router = useRouter();
   const { id, title, mine } = useLocalSearchParams<{ id: string; title?: string; mine?: string }>();
   const api = getBackend()?.community;
-  const [list, setList] = useState<PostComment[] | null>(null);
+  const uid = useAuth((s) => s.user?.uid ?? '');
+  const [list, setList] = useCached<PostComment[]>(uid, `comments-${id}`);
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<CommunityErrorKey | null>(null);
@@ -30,7 +33,7 @@ export default function Comentarios() {
     } catch (e) {
       setError(communityErrorKey(e));
     }
-  }, [api, id]);
+  }, [api, id, setList]);
 
   useFocusEffect(
     useCallback(() => {

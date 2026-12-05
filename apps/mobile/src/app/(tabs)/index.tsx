@@ -23,6 +23,8 @@ import { brewers, byId, itemText } from '@/data/catalog';
 import { formatDateLong, useI18n } from '@/i18n';
 import { useApp } from '@/store/useApp';
 import { streak, todayStats } from '@/lib/stats';
+import { offlineToday } from '@/lib/offline';
+import { useNow } from '@/hooks/useNow';
 import { minutesLabel } from '@/lib/format';
 import { useTheme } from '@/theme/ThemeProvider';
 import { fonts } from '@/theme/tokens';
@@ -61,6 +63,10 @@ export default function Inicio() {
   useEffect(() => {
     if (usage.permitted && usage.days.length) creditPassive(usage.days);
   }, [usage.permitted, usage.days, creditPassive]);
+  // Offline de hoje: os copos mais o tempo com a tela bloqueada, depois do sono (lib/offline.ts).
+  const offlineLog = useApp((s) => s.offlineLog);
+  const now = useNow(60_000);
+  const offline = offlineToday(sessions, offlineLog, { sleepMin: settings.sleepMin, includeAuto: settings.autoOffline }, now);
   // No iPhone não há contagem de desbloqueios (ADR-0029).
   const unlocksToday = usage.permitted && usage.countsUnlocks ? summarizeUsage(usage.days).today?.unlocks : undefined;
   const days = streak(sessions);
@@ -98,10 +104,13 @@ export default function Inicio() {
       {!tutorialDone && <Tutorial />}
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingTop: 8 }}>
         <TopStatus coins={coins} />
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
           <Txt v="small" color="muted">
             {t('home.streak')} <Txt v="small" style={{ fontFamily: fonts.bodyBold }}>{days} {t('unit.day', { n: days })}</Txt>
           </Txt>
+          <Pressable accessibilityRole="button" accessibilityLabel={t('home.helpA11y')} onPress={() => router.push('/ajuda')} hitSlop={8}>
+            <Icon name="help" color={c.muted} />
+          </Pressable>
           <Pressable accessibilityRole="button" accessibilityLabel={t('home.settingsA11y')} onPress={() => router.push('/ajustes')} hitSlop={10}>
             <Icon name="gear" color={c.muted} />
           </Pressable>
@@ -182,7 +191,7 @@ export default function Inicio() {
       </View>
 
       <Txt v="small" color="muted" style={{ textAlign: 'center' }}>
-        {t('home.todayPrefix')} <Txt v="small" style={{ fontFamily: fonts.bodyBold }}>{minutesLabel(today.minutes)} {t('home.offlineSuffix')}</Txt> · {today.cups} {t('unit.cup', { n: today.cups })}{unlocksToday !== undefined ? ` · ${unlocksToday} ${t('unit.unlock', { n: unlocksToday })}` : ''}
+        {t('home.todayPrefix')} <Txt v="small" style={{ fontFamily: fonts.bodyBold }}>{minutesLabel(offline.totalMin)} {t('home.offlineSuffix')}</Txt> · {today.cups} {t('unit.cup', { n: today.cups })}{unlocksToday !== undefined ? ` · ${unlocksToday} ${t('unit.unlock', { n: unlocksToday })}` : ''}
       </Txt>
 
 
