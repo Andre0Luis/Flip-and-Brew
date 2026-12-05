@@ -91,6 +91,12 @@ Este arquivo é a **lista viva do que ainda não está pronto ou verificado**. Q
 - [ ] **Moedas na blockchain / livro-razão no servidor** ([ADR-0031](0031-moedas-protegidas-no-servidor-e-token.md)): a etapa 1 (guarda e auditoria no backup) está pronta; o livro-razão e qualquer token seguem abertos. Revisar `snapshot.coins_suspect` no `audit_log` de vez em quando.
 - [ ] **Latte art** ([ADR-0032](0032-aba-latte-art-precos-e-novidades.md)): o simulador só passou por testes automáticos; falta ajustar a sensibilidade num aparelho (tempo para a poça crescer, velocidade da puxada).
 
+- [ ] **Build de iOS com a extensão `ScreenTimeMonitor`:** em modo não interativo o EAS não cria o perfil dela. O último build de iOS é anterior à extensão, então o tempo offline do iPhone ainda não está em nenhum build. Rodar uma vez `eas build -p ios --profile store` com login da Apple.
+- [ ] **R8 no release do Android:** validar no teste interno da Play (widgets, módulo `usage-stats`, compras e login com Google) antes de promover.
+- [ ] **Bibliotecas nativas do Dependabot** (reanimated, worklets, gesture-handler, safe-area-context, react-native-svg) fogem das versões do Expo SDK 57: ficam abertas até a próxima troca de SDK.
+- [ ] **Cache do Gradle versionado** em `apps/mobile/modules/usage-stats/android/.gradle`: tirar do repositório e ignorar.
+- [x] **Widgets do iPhone sem dados** (campo `null` no retrato) e com texto cortado (margem dupla): corrigidos em 2026-12-05 e vistos no simulador.
+
 ## Dívidas técnicas
 - [ ] O histórico de uso do sistema é curto (o Android guarda poucos dias).
 - [ ] Testes de interface automatizados no aparelho não existem; só o roteiro manual.

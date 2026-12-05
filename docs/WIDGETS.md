@@ -13,11 +13,11 @@ Cinco widgets, na tela inicial do Android e do iOS e, no iOS, também na tela de
 ## Desenho
 - Fundo em degradê escuro de café, cabeçalho "Flip & Brew" e os números em serifa. As cores são fixas: o widget roda fora do app.
 - No Android os desenhos (xícara, anel, chama, grãos, barras) são SVG montado em `src/lib/widgetArt.ts`, com testes; o layout se adapta ao tamanho que a pessoa der ao widget.
-- No iPhone o mesmo visual é feito com formas e símbolos do SwiftUI.
+- No iPhone o mesmo visual é feito com formas e símbolos do SwiftUI. Cada desenho tem a própria margem, então a margem do sistema fica desligada (`contentMarginsDisabled` em `app.json`); com as duas o texto saía cortado.
 - O tempo offline mostrado inclui o automático (ADR-0033). Meta e sequência continuam só dos copos.
 
 ## Como funciona
-- `src/lib/widgetData.ts` monta um **retrato** de tudo que os widgets mostram, já **traduzido** (os widgets rodam fora do app e não têm o i18n). É uma função pura, com testes.
+- `src/lib/widgetData.ts` monta um **retrato** de tudo que os widgets mostram, já **traduzido** (os widgets rodam fora do app e não têm o i18n). É uma função pura, com testes. **Nenhum campo pode ser `null` ou `undefined`:** o iOS grava o retrato no UserDefaults, que recusa o retrato inteiro sem avisar, e todos os widgets ficam em branco.
 - `src/lib/widgets.tsx` grava o retrato no armazenamento do app e pede a cada widget que se redesenhe. `src/engine/WidgetSync.tsx` chama isso ao abrir o app, 3 segundos depois de cada mudança do estado e ao voltar para o primeiro plano.
 - **Android** usa `react-native-android-widget`: os widgets são desenhados em `src/widgets/android/widgets.tsx` e o sistema chama `widgetTaskHandler` (registrado em `index.ts`) para desenhar sem abrir o app. O progresso do copo é recalculado na hora de desenhar. O sistema só atualiza sozinho a cada 30 minutos no mínimo.
 - **iOS** usa `expo-widgets`: os widgets estão em `src/widgets/ios/widgets.tsx`, marcados com a diretiva `'widget'`, e só usam componentes de `@expo/ui/swift-ui`. Para o copo em andamento o app agenda uma linha do tempo de uma entrada a cada 5 minutos, então a porcentagem avança mesmo com o app fechado.
@@ -25,7 +25,8 @@ Cinco widgets, na tela inicial do Android e do iOS e, no iOS, também na tela de
 
 ## O que foi verificado e o que não foi
 - Verificado: o tipo, os testes do retrato, o bundle de Android e de iOS, e o prebuild do Android (os cinco receptores aparecem no manifesto).
-- **Não verificado:** nenhum widget foi visto rodando num aparelho. Precisa de um build nativo novo (`eas build`) e de teste no celular e no iPhone.
+- Verificado no simulador do iPhone (5/12/2026): os cinco widgets desenham com dados na galeria (frase e copo em pequeno e médio; sequência, meta e missões em médio) e a frase também na tela inicial.
+- **Não verificado:** os widgets redesenhados num Android ou iPhone de verdade, a tela de bloqueio do iPhone e o tamanho grande da frase.
 
 ## Limites conhecidos
 - **Tela de bloqueio no Android:** não há widget de tela de bloqueio na maioria dos aparelhos (só em alguns, como tablets e versões novas do Android); por isso só a tela inicial está coberta.
