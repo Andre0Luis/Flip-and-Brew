@@ -5,7 +5,7 @@ import { CONTENT } from './content';
 import { ARTICLE_BASE, PRACTICE_BASE, getArticles, practiceOfDay } from './articles';
 import { CATALOG } from './catalog';
 import { QUOTE_IDS, getQuotes, quoteOfDay } from './quotes';
-import { LANGS } from '@/i18n';
+import { LANGS, translate } from '@/i18n';
 
 const filled = (s: string) => typeof s === 'string' && s.trim().length > 0;
 
@@ -81,9 +81,18 @@ test('as lições de latte art existem e têm os mesmos passos nos três idiomas
 });
 
 test('a ajuda tem os mesmos assuntos e o mesmo número de linhas nos três idiomas', () => {
-  const shape = (l: (typeof LANGS)[number]) => CONTENT[l].help.map((h) => `${h.id}:${h.body.length}`);
+  const shape = (l: (typeof LANGS)[number]) => CONTENT[l].help.map((h) => `${h.id}:${h.body.length}:${h.android?.length ?? 0}:${h.ios?.length ?? 0}`);
   for (const l of LANGS) {
     assert.deepEqual(shape(l), shape('pt'), l);
-    for (const h of CONTENT[l].help) assert.ok(filled(h.title) && h.body.every(filled), `${l}:${h.id}`);
+    for (const h of CONTENT[l].help) assert.ok(filled(h.title) && [...h.body, ...(h.android ?? []), ...(h.ios ?? [])].every(filled), `${l}:${h.id}`);
+  }
+});
+
+test('o que o iPhone mostra não cita o Android (diretriz 2.3.10 da Apple)', () => {
+  const keys = ['set.notifyDenied', 'intro.perm.notifyBody', 'privacy.p2.ios', 'wb.usageNote.ios', 'wb.usagePermBody.ios', 'alerts.delay.ios', 'tutorial.offline.body.ios'] as const;
+  for (const l of LANGS) {
+    const help = CONTENT[l].help.map((h) => [...h.body, ...(h.ios ?? [])]);
+    assert.doesNotMatch(JSON.stringify({ ...CONTENT[l], help }), /Android|Google Play/, `${l}: conteúdo`);
+    for (const k of keys) assert.doesNotMatch(translate(l, k), /Android|Google Play/, `${l}: ${k}`);
   }
 });

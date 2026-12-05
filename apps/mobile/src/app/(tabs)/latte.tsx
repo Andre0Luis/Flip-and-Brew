@@ -30,6 +30,7 @@ export default function Latte() {
   const [round, setRound] = useState(0);
   const [result, setResult] = useState<Result | null>(null);
   const [newBest, setNewBest] = useState(false);
+  const [pouring, setPouring] = useState(false);
   const size = Math.min(width - 40, 380);
 
   const restart = (p?: PatternId) => {
@@ -44,7 +45,7 @@ export default function Latte() {
   };
 
   return (
-    <Screen ads>
+    <Screen ads scrollLocked={pouring}>
       <Header title={t('latte.title')} right={<TopStatus coins={coins} />} />
       <Txt v="body" color="muted">
         {t('latte.intro')}
@@ -110,7 +111,7 @@ export default function Latte() {
             <Chip label={t('latte.sound')} on={sound} onPress={() => setSettings({ latteSound: !sound })} />
           </View>
           <View style={{ alignItems: 'center' }}>
-            <LatteSim key={`${pattern}-${round}`} pattern={pattern} guide={guide} size={size} onDone={done} />
+            <LatteSim key={`${pattern}-${round}`} pattern={pattern} guide={guide} size={size} onDone={done} onPouring={setPouring} />
           </View>
 
           {result && (

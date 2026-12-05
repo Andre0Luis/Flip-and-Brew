@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pressable, View } from 'react-native';
+import { Platform, Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Icon } from '@/components/Icon';
 import { Screen, Txt } from '@/components/ui';
@@ -27,7 +27,7 @@ export default function Privacidade() {
         <View key={n} style={{ gap: 6 }}>
           <Txt v="title">{t(`privacy.h${n}` as 'privacy.h1')}</Txt>
           <Txt v="body" color="muted">
-            {t(`privacy.p${n}` as 'privacy.p1')}
+            {t(n === 2 && Platform.OS === 'ios' ? 'privacy.p2.ios' : (`privacy.p${n}` as 'privacy.p1'))}
           </Txt>
         </View>
       ))}

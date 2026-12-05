@@ -67,7 +67,7 @@ export default function Resultado() {
   const showTip = !seenTips.includes(tipKey);
 
   return (
-    <Screen edges={['top', 'bottom']}>
+    <Screen edges={['top', 'bottom']} fullScreen>
       <View style={{ alignItems: 'center', gap: 10, paddingTop: 16 }}>
         <Txt v="label" color={done ? 'good' : 'muted'}>
           {done ? t('result.done') : t('result.early')}

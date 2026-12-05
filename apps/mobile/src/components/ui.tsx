@@ -1,6 +1,6 @@
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View, type StyleProp, type TextInputProps, type TextProps, type ViewStyle, Switch } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import * as Haptics from 'expo-haptics';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -35,6 +35,8 @@ export function Screen({
   pad = true,
   bottomPad = 24,
   ads = false,
+  fullScreen = false,
+  scrollLocked = false,
 }: {
   children: React.ReactNode;
   scroll?: boolean;
@@ -43,12 +45,16 @@ export function Screen({
   bottomPad?: number;
   /** banner de anúncio no fim da rolagem (só nas abas) */
   ads?: boolean;
+  /** tela aberta como modal de tela cheia (copo, Pomodoro, resultado) */
+  fullScreen?: boolean;
+  /** segura a rolagem enquanto um gesto de desenho está em andamento */
+  scrollLocked?: boolean;
 }) {
   const { c } = useTheme();
-  return (
+  const body = (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.bg }} edges={edges}>
       {scroll ? (
-        <ScrollView contentContainerStyle={[{ paddingBottom: bottomPad, gap: 16 }, pad && { paddingHorizontal: 20 }]} showsVerticalScrollIndicator={false}>
+        <ScrollView scrollEnabled={!scrollLocked} contentContainerStyle={[{ paddingBottom: bottomPad, gap: 16 }, pad && { paddingHorizontal: 20 }]} showsVerticalScrollIndicator={false}>
           {children}
           {ads && <AdBanner />}
         </ScrollView>
@@ -57,6 +63,8 @@ export function Screen({
       )}
     </SafeAreaView>
   );
+  // No iPhone, um modal de tela cheia não herda a área segura do app: sem um provedor próprio, o topo fica por baixo do relógio.
+  return fullScreen ? <SafeAreaProvider>{body}</SafeAreaProvider> : body;
 }
 
 export function Card({ children, style, inverse }: { children: React.ReactNode; style?: StyleProp<ViewStyle>; inverse?: boolean }) {

@@ -75,6 +75,8 @@ export function createLatteGesture(handlers: GestureHandlers, initial: GestureCo
     onPanResponderRelease: () => {
       if (status === 'pouring') finish('done');
     },
+    // Enquanto despeja, o dedo é do copo: a rolagem da tela não pode tomar o toque quando o traço vai para baixo.
+    onPanResponderTerminationRequest: () => status !== 'pouring',
     onPanResponderTerminate: () => {
       if (status === 'pouring') finish('done');
     },

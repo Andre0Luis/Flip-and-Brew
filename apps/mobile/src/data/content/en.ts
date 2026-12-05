@@ -20,9 +20,9 @@ export const en: Content = {
         "With usage access (on iPhone, Screen Time), locked-screen time becomes offline time on its own. No need to open the app or start a cup.",
         "Checking the time or a notification on the lock screen does not break it: only unlocked time counts as use.",
         "Only your minimum sleep is left out (6 h by default; change it in Settings, 4 to 9 h). Cup time is not counted twice.",
-        "This time shows on Home, in the Wellbeing log and in the weekly ranking. Goal, streak and balance still count cups only.",
-        "On iPhone, screen time is an estimate in 15 minute steps and there is no unlock count."
-      ]
+        "This time shows on Home, in the Wellbeing log and in the weekly ranking. Goal, streak and balance still count cups only."
+      ],
+      "ios": ["On iPhone, screen time is an estimate in 15 minute steps and there is no unlock count."]
     },
     {
       "id": "coins",
@@ -39,10 +39,11 @@ export const en: Content = {
       "title": "Notices",
       "body": [
         "In Settings you can turn on the morning quote, the check-in reminder and the daily summary at 8 pm.",
-        "Android also has a notice at 100 unlocks and a pinned cup showing its level.",
         "Likes and comments arrive without saying who it was.",
-        "With the app closed the system decides when to update, so a notice may be late. On iPhone it can take longer."
-      ]
+        "With the app closed, the system decides when to update, so an alert may be late."
+      ],
+      "android": ["There is also an alert at 100 unlocks and a pinned cup showing its level filling up."],
+      "ios": ["On iPhone the delay can reach a few hours. Opening the app updates right away."]
     },
     {
       "id": "community",
@@ -86,9 +87,10 @@ export const en: Content = {
       "id": "widgets",
       "title": "Widgets",
       "body": [
-        "There are five widgets: daily quote, current cup, streak and coins, today’s goal and missions.",
-        "On Android, hold an empty spot on the home screen and choose Widgets. On iPhone, hold the screen, tap Edit and then Add widget."
-      ]
+        "There are five widgets: daily quote, current cup, streak and coins, today’s goal and missions."
+      ],
+      "android": ["To add one, hold an empty spot on the home screen and choose Widgets."],
+      "ios": ["To add one, hold the home screen, tap Edit and then Add widget."]
     },
     {
       "id": "tips",
@@ -118,7 +120,7 @@ export const en: Content = {
       { heading: 'Who makes it', text: 'I am André Luis, a platform engineer. My job is to build the foundation nobody sees, so everything else runs without friction. Outside work I do short and long treks of every kind. On the trail there is only the next step, and I never know what it will be: it is unpredictable. That is what brings me comfort, stepping out of my comfort zone.' },
       { heading: 'The phrase on my arm', text: 'I have this phrase tattooed. It is not a motivational poster. It is simple math: time is the only resource that does not come back. Hesitation, noise and illusion spend the same clock as everything else.' },
       { heading: 'The turning point', text: 'The end of a cycle showed me how much time and energy I had been giving to something with no future. I am grateful for that. It took off the blindfold and gave me back control of my own clock.' },
-      { heading: 'What this app is', text: 'Flip & Brew does not want your attention. It has no trick to keep you. The only alerts are the ones you turn on: cup ready, the morning quote and the check-in reminder, with no sound and no vibration. There is a discreet banner at the bottom of some screens, which you remove for good with a one-time purchase. The app exists for the opposite: you put the phone down, the coffee brews, and your time goes to what matters off the screen.' }
+      { heading: 'What this app is', text: 'Flip & Brew does not want your attention. It has no trick to keep you. Alerts are created on your phone, with no sound and no vibration, and you can turn each one off in Settings. There is a discreet banner at the bottom of some screens, which you remove for good with a one-time purchase. The app exists for the opposite: you put the phone down, the coffee brews, and your time goes to what matters off the screen.' }
     ],
     closing: 'Safe travels.',
     signature: 'André Luis'
@@ -1377,7 +1379,7 @@ export const en: Content = {
       title: 'Screen time: how much is too much?',
       summary: 'What matters more than the number of hours.',
       oneLine: 'Less important than how long is what you do with it and what you stop doing.',
-      inApp: 'Wellbeing shows your screen time and unlocks on Android, so you can look at the number without judgment.',
+      inApp: 'Wellbeing shows your screen time, so you can look at the number without judgment.',
       body: [
         'There is no magic number of screen hours that fits everyone. What research points to is that what weighs most is the type of use and what it replaces. Using the screen to talk to someone dear or learn something differs from endless scrolling. And the bigger problem is usually what the screen takes: sleep, movement and conversations.',
         'Signs that use has gone too far: picking up the phone without deciding to, feeling anxious when it is far, losing track of time, sleeping worse, giving up things you like. Signs of healthy use: you decide when to use it and for what, and you can stop without effort.',
