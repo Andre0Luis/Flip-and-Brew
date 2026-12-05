@@ -55,7 +55,7 @@ export default function Pomodoro() {
   };
 
   return (
-    <Screen edges={['top', 'bottom']}>
+    <Screen edges={['top', 'bottom']} fullScreen>
       <View style={{ alignItems: 'center', gap: 22, paddingTop: 12 }}>
         <Txt v="label" color="accent">
           {t('pomo.screenLabel', { n: position, total: pomo.cycle })}

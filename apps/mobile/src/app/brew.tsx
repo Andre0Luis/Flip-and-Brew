@@ -59,7 +59,7 @@ export default function Brew() {
   };
 
   return (
-    <Screen edges={['top', 'bottom']}>
+    <Screen edges={['top', 'bottom']} fullScreen>
       <View style={{ alignItems: 'center', gap: 20, paddingTop: 12 }}>
         <Txt v="label" color="muted">
           {t('brew.extracting', { coffee: lower(itemText(lang, active.packId ?? packId).name), name: itemText(lang, active.brewerId).name })}

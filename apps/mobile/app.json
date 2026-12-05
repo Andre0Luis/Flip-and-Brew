@@ -78,6 +78,7 @@
               "displayName": "Frase do dia",
               "description": "Só a frase do dia, para começar o dia com calma.",
               "ios": {
+                "contentMarginsDisabled": true,
                 "supportedFamilies": [
                   "systemSmall",
                   "systemMedium",
@@ -92,6 +93,7 @@
               "displayName": "Copo em andamento",
               "description": "O progresso do copo que está enchendo.",
               "ios": {
+                "contentMarginsDisabled": true,
                 "supportedFamilies": [
                   "systemSmall",
                   "systemMedium",
@@ -106,6 +108,7 @@
               "displayName": "Sequência e moedas",
               "description": "Seus dias seguidos e suas moedas.",
               "ios": {
+                "contentMarginsDisabled": true,
                 "supportedFamilies": [
                   "systemSmall",
                   "systemMedium",
@@ -119,6 +122,7 @@
               "displayName": "Meta de hoje",
               "description": "Quanto falta para a sua meta offline de hoje.",
               "ios": {
+                "contentMarginsDisabled": true,
                 "supportedFamilies": [
                   "systemSmall",
                   "systemMedium",
@@ -133,6 +137,7 @@
               "displayName": "Missões do dia",
               "description": "As missões de hoje que já estão concluídas.",
               "ios": {
+                "contentMarginsDisabled": true,
                 "supportedFamilies": [
                   "systemSmall",
                   "systemMedium",

@@ -12,7 +12,20 @@ import { useApp } from '@/store/useApp';
  * Simulador de latte art. O dedo é o bico da jarra: parado, a poça cresce; andando rápido, o traço afina.
  * Cada copo aceita um despejo só; ao soltar o dedo (ou acabar o leite) a nota sai. Para outro copo, troque a `key`.
  */
-export function LatteSim({ pattern, guide, size, onDone }: { pattern: PatternId; guide: boolean; size: number; onDone: (r: Result) => void }) {
+export function LatteSim({
+  pattern,
+  guide,
+  size,
+  onDone,
+  onPouring,
+}: {
+  pattern: PatternId;
+  guide: boolean;
+  size: number;
+  onDone: (r: Result) => void;
+  /** avisa a tela para travar a rolagem enquanto o dedo despeja */
+  onPouring: (pouring: boolean) => void;
+}) {
   const { t } = useI18n();
   const [milk, setMilk] = useState('');
   const [left, setLeft] = useState(1);
@@ -20,6 +33,10 @@ export function LatteSim({ pattern, guide, size, onDone }: { pattern: PatternId;
   const [status, setStatus] = useState<PourStatus>('idle');
   const soundOn = useApp((s) => s.settings.latteSound);
   const [sounds] = useState(createLatteSounds);
+  useEffect(() => {
+    onPouring(status === 'pouring');
+    return () => onPouring(false);
+  }, [status, onPouring]);
   useEffect(() => sounds.dispose, [sounds]);
   useEffect(() => {
     if (soundOn && status === 'pouring') sounds.pour();
