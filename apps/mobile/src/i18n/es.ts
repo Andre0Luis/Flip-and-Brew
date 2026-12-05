@@ -297,6 +297,7 @@ export const es: Record<keyof typeof pt, string> = {
   'help.tutorial': 'Ver el tutorial otra vez',
   'tutorial.offline.title': 'El móvil guardado también cuenta',
   'tutorial.offline.body': 'Con el acceso de uso activado, todo el tiempo con la pantalla bloqueada se vuelve tiempo offline solo, sin abrir la app. Solo queda fuera tu sueño mínimo. Cada 10 minutos es 1 moneda, sin tope diario.',
+  'tutorial.offline.body.ios': 'Con Tiempo en pantalla permitido, la app estima cuánto tiempo estuvo el iPhone sin uso y lo cuenta como tiempo offline, sin empezar una taza. Solo queda fuera tu sueño mínimo. Cada 10 minutos es 1 moneda, sin tope diario.',
   'offline.title': 'Tiempo offline automático',
   'offline.auto': 'Contar el móvil guardado',
   'offline.autoHint': 'El tiempo con la pantalla bloqueada, después del sueño mínimo, entra en tus registros sin que hagas nada.',

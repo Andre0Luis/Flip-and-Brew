@@ -297,6 +297,7 @@ export const pt = {
   'help.tutorial': 'Rever o tutorial',
   'tutorial.offline.title': 'Celular guardado também conta',
   'tutorial.offline.body': 'Com o acesso ao uso ligado, todo tempo com a tela bloqueada vira tempo offline sozinho, sem abrir o app. Só o seu sono mínimo fica de fora. A cada 10 minutos, 1 moeda, sem teto.',
+  'tutorial.offline.body.ios': 'Com o Tempo de Uso liberado, o app estima quanto tempo o iPhone ficou sem uso e conta como offline, sem você começar um copo. Só o seu sono mínimo fica de fora. A cada 10 minutos, 1 moeda, sem teto.',
   'offline.title': 'Tempo offline automático',
   'offline.auto': 'Contar o celular guardado',
   'offline.autoHint': 'O tempo com a tela bloqueada, depois do sono mínimo, entra nos seus registros sem você fazer nada.',

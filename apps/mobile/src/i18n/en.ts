@@ -297,6 +297,7 @@ export const en: Record<keyof typeof pt, string> = {
   'help.tutorial': 'Replay the tutorial',
   'tutorial.offline.title': 'A phone left alone counts too',
   'tutorial.offline.body': 'With usage access on, all locked-screen time becomes offline time on its own, without opening the app. Only your minimum sleep is left out. Every 10 minutes is 1 coin, with no daily cap.',
+  'tutorial.offline.body.ios': 'With Screen Time allowed, the app estimates how long your iPhone was left alone and counts it as offline time, without starting a cup. Only your minimum sleep is left out. Every 10 minutes is 1 coin, with no daily cap.',
   'offline.title': 'Automatic offline time',
   'offline.auto': 'Count the phone left alone',
   'offline.autoHint': 'Locked-screen time, after your minimum sleep, goes into your records without you doing anything.',

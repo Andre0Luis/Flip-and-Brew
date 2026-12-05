@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Modal, View } from 'react-native';
+import { Modal, Platform, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button, Card, Txt } from '@/components/ui';
 import { useI18n, type Key } from '@/i18n';
@@ -49,7 +49,7 @@ export function Tutorial() {
             </Txt>
             <Txt v="title">{t(`tutorial.${step.id}.title` as Key)}</Txt>
             <Txt v="body" color="muted">
-              {t(`tutorial.${step.id}.body` as Key)}
+              {t(`tutorial.${step.id}.body${step.id === 'offline' && Platform.OS === 'ios' ? '.ios' : ''}` as Key)}
             </Txt>
             <View style={{ flexDirection: 'row', gap: 8, justifyContent: 'flex-end' }}>
               <Button label={last ? t('tutorial.finish') : t('tutorial.next')} onPress={() => (last ? done(true) : setI(i + 1))} style={{ paddingVertical: 8, paddingHorizontal: 18 }} />

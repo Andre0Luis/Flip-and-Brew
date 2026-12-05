@@ -89,7 +89,7 @@ test('a ajuda tem os mesmos assuntos e o mesmo número de linhas nos três idiom
 });
 
 test('o que o iPhone mostra não cita o Android (diretriz 2.3.10 da Apple)', () => {
-  const keys = ['set.notifyDenied', 'intro.perm.notifyBody', 'privacy.p2.ios', 'wb.usageNote.ios', 'wb.usagePermBody.ios', 'alerts.delay.ios'] as const;
+  const keys = ['set.notifyDenied', 'intro.perm.notifyBody', 'privacy.p2.ios', 'wb.usageNote.ios', 'wb.usagePermBody.ios', 'alerts.delay.ios', 'tutorial.offline.body.ios'] as const;
   for (const l of LANGS) {
     const help = CONTENT[l].help.map((h) => [...h.body, ...(h.ios ?? [])]);
     assert.doesNotMatch(JSON.stringify({ ...CONTENT[l], help }), /Android|Google Play/, `${l}: conteúdo`);
