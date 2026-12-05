@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "hono",
+  "regions": ["gru1"],
   "installCommand": "npm ci --include=dev --ignore-scripts --prefix ../../packages/shared && npm ci --include=dev --ignore-scripts"
 }

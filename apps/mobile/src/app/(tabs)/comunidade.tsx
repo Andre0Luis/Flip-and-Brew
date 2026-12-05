@@ -9,7 +9,12 @@ import { useI18n, type Key } from '@/i18n';
 import { getBackend } from '@/lib/cloud';
 import type { CommunityApi, Friend, FriendRequest, MyCommunityProfile, Person, PostCard as Post, Ranking } from '@/lib/cloud/apiClient';
 import { minutesLabel } from '@/lib/format';
-import { isoWeekOf, weekTotals } from '@/lib/week';
+import { isoWeekOf } from '@/lib/week';
+import { pushWeek, readUsage } from '@/lib/offlineSync';
+import { weekOffline } from '@/lib/offline';
+import { mergeFeed, type FeedCache } from '@/lib/communityCache';
+import { useCached } from '@/hooks/useCached';
+import { useNow } from '@/hooks/useNow';
 import { accountName, communityErrorKey, isValidHandle, sanitizeHandle, searchTerm, suggestHandle, type CommunityErrorKey } from '@/lib/community';
 import { useApp } from '@/store/useApp';
 import { useAuth } from '@/store/useAuth';
@@ -67,10 +72,15 @@ function CommunityHome({ api }: { api: CommunityApi }) {
   const profileName = useApp((s) => s.profile.name);
   const user = useAuth((s) => s.user);
   const name = accountName(profileName, user?.name);
-  const [me, setMe] = useState<MyCommunityProfile | null>(null);
-  const [incoming, setIncoming] = useState<FriendRequest[]>([]);
-  const [outgoing, setOutgoing] = useState<FriendRequest[]>([]);
-  const [friends, setFriends] = useState<Friend[]>([]);
+  // Tudo nasce do cache: a aba abre na hora com o que foi visto por último e atualiza por trás.
+  const uid = user?.uid ?? '';
+  const [me, setMe] = useCached<MyCommunityProfile>(uid, 'me');
+  const [cachedIncoming, setIncoming] = useCached<FriendRequest[]>(uid, 'incoming');
+  const [cachedOutgoing, setOutgoing] = useCached<FriendRequest[]>(uid, 'outgoing');
+  const [cachedFriends, setFriends] = useCached<Friend[]>(uid, 'friends');
+  const incoming = cachedIncoming ?? [];
+  const outgoing = cachedOutgoing ?? [];
+  const friends = cachedFriends ?? [];
   const [error, setError] = useState<CommunityErrorKey | null>(null);
   const [busy, setBusy] = useState(false);
   const [tab, setTab] = useState<'feed' | 'friends' | 'ranking'>('feed');
@@ -83,17 +93,19 @@ function CommunityHome({ api }: { api: CommunityApi }) {
       .then((n) => setUnread(n.unread))
       .catch(() => {});
     try {
-      const [m, inc, out, fr] = await Promise.all([api.me(), api.requests('incoming'), api.requests('outgoing'), api.friends()]);
-      // O nome na comunidade acompanha o da conta: se mudou (ou nunca foi enviado), atualiza no servidor.
-      setMe(m.handle && name && m.displayName !== name ? await api.updateMe({ displayName: name }) : m);
-      setIncoming(inc);
-      setOutgoing(out);
-      setFriends(fr);
+      // Cada parte aparece assim que chega, sem esperar a mais lenta.
+      await Promise.all([
+        // O nome na comunidade acompanha o da conta: se mudou (ou nunca foi enviado), atualiza no servidor.
+        api.me().then(async (m) => setMe(m.handle && name && m.displayName !== name ? await api.updateMe({ displayName: name }) : m)),
+        api.requests('incoming').then(setIncoming),
+        api.requests('outgoing').then(setOutgoing),
+        api.friends().then(setFriends),
+      ]);
       setError(null);
     } catch (e) {
       setError(communityErrorKey(e));
     }
-  }, [api, name]);
+  }, [api, name, setMe, setIncoming, setOutgoing, setFriends]);
 
   // Recarrega ao voltar para a aba (por exemplo, depois de aceitar um pedido no perfil de alguém).
   useFocusEffect(
@@ -158,8 +170,8 @@ function CommunityHome({ api }: { api: CommunityApi }) {
               { value: 'ranking', label: t('community.tabRanking') },
             ]}
           />
-          {tab === 'feed' && <FeedTab api={api} />}
-          {tab === 'ranking' && <RankingTab api={api} onOpen={open} />}
+          {tab === 'feed' && <FeedTab api={api} uid={uid} />}
+          {tab === 'ranking' && <RankingTab api={api} uid={uid} onOpen={open} />}
           {tab === 'friends' && (
         <>
           <Card style={{ gap: 8 }}>
@@ -327,23 +339,24 @@ function BellIcon({ unread }: { unread: number }) {
 }
 
 /** Meus posts e os dos amigos. Curtir é otimista: muda na hora e desfaz se o servidor recusar. */
-function FeedTab({ api }: { api: CommunityApi }) {
+function FeedTab({ api, uid }: { api: CommunityApi; uid: string }) {
   const { t } = useI18n();
   const router = useRouter();
-  const [posts, setPosts] = useState<Post[] | null>(null);
-  const [next, setNext] = useState<string | null>(null);
+  const [feed, setFeed] = useCached<FeedCache>(uid, 'feed');
+  const posts = feed?.posts ?? null;
+  const next = feed?.next ?? null;
+  const setPosts = useCallback((fn: (list: Post[]) => Post[]) => setFeed((f) => ({ next: f?.next ?? null, urlsAt: f?.urlsAt ?? {}, posts: fn(f?.posts ?? []) })), [setFeed]);
   const [error, setError] = useState<CommunityErrorKey | null>(null);
 
   const load = useCallback(async () => {
     try {
       const f = await api.feed();
-      setPosts(f.posts);
-      setNext(f.nextBefore);
+      setFeed((prev) => mergeFeed(prev, f.posts, f.nextBefore, Date.now()));
       setError(null);
     } catch (e) {
       setError(communityErrorKey(e));
     }
-  }, [api]);
+  }, [api, setFeed]);
 
   useFocusEffect(
     useCallback(() => {
@@ -355,8 +368,7 @@ function FeedTab({ api }: { api: CommunityApi }) {
     if (!next) return;
     try {
       const f = await api.feed(next);
-      setPosts((p) => [...(p ?? []), ...f.posts]);
-      setNext(f.nextBefore);
+      setFeed((prev) => ({ posts: [...(prev?.posts ?? []), ...f.posts], next: f.nextBefore, urlsAt: prev?.urlsAt ?? {} }));
     } catch (e) {
       setError(communityErrorKey(e));
     }
@@ -364,11 +376,11 @@ function FeedTab({ api }: { api: CommunityApi }) {
 
   const toggleLike = async (post: Post) => {
     const flip = (p: Post): Post => (p.id === post.id ? { ...p, likedByMe: !p.likedByMe, likeCount: p.likeCount + (p.likedByMe ? -1 : 1) } : p);
-    setPosts((list) => list?.map(flip) ?? null);
+    setPosts((list) => list.map(flip));
     try {
       await (post.likedByMe ? api.unlike(post.id) : api.like(post.id));
     } catch (e) {
-      setPosts((list) => list?.map(flip) ?? null);
+      setPosts((list) => list.map(flip));
       setError(communityErrorKey(e));
     }
   };
@@ -376,7 +388,7 @@ function FeedTab({ api }: { api: CommunityApi }) {
   const remove = async (post: Post) => {
     try {
       await api.deletePost(post.id);
-      setPosts((list) => list?.filter((p) => p.id !== post.id) ?? null);
+      setPosts((list) => list.filter((p) => p.id !== post.id));
     } catch (e) {
       setError(communityErrorKey(e));
     }
@@ -419,26 +431,36 @@ function FeedTab({ api }: { api: CommunityApi }) {
 }
 
 /** Ranking da semana: manda os meus totais e mostra amigos ou o geral. */
-function RankingTab({ api, onOpen }: { api: CommunityApi; onOpen: (p: Person) => void }) {
+function RankingTab({ api, uid, onOpen }: { api: CommunityApi; uid: string; onOpen: (p: Person) => void }) {
   const { c } = useTheme();
   const { t } = useI18n();
   const sessions = useApp((s) => s.sessions);
+  const offlineLog = useApp((s) => s.offlineLog);
+  const settings = useApp((s) => s.settings);
+  const now = useNow(60_000);
+  const mine = weekOffline(sessions, offlineLog, { sleepMin: settings.sleepMin, includeAuto: settings.autoOffline && settings.rankAuto }, now);
   const [scope, setScope] = useState<'friends' | 'global'>('friends');
-  const [data, setData] = useState<Ranking | null>(null);
-  const [global, setGlobal] = useState<boolean | null>(null);
+  const [cached, setData] = useCached<Ranking>(uid, `ranking-${scope}`);
+  const data = cached && cached.week === isoWeekOf(now) ? cached : null; // o cache da semana passada não vale
+  const [global, setGlobal] = useCached<boolean>(uid, 'global');
   const [error, setError] = useState<CommunityErrorKey | null>(null);
 
   const load = useCallback(async () => {
-    try {
-      await api.putWeek(weekTotals(sessions, Date.now())).catch(() => {});
+    const fetchRanking = async () => {
       const [r, g] = await Promise.all([api.rankings(scope, isoWeekOf(Date.now())), api.globalRanking()]);
       setData(r);
       setGlobal(g);
       setError(null);
+    };
+    try {
+      await fetchRanking();
+      // Os meus números vão sozinhos; se mudaram agora, a lista é pedida de novo.
+      readUsage();
+      if (await pushWeek()) await fetchRanking();
     } catch (e) {
       setError(communityErrorKey(e));
     }
-  }, [api, scope, sessions]);
+  }, [api, scope, setData, setGlobal]);
 
   useFocusEffect(
     useCallback(() => {
@@ -463,6 +485,9 @@ function RankingTab({ api, onOpen }: { api: CommunityApi; onOpen: (p: Person) =>
         <Txt v="title">{t('ranking.title')}</Txt>
         <Txt v="small" color="muted">
           {t('ranking.hint')}
+        </Txt>
+        <Txt v="small" color="accent">
+          {t('ranking.mine', { total: minutesLabel(mine.offlineMinutes), auto: minutesLabel(mine.autoMinutes) })}
         </Txt>
         <Segmented<'friends' | 'global'>
           value={scope}

@@ -4,6 +4,7 @@ import { initialSync, startAutoBackup } from '@/lib/cloud/sync';
 import { useAuth } from '@/store/useAuth';
 import { startPro } from '@/store/usePro';
 import { identify } from '@/lib/purchases';
+import { clearCache } from '@/lib/communityCache';
 
 /** Acompanha o login e mantém o backup em dia. Sem servidor configurado, não faz nada. */
 export function CloudSync() {
@@ -19,6 +20,7 @@ export function CloudSync() {
       if (!user) {
         lastUid = null;
         void identify(null);
+        clearCache();
         useAuth.setState({ status: 'signedOut', user: null, role: null, sync: 'idle', ready: false, choice: null, lastBackupAt: null });
         return;
       }

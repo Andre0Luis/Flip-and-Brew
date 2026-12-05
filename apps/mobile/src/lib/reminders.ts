@@ -26,6 +26,8 @@ export type ReminderInput = {
   checkinHour: number;
   /** o check-in de hoje já foi feito: o lembrete de hoje não é agendado */
   checkedToday: boolean;
+  /** hora do resumo do dia, quando ligado: na mesma hora o lembrete do check-in não sai, para não chegarem dois avisos */
+  reportHour?: number | null;
 };
 
 /** Quais avisos agendar a partir de agora. Horários que já passaram ficam de fora. */
@@ -33,7 +35,7 @@ export function planReminders(i: ReminderInput): ReminderPlan[] {
   const out: ReminderPlan[] = [];
   const kinds: { kind: ReminderKind; on: boolean; hour: number }[] = [
     { kind: 'morning', on: i.morning, hour: normalizeHour('morning', i.morningHour) },
-    { kind: 'checkin', on: i.checkin, hour: normalizeHour('checkin', i.checkinHour) },
+    { kind: 'checkin', on: i.checkin && normalizeHour('checkin', i.checkinHour) !== i.reportHour, hour: normalizeHour('checkin', i.checkinHour) },
   ];
   for (let d = 0; d < REMINDER_DAYS; d++) {
     for (const { kind, on, hour } of kinds) {

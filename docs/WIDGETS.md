@@ -5,10 +5,16 @@ Cinco widgets, na tela inicial do Android e do iOS e, no iOS, também na tela de
 | Widget | O que mostra | Android (tela inicial) | iOS (tela inicial) | iOS (tela de bloqueio) |
 | --- | --- | --- | --- | --- |
 | `FlipQuote` | Só a frase do dia | sim | pequeno, médio e grande | retangular e linha |
-| `FlipBrew` | O copo em andamento (porcentagem e minutos restantes) | sim | pequeno e médio | circular, retangular e linha |
-| `FlipStreak` | Sequência de dias e moedas | sim | pequeno e médio | circular e linha |
-| `FlipGoal` | Minutos offline de hoje contra a meta | sim | pequeno e médio | circular, retangular e linha |
+| `FlipBrew` | O copo enchendo (porcentagem e minutos restantes); parado, o tempo offline de hoje | sim | pequeno e médio | circular, retangular e linha |
+| `FlipStreak` | Sequência de dias, moedas e os últimos 7 dias | sim | pequeno e médio | circular e linha |
+| `FlipGoal` | Meta de hoje (copos) em anel, o offline de hoje e, quando cabe, as barras de 7 dias | sim | pequeno e médio | circular, retangular e linha |
 | `FlipMissions` | Missões do dia concluídas | sim | pequeno e médio | circular e linha |
+
+## Desenho
+- Fundo em degradê escuro de café, cabeçalho "Flip & Brew" e os números em serifa. As cores são fixas: o widget roda fora do app.
+- No Android os desenhos (xícara, anel, chama, grãos, barras) são SVG montado em `src/lib/widgetArt.ts`, com testes; o layout se adapta ao tamanho que a pessoa der ao widget.
+- No iPhone o mesmo visual é feito com formas e símbolos do SwiftUI.
+- O tempo offline mostrado inclui o automático (ADR-0033). Meta e sequência continuam só dos copos.
 
 ## Como funciona
 - `src/lib/widgetData.ts` monta um **retrato** de tudo que os widgets mostram, já **traduzido** (os widgets rodam fora do app e não têm o i18n). É uma função pura, com testes.

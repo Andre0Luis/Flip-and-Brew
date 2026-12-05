@@ -22,6 +22,8 @@ export default function Latte() {
   const coins = useApp((s) => s.coins);
   const best = useApp((s) => s.latteBest);
   const record = useApp((s) => s.recordLatte);
+  const sound = useApp((s) => s.settings.latteSound);
+  const setSettings = useApp((s) => s.setSettings);
   const [mode, setMode] = useState<Mode>('learn');
   const [pattern, setPattern] = useState<PatternId>('heart');
   const [guide, setGuide] = useState(true);
@@ -105,6 +107,7 @@ export default function Latte() {
               <Chip key={p} label={t(`latte.pattern.${p}` as Key)} on={pattern === p} onPress={() => restart(p)} />
             ))}
             <Chip label={t('latte.guide')} on={guide} onPress={() => setGuide((g) => !g)} />
+            <Chip label={t('latte.sound')} on={sound} onPress={() => setSettings({ latteSound: !sound })} />
           </View>
           <View style={{ alignItems: 'center' }}>
             <LatteSim key={`${pattern}-${round}`} pattern={pattern} guide={guide} size={size} onDone={done} />

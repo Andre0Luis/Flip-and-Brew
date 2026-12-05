@@ -264,13 +264,13 @@ test('moedas pelo tempo bloqueado: o primeiro uso só marca o início e dias ant
   assert.equal(useApp.getState().creditPassive([usage(1), usage(2)], t), 0);
   assert.equal(useApp.getState().passive.since, '2026-11-10');
   assert.equal(useApp.getState().coins, 100);
-  // um dia depois, o dia 10 já terminou: 24 h - 6 h de tela - 6 h de sono rendem o teto
-  assert.equal(useApp.getState().creditPassive([usage(0), usage(1)], t + DAY), 60);
-  assert.equal(useApp.getState().coins, 160);
-  assert.deepEqual(useApp.getState().passive.notice, { coins: 60 });
+  // um dia depois, o dia 10 já terminou: 24 h - 6 h de tela - 6 h de sono = 12 h = 72 moedas
+  assert.equal(useApp.getState().creditPassive([usage(0), usage(1)], t + DAY), 72);
+  assert.equal(useApp.getState().coins, 172);
+  assert.deepEqual(useApp.getState().passive.notice, { coins: 72 });
   // abrir de novo não paga duas vezes
   assert.equal(useApp.getState().creditPassive([usage(0), usage(1)], t + DAY), 0);
-  assert.equal(useApp.getState().coins, 160);
+  assert.equal(useApp.getState().coins, 172);
   useApp.getState().dismissPassiveNotice();
   assert.equal(useApp.getState().passive.notice, null);
 });

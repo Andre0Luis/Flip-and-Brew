@@ -1,5 +1,7 @@
 import 'expo-router/entry';
 import { Platform } from 'react-native';
+// Define a tarefa em segundo plano antes de qualquer tela: o sistema pode abrir o app só para rodá-la.
+import './src/engine/backgroundTask';
 
 // O Android chama este manipulador, fora da interface do app, quando um widget é adicionado ou atualizado.
 if (Platform.OS === 'android') {

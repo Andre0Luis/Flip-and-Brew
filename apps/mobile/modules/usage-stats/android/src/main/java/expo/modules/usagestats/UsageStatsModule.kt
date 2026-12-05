@@ -1,19 +1,35 @@
 package expo.modules.usagestats
 
 import android.app.AppOpsManager
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
 import android.app.usage.UsageEvents
 import android.app.usage.UsageStatsManager
 import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.provider.Settings
+import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
-import java.util.Calendar
+import expo.modules.kotlin.records.Field
+import expo.modules.kotlin.records.Record
+
+/** O aviso fixo com o nível do copo. `endsAt` (horário) liga a contagem regressiva do copo em andamento. */
+class CupNotice : Record {
+  @Field var channelName: String = ""
+  @Field var title: String = ""
+  @Field var body: String = ""
+  @Field var progress: Int = 0
+  @Field var endsAt: Double = 0.0
+}
 
 /**
- * Lê do sistema quantas vezes o celular foi desbloqueado e por quanto tempo a tela ficou ligada.
- * Tudo fica no aparelho: o app só consulta o UsageStatsManager e nunca envia esses dados.
+ * Lê do sistema os eventos de tela (ligou, apagou, bloqueou, desbloqueou) e mostra o aviso fixo do copo.
+ * A conta de tempo de tela, desbloqueios e tempo offline fica no JavaScript (src/lib/screenEvents.ts), que tem testes.
+ * Os eventos ficam no aparelho.
  */
 class UsageStatsModule : Module() {
   private fun hasPermission(context: Context): Boolean {
@@ -44,62 +60,81 @@ class UsageStatsModule : Module() {
       null
     }
 
-    // Uma entrada por dia, do mais antigo ao de hoje. O Android guarda poucos dias de eventos,
-    // então os dias mais antigos podem vir com zeros.
-    Function("getDailyUsage") { days: Int ->
+    // Eventos de tela desde `since`, em ordem. O Android guarda poucos dias deles.
+    Function("getScreenEvents") { since: Double ->
       val result = mutableListOf<Map<String, Any>>()
       val context = appContext.reactContext ?: return@Function result
       if (!hasPermission(context)) return@Function result
 
       val manager = context.getSystemService(Context.USAGE_STATS_SERVICE) as UsageStatsManager
-      val now = System.currentTimeMillis()
-
-      val today = Calendar.getInstance()
-      today.set(Calendar.HOUR_OF_DAY, 0)
-      today.set(Calendar.MINUTE, 0)
-      today.set(Calendar.SECOND, 0)
-      today.set(Calendar.MILLISECOND, 0)
-
-      for (back in (days - 1) downTo 0) {
-        val dayCal = today.clone() as Calendar
-        dayCal.add(Calendar.DAY_OF_YEAR, -back)
-        val start = dayCal.timeInMillis
-        dayCal.add(Calendar.DAY_OF_YEAR, 1)
-        val end = minOf(dayCal.timeInMillis, now)
-
-        var unlocks = 0
-        var locks = 0
-        var screenMs = 0L
-        var onSince = -1L
-        var sawScreenEvent = false
-
-        val events = manager.queryEvents(start, end)
-        val event = UsageEvents.Event()
-        while (events.hasNextEvent()) {
-          events.getNextEvent(event)
-          val type = event.eventType
-          if (type == UsageEvents.Event.KEYGUARD_HIDDEN) {
-            unlocks++
-          } else if (type == UsageEvents.Event.SCREEN_INTERACTIVE) {
-            if (onSince < 0) onSince = event.timeStamp
-            sawScreenEvent = true
-          } else if (type == UsageEvents.Event.SCREEN_NON_INTERACTIVE) {
-            locks++ // a tela apagou ou foi bloqueada
-            if (onSince >= 0) {
-              screenMs += event.timeStamp - onSince
-            } else if (!sawScreenEvent) {
-              // a tela já estava ligada à meia-noite
-              screenMs += event.timeStamp - start
-            }
-            onSince = -1L
-            sawScreenEvent = true
-          }
+      val events = manager.queryEvents(since.toLong(), System.currentTimeMillis())
+      val event = UsageEvents.Event()
+      while (events.hasNextEvent()) {
+        events.getNextEvent(event)
+        when (event.eventType) {
+          UsageEvents.Event.SCREEN_INTERACTIVE,
+          UsageEvents.Event.SCREEN_NON_INTERACTIVE,
+          UsageEvents.Event.KEYGUARD_SHOWN,
+          UsageEvents.Event.KEYGUARD_HIDDEN,
+          UsageEvents.Event.DEVICE_SHUTDOWN,
+          UsageEvents.Event.DEVICE_STARTUP ->
+            result.add(mapOf("t" to event.timeStamp.toDouble(), "k" to event.eventType))
         }
-        if (onSince >= 0) screenMs += end - onSince
-
-        result.add(mapOf("dayStart" to start, "unlocks" to unlocks, "locks" to locks, "screenMs" to screenMs))
       }
       result
     }
+
+    Function("showCupNotification") { notice: CupNotice ->
+      val context = appContext.reactContext ?: return@Function false
+      show(context, notice)
+    }
+
+    Function("hideCupNotification") {
+      val context = appContext.reactContext ?: return@Function null
+      NotificationManagerCompat.from(context).cancel(NOTIFICATION_ID)
+      null
+    }
+  }
+
+  private fun show(context: Context, notice: CupNotice): Boolean {
+    val manager = NotificationManagerCompat.from(context)
+    if (!manager.areNotificationsEnabled()) return false
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+      val channel = NotificationChannel(CHANNEL, notice.channelName, NotificationManager.IMPORTANCE_LOW)
+      channel.setShowBadge(false)
+      manager.createNotificationChannel(channel)
+    }
+    val builder = NotificationCompat.Builder(context, CHANNEL)
+      .setSmallIcon(R.drawable.ic_stat_cup)
+      .setColor(0xFFB8782E.toInt())
+      .setContentTitle(notice.title)
+      .setContentText(notice.body)
+      .setStyle(NotificationCompat.BigTextStyle().bigText(notice.body))
+      .setProgress(100, notice.progress.coerceIn(0, 100), false)
+      .setOngoing(true)
+      .setOnlyAlertOnce(true)
+      .setSilent(true)
+      .setShowWhen(false)
+      .setCategory(NotificationCompat.CATEGORY_STATUS)
+
+    val endsAt = notice.endsAt.toLong()
+    val left = endsAt - System.currentTimeMillis()
+    if (left > 0) {
+      builder.setShowWhen(true).setWhen(endsAt).setUsesChronometer(true).setChronometerCountDown(true).setTimeoutAfter(left)
+    }
+    context.packageManager.getLaunchIntentForPackage(context.packageName)?.let {
+      builder.setContentIntent(PendingIntent.getActivity(context, 0, it, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
+    }
+    return try {
+      manager.notify(NOTIFICATION_ID, builder.build())
+      true
+    } catch (e: SecurityException) {
+      false
+    }
+  }
+
+  private companion object {
+    const val CHANNEL = "cup-level"
+    const val NOTIFICATION_ID = 48120
   }
 }

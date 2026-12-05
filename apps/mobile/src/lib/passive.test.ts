@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { NO_PASSIVE, PASSIVE_MAX_COINS_PER_DAY, applyPlan, eligibleMin, normalizeSleep, passiveCoins, planPassive } from './passive';
+import { NO_PASSIVE, applyPlan, eligibleMin, normalizeSleep, passiveCoins, planPassive } from './passive';
 import { dayKey } from './stats';
 import type { UsageDay } from './usage';
 
@@ -27,10 +27,11 @@ test('o tempo dos copos não conta duas vezes', () => {
   assert.equal(eligibleMin(day(1, 6), 360, 5000, now), 0);
 });
 
-test('10 minutos valem 1 moeda e o dia tem teto', () => {
+test('10 minutos valem 1 moeda, sem teto: o freio é o sono mínimo', () => {
   assert.equal(passiveCoins(59), 5);
   assert.equal(passiveCoins(60), 6);
-  assert.equal(passiveCoins(720), PASSIVE_MAX_COINS_PER_DAY);
+  assert.equal(passiveCoins(720), 72);
+  assert.equal(passiveCoins(1080), 108); // um dia inteiro sem tocar no celular, depois de 6 h de sono
 });
 
 test('o sono mínimo fica entre 4 e 9 horas, de meia em meia hora', () => {
@@ -44,7 +45,7 @@ test('só dias terminados, depois de "since", com dados e ainda não pagos entra
   const days = [day(0, 1), day(1, 6), day(2, 6), day(9, 6), { dayStart: start(3), unlocks: 0, locks: 0, screenMs: 0 }];
   const plan = planPassive({ ...base, days, credited: [dayKey(start(2))] });
   assert.deepEqual(plan.credits.map((c) => c.day), [dayKey(start(1))]); // hoje, dia pago, anterior ao since e sem dados ficam de fora
-  assert.equal(plan.total, PASSIVE_MAX_COINS_PER_DAY);
+  assert.equal(plan.total, 72);
 });
 
 test('aplicar o plano anota os dias e o aviso; rodar de novo não paga duas vezes', () => {
@@ -74,5 +75,5 @@ test('iPhone: dia acompanhado sem tela rende, dia que o monitor não acompanhou 
     plan.credits.map((c) => c.day),
     [dayKey(start(2)), dayKey(start(1))],
   );
-  assert.equal(plan.credits[0].coins, PASSIVE_MAX_COINS_PER_DAY);
+  assert.equal(plan.credits[0].coins, 108);
 });

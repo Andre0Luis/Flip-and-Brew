@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View, type StyleProp, type TextInputProps, type TextProps, type ViewStyle } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View, type StyleProp, type TextInputProps, type TextProps, type ViewStyle, Switch } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import * as Haptics from 'expo-haptics';
@@ -268,6 +268,24 @@ export function Field({ label, error, ...input }: TextInputProps & { label: stri
           </Pressable>
         )}
       </View>
+    </View>
+  );
+}
+
+/** Um ajuste com chave de liga e desliga: título, explicação e o botão. */
+export function SwitchRow({ title, hint, value, onChange }: { title: string; hint: string; value: boolean; onChange: (v: boolean) => void }) {
+  const { c } = useTheme();
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+      <View style={{ flex: 1, gap: 2 }}>
+        <Txt v="title" style={{ fontSize: 15 }}>
+          {title}
+        </Txt>
+        <Txt v="small" color="muted">
+          {hint}
+        </Txt>
+      </View>
+      <Switch value={value} onValueChange={onChange} trackColor={{ true: c.accent, false: c.line }} thumbColor={c.surface} accessibilityLabel={title} />
     </View>
   );
 }

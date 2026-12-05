@@ -3,6 +3,8 @@ export type ArticleText = { title: string; summary: string; oneLine: string; inA
 export type PracticeText = { title: string; text: string };
 export type LatteLessonText = { title: string; summary: string; steps: string[]; tips: string[] };
 export type ItemText = { name: string; blurb: string };
+/** Um assunto da tela de ajuda. */
+export type HelpTopic = { id: string; title: string; body: string[] };
 
 /** Texto da tela "Por que este app existe", escrito pelo criador. */
 export type CreatorText = { title: string; byline: string; motto: string; blocks: { heading: string; text: string }[]; closing: string; signature: string };
@@ -11,6 +13,8 @@ export type Content = {
   creator: CreatorText;
   /** lições da aba Latte art: milk, pour, heart, tulip, rosetta */
   latte: Record<string, LatteLessonText>;
+  /** assuntos da tela de ajuda, na ordem em que aparecem */
+  help: HelpTopic[];
   quotes: Record<string, QuoteText>;
   articles: Record<string, ArticleText>;
   practices: Record<string, PracticeText>;

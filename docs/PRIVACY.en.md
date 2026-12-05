@@ -6,7 +6,7 @@ Flip & Brew works without an account. Without one, cups, coins, items, mood, dai
 
 ## Usage access and Screen Time (optional)
 
-If you allow it, the app reads from Android how many times the phone was unlocked and how long the screen was on. On iPhone, with Screen Time access, the app only gets an estimate of each day's screen time, in 15-minute steps, which an extension of the app itself saves on the device. These numbers stay on the device and do not show which apps you use. The app uses them, on the device itself, to work out coins for the time the screen stayed locked. You can revoke the permission at any time in Android settings or, on iPhone, in Settings › Screen Time.
+If you allow it, the app reads from Android when the screen turned on, turned off, locked and unlocked, to know how many times the phone was unlocked and for how long it was used. On iPhone, with Screen Time permission, the app only gets an estimate of each day’s screen time, in 15 minute steps, written on the device by the app’s own extension. These details stay on the device and do not show which apps you use. With them the app calculates offline time and coins on the device. If you use the Community and keep the option to add automatic time to the ranking, only your weekly total of offline minutes is sent to the server, never screen time, unlocks or hours. You can turn this off in Settings and revoke the permission at any time in Android settings or, on iPhone, in Settings › Screen Time.
 
 ## Motion sensor
 
@@ -14,7 +14,7 @@ The accelerometer is used only to know whether the phone is face down. Readings 
 
 ## Notifications (optional)
 
-The notices (cup ready, quote of the day in the morning and check-in reminder) are local notifications created on the device itself, without going through a server. You turn each one on or off in Settings.
+Notices (cup ready, morning quote, check-in reminder, daily summary, 100 unlocks, pinned cup and community news) are created on the device. For community ones the app checks our server from time to time, and the notice never says who liked or commented. Each one can be turned on or off in Settings.
 
 ## Purchases
 
@@ -38,7 +38,7 @@ The app shows an ad banner at the bottom of some screens, provided by Google AdM
 
 ## Community, photos and ranking
 
-In Community you choose a handle, add friends and publish posts with a title, caption and up to 3 photos. Photos are resized and compressed on your device before upload and are kept in private storage: only you and your friends see them, through links that expire after an hour. You can delete your posts and comments at any time. The weekly ranking uses your offline time and the number of cups for the week; among friends it always shows, and in the global ranking only if you turn that option on. You can block someone, and people you block can no longer see what you publish.
+In Community you choose a handle, add friends and publish posts with a title, caption and up to 3 photos. Photos are resized and compressed on your device before upload and are kept in private storage: only you and your friends see them, through links that expire after an hour. You can delete your posts and comments at any time. The weekly ranking uses your offline time (cups and, if you allow it, time with the phone left alone) and the number of cups for the week; among friends it always shows, and in the global ranking only if you turn that option on. You can block someone, and people you block can no longer see what you publish.
 
 ## Where the data lives
 

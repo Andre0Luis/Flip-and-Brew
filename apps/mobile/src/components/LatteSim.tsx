@@ -5,6 +5,8 @@ import { Bar, Txt } from '@/components/ui';
 import { useI18n, type Key } from '@/i18n';
 import { GUIDE, type PatternId, type Result } from '@/lib/latte';
 import { createLatteGesture, type PourStatus } from '@/lib/latteGesture';
+import { createLatteSounds } from '@/lib/sounds';
+import { useApp } from '@/store/useApp';
 
 /**
  * Simulador de latte art. O dedo é o bico da jarra: parado, a poça cresce; andando rápido, o traço afina.
@@ -16,11 +18,22 @@ export function LatteSim({ pattern, guide, size, onDone }: { pattern: PatternId;
   const [left, setLeft] = useState(1);
   const [cut, setCut] = useState('');
   const [status, setStatus] = useState<PourStatus>('idle');
+  const soundOn = useApp((s) => s.settings.latteSound);
+  const [sounds] = useState(createLatteSounds);
+  useEffect(() => sounds.dispose, [sounds]);
+  useEffect(() => {
+    if (soundOn && status === 'pouring') sounds.pour();
+    else sounds.stop();
+  }, [sounds, soundOn, status]);
   // O gesto guarda estado mutável, então nasce uma vez (inicializador preguiçoso) e fica fora das regras do compilador.
   const [gesture] = useState(() => createLatteGesture({ onStatus: setStatus, onMilk: setMilk, onLeft: setLeft, onCut: setCut, onDone }, { size, pattern }));
   useEffect(() => {
-    gesture.update({ size, pattern }, { onStatus: setStatus, onMilk: setMilk, onLeft: setLeft, onCut: setCut, onDone });
-  }, [gesture, size, pattern, onDone]);
+    const done = (r: Result) => {
+      if (soundOn) sounds.result(r.stars >= 2);
+      onDone(r);
+    };
+    gesture.update({ size, pattern }, { onStatus: setStatus, onMilk: setMilk, onLeft: setLeft, onCut: setCut, onDone: done });
+  }, [gesture, size, pattern, onDone, sounds, soundOn]);
   useEffect(() => gesture.dispose, [gesture]);
 
   const hint =

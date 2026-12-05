@@ -4,15 +4,19 @@ plugins {
 }
 
 group = 'expo.modules.usagestats'
-version = '0.1.0'
+version = '0.2.0'
 
 android {
   namespace "expo.modules.usagestats"
   defaultConfig {
-    versionCode 1
-    versionName "0.1.0"
+    versionCode 2
+    versionName "0.2.0"
   }
   lintOptions {
     abortOnError false
   }
+}
+
+dependencies {
+  implementation "androidx.core:core:1.13.1"
 }

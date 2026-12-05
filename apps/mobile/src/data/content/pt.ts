@@ -1,6 +1,114 @@
 import type { Content } from './types';
 
 export const pt: Content = {
+  "help": [
+    {
+      "id": "cup",
+      "title": "O copo",
+      "body": [
+        "Escolha a cafeteira no Início e toque em Começar, ou vire o celular com a tela para baixo.",
+        "O copo enche enquanto você fica longe. A contagem usa o relógio, então continua certa com a tela apagada.",
+        "Pegar o celular encerra o copo. Parou cedo? Você leva o que encheu. Menos de 30 segundos não conta.",
+        "Se o copo não iniciar ao virar, calibre o sensor em Ajustes."
+      ]
+    },
+    {
+      "id": "offline",
+      "title": "Celular guardado também conta",
+      "body": [
+        "Com o acesso ao uso (no iPhone, o Tempo de Uso), o tempo com a tela bloqueada vira tempo offline sozinho. Não precisa abrir o app nem começar um copo.",
+        "Olhar a hora ou uma notificação na tela de bloqueio não quebra a conta: só vale como uso o tempo desbloqueado.",
+        "Só o seu sono mínimo fica de fora (6 h por padrão; ajuste em Ajustes, de 4 a 9 h). O tempo dos copos não conta duas vezes.",
+        "Esse tempo aparece no Início, no registro do Bem-estar e no ranking da semana. Meta, sequência e equilíbrio continuam contando só os copos.",
+        "No iPhone o tempo de tela é uma estimativa de 15 em 15 minutos, e não há contagem de desbloqueios."
+      ]
+    },
+    {
+      "id": "coins",
+      "title": "Moedas e loja",
+      "body": [
+        "No copo, cada minuto vira 1 moeda. Cafeteira, xícara e pacote de café podem aumentar o ganho.",
+        "Pelo celular guardado: 1 moeda a cada 10 minutos depois do sono mínimo, sem teto por dia. O pagamento de um dia entra no dia seguinte.",
+        "Missões, a prática do dia e os artigos também rendem. As moedas compram cafeteiras, xícaras e cafés na Guia.",
+        "Check-in em dias seguidos e tempo offline dão desconto nas cafeteiras."
+      ]
+    },
+    {
+      "id": "notices",
+      "title": "Avisos",
+      "body": [
+        "Em Ajustes você liga a frase da manhã, o lembrete do check-in e o resumo do dia às 20h.",
+        "No Android há também o alerta aos 100 desbloqueios e o copo fixo na barra, que mostra o nível enchendo.",
+        "Curtidas e comentários chegam sem o nome de quem foi.",
+        "Com o app fechado, o sistema decide quando atualizar, então um aviso pode atrasar. No iPhone isso pode levar mais tempo."
+      ]
+    },
+    {
+      "id": "community",
+      "title": "Comunidade e ranking",
+      "body": [
+        "Escolha um apelido, procure amigos pelo apelido e aceite os pedidos.",
+        "Posts, fotos, curtidas e comentários só aparecem para você e os seus amigos.",
+        "O ranking soma o tempo offline desde segunda e é enviado sozinho. Entre amigos aparece sempre; no geral, só se você ligar.",
+        "No ranking o sono descontado nunca é menor que 6 h. Você pode desligar a soma do tempo automático em Ajustes."
+      ]
+    },
+    {
+      "id": "wellbeing",
+      "title": "Bem-estar",
+      "body": [
+        "Resumo traz as missões, a meta, o registro do tempo offline e o uso do celular.",
+        "Equilíbrio vai de 0 a 100: metade é a meta diária, 30% são copos terminados e 20% a sequência.",
+        "Um dia entra na sequência com pelo menos 10 minutos em copos.",
+        "Em Padrões você vê horários fortes, o que interrompe os seus copos, humor e energia."
+      ]
+    },
+    {
+      "id": "pomodoro",
+      "title": "Pomodoro",
+      "body": [
+        "No Início, troque para o modo Pomodoro: 25 minutos de foco e 5 de pausa, com uma pausa longa a cada 4 focos.",
+        "Os tempos são ajustáveis em Ajustes."
+      ]
+    },
+    {
+      "id": "latte",
+      "title": "Latte art",
+      "body": [
+        "Em Aprender você lê o passo a passo do leite, do despejo e de cada desenho.",
+        "No simulador o dedo é o bico da jarra: parado, a poça cresce; andando rápido, o traço afina.",
+        "Cada xícara aceita um despejo só. Termine com uma puxada rápida atravessando o desenho.",
+        "O som pode ser desligado no próprio simulador."
+      ]
+    },
+    {
+      "id": "widgets",
+      "title": "Widgets",
+      "body": [
+        "Há cinco widgets: frase do dia, copo em andamento, sequência e moedas, meta de hoje e missões.",
+        "No Android, segure um espaço vazio da tela inicial e escolha Widgets. No iPhone, segure a tela, toque em Editar e depois em Adicionar widget."
+      ]
+    },
+    {
+      "id": "tips",
+      "title": "Dicas",
+      "body": [
+        "Comece com um copo curto num horário fixo, como logo depois do almoço.",
+        "Deixe o celular em outro cômodo: virar para baixo ajuda, longe ajuda mais.",
+        "Pegou o celular antes da hora? Anote o motivo. Os padrões mostram o que mais puxa você.",
+        "A primeira hora do dia sem tela vale ouro, e agora ela conta sozinha."
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "Seus dados",
+      "body": [
+        "Tela, desbloqueios e horários ficam no aparelho. O app não sabe quais apps você usa.",
+        "Para a comunidade vai só o total semanal de tempo offline e de copos.",
+        "A política completa e a exclusão da conta ficam em Ajustes."
+      ]
+    }
+  ],
   "creator": {
     "title": "Por que este app existe",
     "byline": "André Luis Teixeira, quem construiu o Flip & Brew",
@@ -146,7 +254,7 @@ export const pt: Content = {
       ]
     },
     "ma-847": {
-      "text": "Se algo externo te aflige, não é a coisa que te perturba, mas o teu julgamento sobre ela. E está em teu poder apagá-lo.",
+      "text": "Se algo externo aflige você, não é a coisa que perturba, mas o seu julgamento sobre ela. E está em seu poder apagá-lo.",
       "author": "Marco Aurélio",
       "source": "Meditações, 8.47",
       "context": "Marco Aurélio devolve o poder à pessoa: se o incômodo vem do julgamento, o julgamento pode mudar. É um exercício diário, não um estado de calma permanente.",
@@ -156,7 +264,7 @@ export const pt: Content = {
       ]
     },
     "ep-8": {
-      "text": "Não peças que os acontecimentos aconteçam como queres. Quer que aconteçam como acontecem, e viverás bem.",
+      "text": "Não peça que os acontecimentos sejam como você quer. Queira que sejam como são, e você viverá bem.",
       "author": "Epicteto",
       "source": "Manual, 8",
       "context": "Aceitar não é desistir. É parar de gastar energia contra o que já aconteceu e dirigi-la ao que ainda dá para fazer. Quando o copo é interrompido, o próximo ainda pode ser feito.",

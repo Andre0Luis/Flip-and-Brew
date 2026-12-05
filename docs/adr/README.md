@@ -42,6 +42,7 @@ Formato de cada ADR: Status · Data · Contexto · Decisão · Alternativas desc
 | [0030](0030-assinatura-desligada-so-compras.md) | Assinatura desligada: o app vende só moedas e a remoção de anúncios | Aceita |
 | [0031](0031-moedas-protegidas-no-servidor-e-token.md) | Moedas protegidas no servidor e por que não há token na blockchain agora | Aceita (etapa 1) |
 | [0032](0032-aba-latte-art-precos-e-novidades.md) | Aba Latte art, preços da loja pela metade e aviso de novidades | Aceita |
+| [0033](0033-tempo-offline-automatico-e-avisos.md) | Tempo offline automático, ranking sem toque, avisos e moedas sem teto | Aceita |
 | [0025](0025-app-em-apps-mobile-e-workflows-separados.md) | App em `apps/mobile` e workflows separados por área | Aceita |
 
 > **Nota de transição.** O ADR-0010 (contas e Firebase), partes do 0011, 0014 e 0015 (usuário de teste, página de exclusão, manual) descrevem o que chega com o **PR #7**. Se o #7 ainda não foi mergeado, esses arquivos de `docs/` e o código de contas ainda não estão no `main`.

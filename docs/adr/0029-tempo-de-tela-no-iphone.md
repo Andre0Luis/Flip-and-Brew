@@ -2,6 +2,8 @@
 
 **Status:** Aceita · **Data:** 2026-11 · **Complementa:** ADR-0007 (uso do sistema), ADR-0023 (moedas pelo tempo bloqueado)
 
+> **Atualização (ADR-0033):** os detalhes continuam no iPhone, mas o total semanal de tempo offline calculado a partir deles vai para o ranking, com ajuste para desligar. O teto de 60 moedas saiu.
+
 ## Contexto
 No Android, o módulo `usage-stats` lê desbloqueios, bloqueios e tempo de tela com o acesso ao uso, e o ADR-0023 paga moedas pelo tempo com a tela bloqueada. No iPhone isso não existia. A Apple aprovou o entitlement **Family Controls (Distribution)** para a conta do dono em 2026-11-08, o que libera as APIs de Tempo de Uso (Family Controls, Device Activity) fora do modo de desenvolvimento.
 

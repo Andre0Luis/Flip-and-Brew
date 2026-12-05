@@ -12,6 +12,7 @@ import { CloudSync } from '@/engine/CloudSync';
 import { QuoteSync } from '@/engine/QuoteSync';
 import { WidgetSync } from '@/engine/WidgetSync';
 import { Reminders } from '@/engine/Reminders';
+import { OfflineSync } from '@/engine/OfflineSync';
 import { WhatsNewModal } from '@/components/WhatsNewModal';
 import { useApp } from '@/store/useApp';
 import { useAuth } from '@/store/useAuth';
@@ -41,6 +42,7 @@ function Shell() {
       <WidgetSync />
       <QuoteSync />
       <Reminders />
+      <OfflineSync />
       {screen === 'loading' ? (
         // Espera o login guardado ser lido, para quem já entrou não ver a tela de entrar por um instante.
         <View style={{ flex: 1, backgroundColor: c.bg }} />
@@ -64,6 +66,7 @@ function Shell() {
             <Stack.Screen name="artigo/[id]" />
             <Stack.Screen name="frase/[id]" />
             <Stack.Screen name="ajustes" options={{ presentation: 'modal' }} />
+            <Stack.Screen name="ajuda" options={{ presentation: 'modal' }} />
             <Stack.Screen name="moedas" options={{ presentation: 'modal' }} />
             <Stack.Screen name="conta" />
             <Stack.Screen name="perfil" />

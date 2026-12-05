@@ -25,7 +25,8 @@ BEM-ESTAR QUE MOSTRA O PADRÃO
 • Check-in diário de energia, numa escala de xícaras, com histórico e calendário do mês.
 • Em que horas você consegue largar o celular, quais dias rendem mais e o que costuma te interromper.
 • Missões do dia, com moedas de recompensa.
-• Opcional: desbloqueios e tempo de tela do Android, lidos e guardados só no seu aparelho.
+• Opcional: o celular guardado conta sozinho como tempo offline, com desbloqueios e tempo de tela do Android. Os detalhes ficam no aparelho; só o total da semana vai para o ranking.
+• Resumo do dia às 20h e aviso aos 100 desbloqueios.
 
 LATTE ART
 • Aprenda o preparo do leite, o despejo e os desenhos coração, tulipa e rosetta.
@@ -78,7 +79,8 @@ BEM-ESTAR QUE MOSTRA O PADRÃO
 • Check-in diário de energia, numa escala de xícaras, com histórico e calendário do mês.
 • Em que horas você consegue largar o celular, quais dias rendem mais e o que costuma te interromper.
 • Missões do dia, com moedas de recompensa.
-• Opcional: tempo de tela do iPhone (Tempo de Uso), estimado e guardado só no seu aparelho.
+• Opcional: o iPhone guardado conta sozinho como tempo offline, pelo Tempo de Uso. Os detalhes ficam no aparelho; só o total da semana vai para o ranking.
+• Resumo do dia às 20h.
 
 LATTE ART
 • Aprenda o preparo do leite, o despejo e os desenhos coração, tulipa e rosetta.

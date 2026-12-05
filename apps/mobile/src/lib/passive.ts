@@ -4,9 +4,7 @@ import { hasData, lockedMs, type UsageDay } from './usage';
 
 /** Taxa bem abaixo da dos copos (1 moeda por minuto): guardar o celular rende, mas o copo rende muito mais. */
 export const PASSIVE_MIN_PER_COIN = 10;
-/** Teto por dia, para o tempo parado não virar fonte principal de moedas. */
-export const PASSIVE_MAX_COINS_PER_DAY = 60;
-/** Sono mínimo descontado todo dia do tempo bloqueado, em minutos. */
+/** Sono mínimo descontado todo dia do tempo bloqueado, em minutos. É o único freio: não há teto de moedas por dia (ADR-0033). */
 export const SLEEP_LIMITS = { min: 240, max: 540, step: 30, default: 360 } as const;
 /** Quantos dias de moeda passiva ficam anotados (o Android guarda poucos dias de uso, então mais que isso não faz sentido). */
 const KEEP_DAYS = 30;
@@ -32,7 +30,7 @@ export function eligibleMin(day: UsageDay, sleepMin: number, cupMin: number, now
   return Math.max(0, lockedMs(day, now) / 60_000 - normalizeSleep(sleepMin) - cupMin);
 }
 
-export const passiveCoins = (eligible: number) => Math.min(PASSIVE_MAX_COINS_PER_DAY, Math.floor(eligible / PASSIVE_MIN_PER_COIN));
+export const passiveCoins = (eligible: number) => Math.floor(eligible / PASSIVE_MIN_PER_COIN);
 
 export type PassivePlan = { credits: { day: string; coins: number }[]; total: number };
 

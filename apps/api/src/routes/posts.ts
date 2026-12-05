@@ -42,12 +42,15 @@ export function postRoutes(db: Db, storage: StorageProvider | undefined) {
   const cards = async (me: string, list: (typeof posts.$inferSelect)[]) => {
     if (!list.length) return [];
     const ids = list.map((p) => p.id);
-    const authors = await db.select(summary).from(profiles).where(inArray(profiles.id, [...new Set(list.map((p) => p.authorId))]));
-    const imgs = await db.select().from(postImages).where(inArray(postImages.postId, ids)).orderBy(postImages.position);
+    // As consultas não dependem umas das outras: juntas, o feed responde no tempo da mais lenta.
+    const [authors, imgs, likes, mine, comments] = await Promise.all([
+      db.select(summary).from(profiles).where(inArray(profiles.id, [...new Set(list.map((p) => p.authorId))])),
+      db.select().from(postImages).where(inArray(postImages.postId, ids)).orderBy(postImages.position),
+      db.select({ postId: postLikes.postId, n: count() }).from(postLikes).where(inArray(postLikes.postId, ids)).groupBy(postLikes.postId),
+      db.select({ postId: postLikes.postId }).from(postLikes).where(and(inArray(postLikes.postId, ids), eq(postLikes.userId, me))),
+      db.select({ postId: postComments.postId, n: count() }).from(postComments).where(inArray(postComments.postId, ids)).groupBy(postComments.postId),
+    ]);
     const urls = storage ? await storage.signRead(imgs.map((i) => i.path), READ_SECONDS) : new Map<string, string>();
-    const likes = await db.select({ postId: postLikes.postId, n: count() }).from(postLikes).where(inArray(postLikes.postId, ids)).groupBy(postLikes.postId);
-    const mine = await db.select({ postId: postLikes.postId }).from(postLikes).where(and(inArray(postLikes.postId, ids), eq(postLikes.userId, me)));
-    const comments = await db.select({ postId: postComments.postId, n: count() }).from(postComments).where(inArray(postComments.postId, ids)).groupBy(postComments.postId);
     const likeN = new Map(likes.map((x) => [x.postId, Number(x.n)]));
     const commentN = new Map(comments.map((x) => [x.postId, Number(x.n)]));
     const liked = new Set(mine.map((x) => x.postId));
@@ -98,8 +101,8 @@ export function postRoutes(db: Db, storage: StorageProvider | undefined) {
   /** Meus posts e os dos amigos, do mais novo para o mais velho. `before` é o `createdAt` (ISO) do último da página. */
   r.get('/feed', async (c) => {
     const me = c.get('profile').id;
-    const hidden = await blockedWith(db, me);
-    const ids = [me, ...(await friendIds(me)).filter((id) => !hidden.has(id))];
+    const [hidden, friends] = await Promise.all([blockedWith(db, me), friendIds(me)]);
+    const ids = [me, ...friends.filter((id) => !hidden.has(id))];
     const before = c.req.query('before');
     const cursor = before && !Number.isNaN(Date.parse(before)) ? new Date(before) : null;
     const list = await db

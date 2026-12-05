@@ -1,6 +1,6 @@
 # ADR-0017 · Pendências e riscos conhecidos
 
-**Status:** Aberto (atualize sempre que algo for resolvido ou surgir) · **Última revisão:** 2026-11-07
+**Status:** Aberto (atualize sempre que algo for resolvido ou surgir) · **Última revisão:** 2026-12-05
 
 Este arquivo é a **lista viva do que ainda não está pronto ou verificado**. Quando algo for resolvido, risque aqui e, se mudar uma decisão, escreva um ADR novo.
 
@@ -71,7 +71,11 @@ Este arquivo é a **lista viva do que ainda não está pronto ou verificado**. Q
 - [ ] **Domínio próprio** para o e-mail (hoje remetente verificado na Brevo; Gmail pode cair no spam) e para a Cloudflare.
 - [ ] Conta e chave da **Brevo**, remetente verificado e `ADMIN_EMAILS` nas variáveis da Vercel (o e-mail do dono não vai para o repositório).
 - [ ] Fases seguintes: mover o app para `apps/mobile`, amizade com aprovação, posts e imagens, ranking, mensagens, **Supabase Auth**, e-mail de boas-vindas, deploy na Vercel (plano gratuito só para testes), corte do Firebase, textos "sem conta".
-- [ ] **iPhone:** a Family Controls (Distribution) foi aprovada em 2026-11-08 e o tempo de tela estimado já existe no aparelho (ADR-0029), mas ele não pode ir para servidor; o ranking "menos celular" continua só no Android.
+- [x] **iPhone no ranking:** o tempo offline automático também vale no iPhone (ADR-0033): vai só o total semanal.
+- [ ] **Tempo offline automático** (ADR-0033): validar por alguns dias no Android (manhã sem tocar, ranking atualizando com o app fechado, resumo das 20h, 100 desbloqueios, copo fixo) e num iPhone. Economia de bateria de alguns fabricantes pode segurar a tarefa em segundo plano.
+- [ ] **Rótulos de privacidade:** declarar nas duas lojas que o total de tempo offline (derivado do uso) vai para a conta. Risco de a Apple questionar o uso do Tempo de Uso no ranking.
+- [ ] **Moedas sem teto** (ADR-0033): até 108 a 120 por dia só com o celular guardado; conferir se a economia segue equilibrada com os testadores.
+- [ ] **Avisos da comunidade são por consulta**, não push: atrasam. Push de verdade precisa de credenciais FCM e APNs.
 - [x] **Kotlin do módulo `usage-stats` compila** (build debug do Android passou em 2026-11-07, `:usage-stats:compileDebugKotlin`). Falta rodar num aparelho ou emulador e ver os números reais.
 
 - [ ] **App com o backend próprio** (ADR-0027): nunca rodou em aparelho. Faltam as 3 variáveis `EXPO_PUBLIC_*` (`apps/mobile/.env` e EAS), configurar o Supabase Auth (e-mail e SMTP da Brevo, Google com "skip nonce check", Apple), revogar o token da Apple na exclusão. A **tela de nova senha** existe (`/nova-senha`, ADR-0027), mas exige `flipandbrew://nova-senha` em Redirect URLs no painel do Supabase e nunca rodou em aparelho.

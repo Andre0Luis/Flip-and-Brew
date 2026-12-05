@@ -17,10 +17,11 @@ import { DEFAULT_CHECKIN_HOUR, DEFAULT_MORNING_HOUR } from '@/lib/reminders';
 import { cleanAvatar, type Avatar } from '@/lib/avatar';
 import { NO_PASSIVE, SLEEP_LIMITS, applyPlan, normalizeSleep, planPassive, type PassiveState } from '@/lib/passive';
 import type { UsageDay } from '@/lib/usage';
+import { recordUsage, type OfflineLog } from '@/lib/offline';
 import { LATEST_RELEASE } from '@/lib/whatsNew';
 import { ALL_BONUS, allClaimed, bonusClaimed, claimKey, missionsFor, pruneClaims } from '@/lib/missions';
 
-export const DEFAULT_SETTINGS: Settings = { language: 'pt', goalMin: 120, themeMode: 'system', autoStart: true, quickBrew: false, notifyOnDone: false, passiveCoins: true, sleepMin: SLEEP_LIMITS.default, dailyMorning: true, dailyCheckin: true, morningHour: DEFAULT_MORNING_HOUR, checkinHour: DEFAULT_CHECKIN_HOUR, dimDuringBrew: false, focusMode: 'coffee', pomodoro: DEFAULT_POMO, faceUpSign: 0 };
+export const DEFAULT_SETTINGS: Settings = { language: 'pt', goalMin: 120, themeMode: 'system', autoStart: true, quickBrew: false, notifyOnDone: false, passiveCoins: true, sleepMin: SLEEP_LIMITS.default, autoOffline: true, rankAuto: true, notifyUnlocks: true, notifyReport: true, notifyCommunity: true, cupNotification: false, latteSound: true, dailyMorning: true, dailyCheckin: true, morningHour: DEFAULT_MORNING_HOUR, checkinHour: DEFAULT_CHECKIN_HOUR, dimDuringBrew: false, focusMode: 'coffee', pomodoro: DEFAULT_POMO, faceUpSign: 0 };
 
 type State = {
   coins: number;
@@ -44,6 +45,10 @@ type State = {
   missionBonusDays: number;
   /** moedas pelo tempo com a tela bloqueada: desde quando conta, dias pagos e aviso pendente */
   passive: PassiveState;
+  /** registro do tempo offline lido do sistema, dia a dia; só no aparelho, fora do backup */
+  offlineLog: OfflineLog;
+  /** o que já foi avisado: o dia do aviso de desbloqueios e até onde a comunidade foi lida */
+  alerts: { unlockDay: string | null; communitySince: string | null };
   /** dicas de primeira vez já vistas (chaves como 'coins' e 'early') */
   seenTips: string[];
   /** perfil opcional (dados pessoais e preferências de café) */
@@ -93,6 +98,9 @@ type State = {
    */
   creditPassive: (days: UsageDay[], now?: number) => number;
   dismissPassiveNotice: () => void;
+  /** Guarda a leitura do sistema no registro offline (lib/offline.ts). */
+  recordUsage: (days: UsageDay[], now?: number) => void;
+  markAlerts: (patch: Partial<State['alerts']>) => void;
   /** Marca uma dica de primeira vez como vista. */
   markTip: (key: string) => void;
   /** Atualiza o perfil. Passe undefined para limpar um campo. */
@@ -128,6 +136,8 @@ const initial = {
   profile: {} as Profile,
   seenTips: [] as string[],
   passive: NO_PASSIVE,
+  offlineLog: {} as OfflineLog,
+  alerts: { unlockDay: null, communitySince: null } as State['alerts'],
   missionsClaimed: [] as string[],
   missionsDone: 0,
   missionBonusDays: 0,
@@ -177,6 +187,11 @@ export const useApp = create<State>()(
         return plan.total;
       },
       dismissPassiveNotice: () => set((st) => ({ passive: { ...st.passive, notice: null } })),
+      recordUsage: (days, now = Date.now()) => {
+        const log = recordUsage(get().offlineLog, days, now);
+        if (log !== get().offlineLog) set({ offlineLog: log });
+      },
+      markAlerts: (patch) => set((st) => ({ alerts: { ...st.alerts, ...patch } })),
       markTip: (key) => set((st) => (st.seenTips.includes(key) ? {} : { seenTips: [...st.seenTips, key] })),
       claimMission: (id, now = Date.now()) => {
         const st = get();
@@ -342,6 +357,8 @@ export const useApp = create<State>()(
         profile: s.profile,
         seenTips: s.seenTips,
         passive: s.passive,
+        offlineLog: s.offlineLog,
+        alerts: s.alerts,
         missionsClaimed: s.missionsClaimed,
         missionsDone: s.missionsDone,
         missionBonusDays: s.missionBonusDays,

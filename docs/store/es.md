@@ -25,7 +25,8 @@ BIENESTAR QUE MUESTRA EL PATRÓN
 • Check-in diario de energía, en una escala de tazas, con historial y calendario del mes.
 • A qué horas logras dejar el móvil, qué días rinden más y qué suele interrumpirte.
 • Misiones del día, con monedas de recompensa.
-• Opcional: desbloqueos y tiempo de pantalla de Android, leídos y guardados solo en tu dispositivo.
+• Opcional: el móvil guardado cuenta solo como tiempo offline, con los desbloqueos y el tiempo de pantalla de Android. Los detalles se quedan en el dispositivo; solo el total semanal va al ranking.
+• Resumen del día a las 20 h y aviso a los 100 desbloqueos.
 
 LATTE ART
 • Aprende la preparación de la leche, el vertido y los dibujos corazón, tulipán y rosetta.
@@ -78,7 +79,8 @@ BIENESTAR QUE MUESTRA EL PATRÓN
 • Check-in diario de energía, en una escala de tazas, con historial y calendario del mes.
 • A qué horas logras dejar el móvil, qué días rinden más y qué suele interrumpirte.
 • Misiones del día, con monedas de recompensa.
-• Opcional: tiempo de pantalla del iPhone (Tiempo de uso), estimado y guardado solo en tu dispositivo.
+• Opcional: el iPhone guardado cuenta solo como tiempo offline, con Tiempo de uso. Los detalles se quedan en el dispositivo; solo el total semanal va al ranking.
+• Resumen del día a las 20 h.
 
 LATTE ART
 • Aprende la preparación de la leche, el vertido y los dibujos corazón, tulipán y rosetta.

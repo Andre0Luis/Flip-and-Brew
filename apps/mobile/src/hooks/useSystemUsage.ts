@@ -4,9 +4,10 @@ import { useFocusEffect } from 'expo-router';
 import { countsUnlocks, getDailyUsage, hasUsageStatsPermission, isUsageStatsAvailable, requestUsageStatsPermission } from '../../modules/usage-stats';
 import { useI18n } from '@/i18n';
 import type { UsageDay } from '@/lib/usage';
+import { useApp } from '@/store/useApp';
 
 /**
- * Uso do sistema, depois que a pessoa autoriza. No Android: desbloqueios, bloqueios e tempo de tela.
+ * Uso do sistema, depois que a pessoa autoriza. No Android: desbloqueios, bloqueios e tempo de tela em uso.
  * No iPhone (`ios`): só o tempo de tela estimado pelo Tempo de Uso (ADR-0029).
  */
 export function useSystemUsage(days = 7) {
@@ -18,7 +19,10 @@ export function useSystemUsage(days = 7) {
     if (!isUsageStatsAvailable) return;
     const ok = hasUsageStatsPermission();
     setPermitted(ok);
-    setData(ok ? getDailyUsage(days).map((d) => ({ ...d, locks: d.locks ?? 0 })) : []);
+    const read = ok ? getDailyUsage(days) : [];
+    setData(read);
+    // Toda leitura entra no registro offline, que vale mesmo depois que o sistema apaga o histórico.
+    if (read.length) useApp.getState().recordUsage(read);
   }, [days]);
 
   useFocusEffect(refresh);
