@@ -39,6 +39,8 @@ export const pt = {
   'widget.goal': 'Meta de hoje',
   'widget.missions': 'Missões',
   'widget.minutes': 'min',
+  'widget.offlineToday': 'offline hoje',
+  'widget.last7': 'Últimos 7 dias',
   'tab.community': 'Comunidade',
   'tab.latte': 'Latte art',
   'latte.title': 'Latte art',

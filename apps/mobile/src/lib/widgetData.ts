@@ -1,13 +1,15 @@
 import { itemText } from '@/data/catalog';
 import { quoteOfDay } from '@/data/quotes';
-import { translate, type Lang } from '@/i18n';
+import { translate, weekdayInitial, type Lang } from '@/i18n';
+import { minutesLabel } from './format';
 import { missionsFor } from './missions';
-import { dayKey, streak, todayStats } from './stats';
+import { offlineDays, type OfflineLog } from './offline';
+import { dayKey, MIN_STREAK_MINUTES, streak, todayStats } from './stats';
 import type { Checkin, Session } from '@/store/types';
 
 /** Tudo o que os widgets (Android e iOS) mostram, já traduzido: os widgets rodam fora do app e não têm o i18n. */
 export type WidgetData = {
-  v: 1;
+  v: 2;
   updatedAt: number;
   lang: Lang;
   quote: { text: string; author: string };
@@ -17,6 +19,8 @@ export type WidgetData = {
   today: { minutes: number; goal: number; percent: number };
   missions: { done: number; total: number };
   energy: number | null;
+  /** tempo offline com a tela apagada somado aos copos (ADR-0033) */
+  offline: { todayMin: number; todayText: string; weekText: string; days: WidgetDay[] };
   labels: {
     quote: string;
     brew: string;
@@ -30,8 +34,13 @@ export type WidgetData = {
     goal: string;
     missions: string;
     minutes: string;
+    offlineToday: string;
+    last7: string;
   };
 };
+
+/** Um dos últimos 7 dias: altura da barra (0 a 100, em relação ao maior dia), inicial e se vale para a sequência. */
+export type WidgetDay = { label: string; pct: number; streak: boolean; today: boolean };
 
 export const WIDGET_DATA_KEY = 'flip-and-brew-widget-data';
 
@@ -44,6 +53,9 @@ export type WidgetSource = {
   goalMin: number;
   active: { brewerId: string; startedAt: number; targetMs: number } | null;
   language: Lang;
+  offlineLog?: OfflineLog;
+  sleepMin?: number;
+  autoOffline?: boolean;
 };
 
 export function buildWidgetData(src: WidgetSource, now = Date.now()): WidgetData {
@@ -56,8 +68,11 @@ export function buildWidgetData(src: WidgetSource, now = Date.now()): WidgetData
   const a = src.active;
   const elapsed = a ? Math.max(0, Math.min(now - a.startedAt, a.targetMs)) : 0;
   const energyToday = src.checkins.find((c) => c.day === dayKey(now));
+  const week = offlineDays(src.sessions, src.offlineLog ?? {}, { sleepMin: src.sleepMin ?? 360, includeAuto: src.autoOffline ?? true }, 7, now);
+  const top = Math.max(60, ...week.map((d) => d.totalMin));
+  const todayOffline = week[week.length - 1].totalMin;
   return {
-    v: 1,
+    v: 2,
     updatedAt: now,
     lang,
     quote: { text: q.text, author: `${q.author} · ${q.source}` },
@@ -74,6 +89,17 @@ export function buildWidgetData(src: WidgetSource, now = Date.now()): WidgetData
     today: { minutes: Math.round(today.minutes), goal: src.goalMin, percent: Math.min(100, Math.round((today.minutes / src.goalMin) * 100)) },
     missions: { done: ms.filter((m) => m.done).length, total: ms.length },
     energy: energyToday?.energy ?? null,
+    offline: {
+      todayMin: todayOffline,
+      todayText: minutesLabel(todayOffline),
+      weekText: minutesLabel(week.reduce((sum, d) => sum + d.totalMin, 0)),
+      days: week.map((d, i) => ({
+        label: weekdayInitial(lang, new Date(d.dayStart).getDay()),
+        pct: Math.round((d.totalMin / top) * 100),
+        streak: d.cupMin >= MIN_STREAK_MINUTES,
+        today: i === week.length - 1,
+      })),
+    },
     labels: {
       quote: t('widget.quote'),
       brew: t('widget.brew'),
@@ -87,6 +113,8 @@ export function buildWidgetData(src: WidgetSource, now = Date.now()): WidgetData
       goal: t('widget.goal'),
       missions: t('widget.missions'),
       minutes: t('widget.minutes'),
+      offlineToday: t('widget.offlineToday'),
+      last7: t('widget.last7'),
     },
   };
 }

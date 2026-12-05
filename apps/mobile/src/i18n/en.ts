@@ -39,6 +39,8 @@ export const en: Record<keyof typeof pt, string> = {
   'widget.goal': 'Today’s goal',
   'widget.missions': 'Missions',
   'widget.minutes': 'min',
+  'widget.offlineToday': 'offline today',
+  'widget.last7': 'Last 7 days',
   'tab.community': 'Community',
   'tab.latte': 'Latte art',
   'latte.title': 'Latte art',
