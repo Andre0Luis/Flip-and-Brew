@@ -14,6 +14,76 @@ export const pt: Content = {
     "closing": "Boa travessia.",
     "signature": "André Luis"
   },
+  "latte": {
+    "milk": {
+      "title": "O leite: a base de tudo",
+      "summary": "Sem microespuma bem feita, nenhum desenho aparece.",
+      "steps": [
+        "Use leite integral bem gelado e uma jarra limpa, só até a metade.",
+        "Vaporize com a ponta logo abaixo da superfície por 2 a 3 segundos, só para entrar um pouco de ar (um chiado leve, sem barulho de bolhas).",
+        "Afunde a ponta e deixe o leite girar em redemoinho até a jarra ficar quente na mão, perto de 60 °C.",
+        "Bata a base da jarra na bancada para estourar bolhas e gire o leite até ficar brilhante, como tinta de parede."
+      ],
+      "tips": [
+        "Leite fervido perde a doçura e não desenha. Pare quando a jarra ficar quente demais para segurar.",
+        "Se ficar com bolhas grandes, descarte e comece de novo: não tem conserto."
+      ]
+    },
+    "pour": {
+      "title": "O despejo: altura e fluxo",
+      "summary": "O mesmo leite faz desenhos diferentes só mudando como você derrama.",
+      "steps": [
+        "Incline a xícara cerca de 20 graus e comece com a jarra alta e o fluxo fino, no meio do café. O leite afunda e forma a base marrom.",
+        "Quando a xícara estiver pela metade, endireite-a devagar e aproxime o bico da superfície.",
+        "Aumente um pouco o fluxo: o leite passa a flutuar e o branco aparece.",
+        "Termine com um risco reto e rápido, que puxa o desenho e dá a forma final."
+      ],
+      "tips": [
+        "Perto demais no começo faz o branco aparecer antes da hora e estraga a base.",
+        "No simulador, segurar o dedo parado faz a poça crescer; mover rápido afina o traço."
+      ]
+    },
+    "heart": {
+      "title": "Coração",
+      "summary": "O primeiro desenho: uma poça redonda com a ponta puxada.",
+      "steps": [
+        "Segure o dedo no meio do copo, um pouco acima do centro, e deixe a poça crescer por uns 2 segundos.",
+        "Quando ela estiver do tamanho de uma moeda grande, tire o dedo da poça para baixo, em linha reta e rápido.",
+        "Vá até perto da borda do copo, passando pelo meio da poça."
+      ],
+      "tips": [
+        "Poça muito pequena vira um pontinho; muito grande ocupa o copo todo.",
+        "A puxada precisa ser reta e rápida. Se for devagar, o branco se espalha em vez de afinar."
+      ]
+    },
+    "tulip": {
+      "title": "Tulipa",
+      "summary": "Várias camadas de leite empilhadas, unidas por um risco no meio.",
+      "steps": [
+        "Faça uma poça pequena e pare por um instante.",
+        "Avance o dedo um pouco e faça outra poça sobre a anterior, e depois uma terceira, sempre no mesmo eixo.",
+        "Termine com um risco reto passando por todas as camadas."
+      ],
+      "tips": [
+        "Cada camada é menor que a anterior. A pausa entre elas é o que cria as pétalas.",
+        "Se as camadas saírem tortas, volte o dedo ao eixo do meio antes de cada poça."
+      ]
+    },
+    "rosetta": {
+      "title": "Rosetta",
+      "summary": "Folhas formadas por um balanço de lado a lado enquanto você recua.",
+      "steps": [
+        "Comece com uma poça pequena no fundo do copo.",
+        "Balance o dedo para a direita e para a esquerda, em movimentos curtos e rápidos, e ao mesmo tempo recue devagar para o meio do copo.",
+        "Faça de seis a dez balanços, mantendo a mesma largura.",
+        "Termine com um risco reto e rápido, de volta pelo meio, para fechar as folhas."
+      ],
+      "tips": [
+        "O balanço vem do pulso, não do braço. Movimento grande demais borra as folhas.",
+        "Recue devagar: se andar rápido, as folhas ficam espaçadas e finas."
+      ]
+    }
+  },
   "quotes": {
     "sq-13": {
       "text": "Sofremos mais na imaginação do que na realidade.",

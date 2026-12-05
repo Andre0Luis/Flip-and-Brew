@@ -15,7 +15,7 @@ O código anterior (planta, widget do Z Flip, loja antiga) está no histórico d
 
 Idiomas: português (padrão), inglês e espanhol. A troca fica em **Ajustes > Idioma** e vale para a interface, as frases, os artigos e as práticas.
 
-Telas: Início (frase do dia, cafeteira, copo), Guia (submenu Loja e Coleção; na Coleção o item em uso fica no topo), Bem-estar (equilíbrio, semana, calendário, padrões e Conquistas) e Aprender (prática do dia, artigos sobre antifragilidade, estoicismo, hábitos digitais e sono).
+Telas: Início (frase do dia, cafeteira, copo), Guia (submenu Loja e Coleção; na Coleção o item em uso fica no topo), Bem-estar (equilíbrio, semana, calendário, padrões e Conquistas) Aprender (prática do dia, artigos sobre antifragilidade, estoicismo, hábitos digitais e sono) e Latte art (lições e simulador de desenhos no café, ADR-0032).
 
 ## Decisões do projeto
 

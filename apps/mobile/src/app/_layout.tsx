@@ -12,6 +12,7 @@ import { CloudSync } from '@/engine/CloudSync';
 import { QuoteSync } from '@/engine/QuoteSync';
 import { WidgetSync } from '@/engine/WidgetSync';
 import { Reminders } from '@/engine/Reminders';
+import { WhatsNewModal } from '@/components/WhatsNewModal';
 import { useApp } from '@/store/useApp';
 import { useAuth } from '@/store/useAuth';
 import { getBackend } from '@/lib/cloud';
@@ -77,6 +78,7 @@ function Shell() {
           <Stack.Screen name="nova-senha" />
         </Stack>
       )}
+      {screen === 'app' && <WhatsNewModal />}
     </NavThemeProvider>
   );
 }

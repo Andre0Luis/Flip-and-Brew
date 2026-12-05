@@ -12,6 +12,7 @@ import { GoalPicker } from '@/components/GoalPicker';
 import { PassiveSettings } from '@/components/PassiveSettings';
 import { useAuth } from '@/store/useAuth';
 import { usePro } from '@/store/usePro';
+import { SUBSCRIPTIONS_ENABLED } from '@/lib/proRules';
 import { RemoveAdsCard } from '@/components/RemoveAdsCard';
 import { adsEnabled } from '@/lib/ads';
 import { presentCustomerCenter, presentPaywall, purchasesConfigured } from '@/lib/purchases';
@@ -236,7 +237,8 @@ export default function Ajustes() {
       </Card>
       )}
 
-      {purchasesConfigured && (
+      {/* Assinatura Pro desligada por enquanto (ADR-0030): ligue SUBSCRIPTIONS_ENABLED em lib/proRules.ts quando os produtos estiverem aprovados. */}
+      {purchasesConfigured && SUBSCRIPTIONS_ENABLED && (
         <Card style={{ gap: 10 }}>
           <Txt v="title">{t('pro.title')}</Txt>
           <Txt v="small" color="muted">
@@ -257,6 +259,21 @@ export default function Ajustes() {
             tone="quiet"
             onPress={() => void pro.restore().then(() => setProMsg(t('pro.restored')))}
           />
+          {proMsg && (
+            <Txt v="small" color="muted">
+              {proMsg}
+            </Txt>
+          )}
+        </Card>
+      )}
+
+      {purchasesConfigured && !SUBSCRIPTIONS_ENABLED && (
+        <Card style={{ gap: 10 }}>
+          <Txt v="title">{t('pro.restoreTitle')}</Txt>
+          <Txt v="small" color="muted">
+            {t('pro.restoreBody')}
+          </Txt>
+          <Button label={t('pro.restore')} tone="quiet" onPress={() => void pro.restore().then(() => setProMsg(t('pro.restored')))} />
           {proMsg && (
             <Txt v="small" color="muted">
               {proMsg}

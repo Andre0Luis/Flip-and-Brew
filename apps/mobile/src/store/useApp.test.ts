@@ -1,3 +1,4 @@
+import { LATEST_RELEASE, shouldShowWhatsNew } from '@/lib/whatsNew';
 import test, { beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { DEFAULT_SETTINGS, useApp } from './useApp';
@@ -77,10 +78,10 @@ test('parar cedo rende o proporcional e abaixo de 30 s a sessão é descartada',
 
 test('comprar: saldo, item já seu e item que só abre por sequência', () => {
   const st = useApp.getState();
-  assert.equal(st.buy('press'), 'poor'); // 600 moedas, há 100
+  assert.equal(st.buy('press'), 'poor'); // 300 moedas, há 100
   useApp.getState().addCoins(900);
   assert.equal(useApp.getState().buy('press'), 'ok');
-  assert.equal(useApp.getState().coins, 400); // 1000 - 600, sem desconto ainda
+  assert.equal(useApp.getState().coins, 700); // 1000 - 300, sem desconto ainda
   assert.equal(useApp.getState().buy('press'), 'owned');
   assert.equal(useApp.getState().buy('chemex'), 'locked');
   assert.equal(useApp.getState().buy('inexistente'), 'locked');
@@ -90,10 +91,10 @@ test('o desconto de check-in seguido vale na compra da cafeteira, mas não na x�
   const day = 86_400_000;
   const now = Date.now();
   useApp.setState({ coins: 20_000, checkins: Array.from({ length: 10 }, (_, i) => ({ day: dayKey(now - i * day), energy: 3, at: now - i * day })) });
-  assert.equal(useApp.getState().buy('moka'), 'ok'); // 3300 com 10% de desconto = 2970
-  assert.equal(useApp.getState().coins, 17_030);
+  assert.equal(useApp.getState().buy('moka'), 'ok'); // 1650 com 10% de desconto = 1485
+  assert.equal(useApp.getState().coins, 18_515);
   assert.equal(useApp.getState().buy('camp'), 'ok'); // série especial: preço cheio
-  assert.equal(useApp.getState().coins, 13_980); // 17030 - 3050
+  assert.equal(useApp.getState().coins, 16_990); // 18515 - 1525
 });
 
 test('a combinação cafeteira + xícara aumenta as moedas do copo cheio', () => {
@@ -289,4 +290,31 @@ test('moedas pelo tempo bloqueado: com o ajuste desligado nada acontece, e um so
 test('os lembretes diários (frase da manhã e check-in) vêm ligados em quem instala agora', () => {
   assert.equal(DEFAULT_SETTINGS.dailyMorning, true);
   assert.equal(DEFAULT_SETTINGS.dailyCheckin, true);
+});
+
+test('latte art: guarda só a melhor nota de cada desenho', () => {
+  assert.equal(useApp.getState().recordLatte('heart', 60), true);
+  assert.equal(useApp.getState().recordLatte('heart', 50), false);
+  assert.equal(useApp.getState().recordLatte('heart', 60), false);
+  assert.equal(useApp.getState().recordLatte('heart', 72), true);
+  assert.equal(useApp.getState().recordLatte('tulip', 10), true);
+  assert.deepEqual(useApp.getState().latteBest, { heart: 72, tulip: 10 });
+});
+
+test('novidades: quem instala agora não vê o aviso, quem já usava o app vê uma vez', () => {
+  useApp.setState({ onboarded: false, seenRelease: null });
+  useApp.getState().setOnboarded(true);
+  assert.equal(useApp.getState().seenRelease, LATEST_RELEASE);
+
+  useApp.setState({ onboarded: true, seenRelease: null }); // atualizou de uma versão sem o aviso
+  assert.equal(shouldShowWhatsNew({ onboarded: true, tutorialDone: true, seenRelease: useApp.getState().seenRelease }), true);
+  useApp.getState().markReleaseSeen();
+  assert.equal(useApp.getState().seenRelease, LATEST_RELEASE);
+});
+
+test('refazer a introdução pelos ajustes não apaga o que a pessoa já viu', () => {
+  useApp.setState({ onboarded: true, seenRelease: 'r1' });
+  useApp.getState().setOnboarded(false);
+  useApp.getState().setOnboarded(true);
+  assert.equal(useApp.getState().seenRelease, 'r1');
 });

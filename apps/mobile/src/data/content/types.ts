@@ -1,6 +1,7 @@
 export type QuoteText = { text: string; author: string; source: string; context: string; tryToday: string[] };
 export type ArticleText = { title: string; summary: string; oneLine: string; inApp: string; body: string[]; tryToday: string[] };
 export type PracticeText = { title: string; text: string };
+export type LatteLessonText = { title: string; summary: string; steps: string[]; tips: string[] };
 export type ItemText = { name: string; blurb: string };
 
 /** Texto da tela "Por que este app existe", escrito pelo criador. */
@@ -8,6 +9,8 @@ export type CreatorText = { title: string; byline: string; motto: string; blocks
 
 export type Content = {
   creator: CreatorText;
+  /** lições da aba Latte art: milk, pour, heart, tulip, rosetta */
+  latte: Record<string, LatteLessonText>;
   quotes: Record<string, QuoteText>;
   articles: Record<string, ArticleText>;
   practices: Record<string, PracticeText>;

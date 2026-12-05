@@ -83,6 +83,10 @@ Este arquivo é a **lista viva do que ainda não está pronto ou verificado**. Q
 - [ ] **Login obrigatório** (ADR-0028): implementado, nunca rodou em aparelho com o portão completo. Antes de ligar o backend no `production` do EAS: textos "sem conta" nas lojas e na política de privacidade (que ainda cita só o Firebase), **conta de teste para os revisores**, e "Entrar com a Apple" no iPhone. Confirmação de e-mail do Supabase ficou desligada de propósito.
 - [ ] **Lembretes ligados por padrão** só em instalações novas; a permissão de notificações é pedida nos primeiros passos.
 
+- [ ] **Apple, versão 1.0.0 (5) recusada em 2026-11-10** (2.1(b) assinaturas sem produto enviado; 2.3.10 descrição cita Android). No código: Pro desligado ([ADR-0030](0030-assinatura-desligada-so-compras.md)). Falta, só o dono: colar a descrição da App Store sem Android (`docs/store/*.md`), criar e enviar os produtos `coins_*` e `remove_ads` com captura de revisão, subir o build novo e responder à revisão.
+- [ ] **Moedas na blockchain / livro-razão no servidor** ([ADR-0031](0031-moedas-protegidas-no-servidor-e-token.md)): a etapa 1 (guarda e auditoria no backup) está pronta; o livro-razão e qualquer token seguem abertos. Revisar `snapshot.coins_suspect` no `audit_log` de vez em quando.
+- [ ] **Latte art** ([ADR-0032](0032-aba-latte-art-precos-e-novidades.md)): o simulador só passou por testes automáticos; falta ajustar a sensibilidade num aparelho (tempo para a poça crescer, velocidade da puxada).
+
 ## Dívidas técnicas
 - [ ] O histórico de uso do sistema é curto (o Android guarda poucos dias).
 - [ ] Testes de interface automatizados no aparelho não existem; só o roteiro manual.

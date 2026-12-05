@@ -15,6 +15,7 @@ const ITEMS: Record<string, { label: Key; icon: IconName }> = {
   guia: { label: 'tab.guide', icon: 'bag' },
   'bem-estar': { label: 'tab.wellbeing', icon: 'heart' },
   aprender: { label: 'tab.learn', icon: 'book' },
+  latte: { label: 'tab.latte', icon: 'latte' },
   comunidade: { label: 'tab.community', icon: 'people' },
 };
 
@@ -45,7 +46,7 @@ function TabBar({ state, navigation }: TabBarProps) {
             style={{ flex: 1, alignItems: 'center', gap: 3, paddingVertical: 2 }}
           >
             <Icon name={item.icon} color={color} />
-            <Txt v="small" style={{ fontSize: 11, lineHeight: 14, color }}>
+            <Txt v="small" numberOfLines={1} style={{ fontSize: 11, lineHeight: 14, color }}>
               {t(item.label)}
             </Txt>
             <View style={{ width: 4, height: 4, borderRadius: 2, backgroundColor: focused ? c.accent : 'transparent' }} />
@@ -63,6 +64,7 @@ export default function TabsLayout() {
       <Tabs.Screen name="guia" />
       <Tabs.Screen name="bem-estar" />
       <Tabs.Screen name="aprender" />
+      <Tabs.Screen name="latte" />
       <Tabs.Screen name="comunidade" />
     </Tabs>
   );

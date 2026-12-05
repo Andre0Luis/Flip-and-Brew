@@ -17,6 +17,7 @@ import { DEFAULT_CHECKIN_HOUR, DEFAULT_MORNING_HOUR } from '@/lib/reminders';
 import { cleanAvatar, type Avatar } from '@/lib/avatar';
 import { NO_PASSIVE, SLEEP_LIMITS, applyPlan, normalizeSleep, planPassive, type PassiveState } from '@/lib/passive';
 import type { UsageDay } from '@/lib/usage';
+import { LATEST_RELEASE } from '@/lib/whatsNew';
 import { ALL_BONUS, allClaimed, bonusClaimed, claimKey, missionsFor, pruneClaims } from '@/lib/missions';
 
 export const DEFAULT_SETTINGS: Settings = { language: 'pt', goalMin: 120, themeMode: 'system', autoStart: true, quickBrew: false, notifyOnDone: false, passiveCoins: true, sleepMin: SLEEP_LIMITS.default, dailyMorning: true, dailyCheckin: true, morningHour: DEFAULT_MORNING_HOUR, checkinHour: DEFAULT_CHECKIN_HOUR, dimDuringBrew: false, focusMode: 'coffee', pomodoro: DEFAULT_POMO, faceUpSign: 0 };
@@ -57,6 +58,10 @@ type State = {
   onboarded: boolean;
   /** o tutorial do Início (balões passo a passo) já foi visto */
   tutorialDone: boolean;
+  /** melhor nota (0 a 100) em cada desenho do simulador de latte art; só no aparelho, fora do backup */
+  latteBest: Record<string, number>;
+  /** última versão do aviso de novidades que a pessoa viu (lib/whatsNew.ts); null = nunca viu nenhuma */
+  seenRelease: string | null;
   /** a orientação logo após o cadastro (lembretes e moedas pelo tempo bloqueado) já foi vista neste aparelho */
   firstStepsDone: boolean;
   /** Início está na tela e em primeiro plano; usado para iniciar o copo ao virar o celular. */
@@ -65,6 +70,9 @@ type State = {
   lastEndedAt: number;
 
   setOnboarded: (v: boolean) => void;
+  markReleaseSeen: () => void;
+  /** Guarda a nota do simulador se for a melhor do desenho. Devolve true quando é um novo recorde. */
+  recordLatte: (pattern: string, score: number) => boolean;
   setAvatar: (a: Avatar | null) => void;
   finishFirstSteps: () => void;
   setTutorialDone: (v: boolean) => void;
@@ -129,6 +137,8 @@ const initial = {
   settings: DEFAULT_SETTINGS,
   avatar: null as Avatar | null,
   onboarded: false,
+  seenRelease: null as string | null,
+  latteBest: {} as Record<string, number>,
   firstStepsDone: false,
   tutorialDone: false,
   homeFocused: false,
@@ -140,7 +150,15 @@ export const useApp = create<State>()(
     (set, get) => ({
       ...initial,
 
-      setOnboarded: (v) => set({ onboarded: v }),
+      // Quem acaba de instalar termina a introdução sem ver "novidades": para essa pessoa, tudo é novo.
+      setOnboarded: (v) => set((st) => (v && !st.onboarded ? { onboarded: true, seenRelease: st.seenRelease ?? LATEST_RELEASE } : { onboarded: v })),
+      markReleaseSeen: () => set({ seenRelease: LATEST_RELEASE }),
+      recordLatte: (pattern, score) => {
+        const best = get().latteBest[pattern] ?? 0;
+        if (score <= best) return false;
+        set((st) => ({ latteBest: { ...st.latteBest, [pattern]: score } }));
+        return true;
+      },
       setAvatar: (a) => set({ avatar: a ? cleanAvatar(a) : null }),
       finishFirstSteps: () => set({ firstStepsDone: true }),
       setTutorialDone: (v) => set({ tutorialDone: v }),
@@ -286,7 +304,7 @@ export const useApp = create<State>()(
       startRest: (now = Date.now()) => set((st) => ({ rest: makeRest(pomodorosToday(st.sessions, now), now, normalizePomo(st.settings.pomodoro)) })),
       endRest: () => set({ rest: null }),
 
-      resetAll: () => set({ ...initial, settings: get().settings, onboarded: true }),
+      resetAll: () => set({ ...initial, settings: get().settings, onboarded: true, seenRelease: get().seenRelease }),
     }),
     {
       name: 'flip-and-brew-v2',
@@ -332,6 +350,8 @@ export const useApp = create<State>()(
         articlesRead: s.articlesRead,
         settings: s.settings,
         onboarded: s.onboarded,
+        seenRelease: s.seenRelease,
+        latteBest: s.latteBest,
         avatar: s.avatar,
         firstStepsDone: s.firstStepsDone,
         tutorialDone: s.tutorialDone,
