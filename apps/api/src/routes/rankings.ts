@@ -52,8 +52,10 @@ export function rankingRoutes(db: Db) {
     ids = [...new Set(ids)].filter((id) => !hidden.has(id));
     if (!ids.length) return c.json({ week, scope, entries: [] });
 
-    const people = await db.select({ id: profiles.id, handle: profiles.handle, displayName: profiles.displayName, avatarPath: profiles.avatarPath, bannedAt: profiles.bannedAt }).from(profiles).where(inArray(profiles.id, ids));
-    const stats = await db.select().from(weeklyStats).where(and(eq(weeklyStats.week, week), inArray(weeklyStats.userId, ids)));
+    const [people, stats] = await Promise.all([
+      db.select({ id: profiles.id, handle: profiles.handle, displayName: profiles.displayName, avatarPath: profiles.avatarPath, bannedAt: profiles.bannedAt }).from(profiles).where(inArray(profiles.id, ids)),
+      db.select().from(weeklyStats).where(and(eq(weeklyStats.week, week), inArray(weeklyStats.userId, ids))),
+    ]);
     const byUser = new Map(stats.map((s) => [s.userId, s]));
     // Entre amigos aparecem todos (quem não mandou nada fica com zero); no geral, só quem tem números da semana.
     const rows = people
