@@ -23,7 +23,6 @@ test('sem dados, o widget traz a frase do dia traduzida e tudo zerado', () => {
   assert.equal(d.coins, 250);
   assert.equal(d.today.percent, 0);
   assert.equal(d.missions.total, 3);
-  assert.equal(d.energy, null);
 });
 
 test('os rótulos acompanham o idioma e a frase é a mesma da tela', () => {
@@ -32,12 +31,11 @@ test('os rótulos acompanham o idioma e a frase é a mesma da tela', () => {
   assert.notEqual(en.quote.text, buildWidgetData(base, NOW).quote.text);
 });
 
-test('o progresso do dia, a energia e o copo em andamento entram no retrato', () => {
+test('o progresso do dia e o copo em andamento entram no retrato', () => {
   const active = { brewerId: 'melitta', startedAt: NOW - 10 * MIN, targetMs: 40 * MIN };
   const d = buildWidgetData({ ...base, sessions: [sess(8, 60)], checkins: withCheckin([], 4, NOW), active }, NOW);
   assert.equal(d.today.minutes, 60);
   assert.equal(d.today.percent, 50);
-  assert.equal(d.energy, 4);
   assert.equal(d.brew.active, true);
   assert.equal(d.brew.percent, 25);
   assert.equal(d.brew.remainingMin, 30);
@@ -74,4 +72,18 @@ test('o retrato traz o offline do dia (copos mais tela apagada) e os últimos 7 
   assert.equal(d.offline.days.length, 7);
   assert.deepEqual(d.offline.days[6], { label: d.offline.days[6].label, pct: 100, streak: true, today: true });
   assert.equal(buildWidgetData({ ...base, sessions: [sess(8, 60)], offlineLog, autoOffline: false }, NOW).offline.todayMin, 60);
+});
+
+test('o retrato não tem nenhum valor vazio, que o UserDefaults do iPhone recusaria', () => {
+  const holes = (value: unknown, path: string): string[] => {
+    if (value === null || value === undefined) return [path];
+    if (typeof value !== 'object') return [];
+    return Object.entries(value).flatMap(([k, v]) => holes(v, `${path}.${k}`));
+  };
+  const active = { brewerId: 'melitta', startedAt: NOW - 10 * MIN, targetMs: 40 * MIN };
+  for (const src of [base, { ...base, sessions: [sess(8, 60)], checkins: withCheckin([], 4, NOW), active }]) {
+    const d = buildWidgetData(src, NOW);
+    assert.deepEqual(holes(d, 'data'), []);
+    assert.deepEqual(holes(withLiveBrew(d, NOW + 90 * MIN), 'data'), []);
+  }
 });

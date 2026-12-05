@@ -4,10 +4,13 @@ import { translate, weekdayInitial, type Lang } from '@/i18n';
 import { minutesLabel } from './format';
 import { missionsFor } from './missions';
 import { offlineDays, type OfflineLog } from './offline';
-import { dayKey, MIN_STREAK_MINUTES, streak, todayStats } from './stats';
+import { MIN_STREAK_MINUTES, streak, todayStats } from './stats';
 import type { Checkin, Session } from '@/store/types';
 
-/** Tudo o que os widgets (Android e iOS) mostram, já traduzido: os widgets rodam fora do app e não têm o i18n. */
+/**
+ * Tudo o que os widgets (Android e iOS) mostram, já traduzido: os widgets rodam fora do app e não têm o i18n.
+ * Nenhum campo pode ser `null` ou `undefined`: o iOS grava o retrato no UserDefaults, que recusa o retrato inteiro.
+ */
 export type WidgetData = {
   v: 2;
   updatedAt: number;
@@ -18,7 +21,6 @@ export type WidgetData = {
   coins: number;
   today: { minutes: number; goal: number; percent: number };
   missions: { done: number; total: number };
-  energy: number | null;
   /** tempo offline com a tela apagada somado aos copos (ADR-0033) */
   offline: { todayMin: number; todayText: string; weekText: string; days: WidgetDay[] };
   labels: {
@@ -67,7 +69,6 @@ export function buildWidgetData(src: WidgetSource, now = Date.now()): WidgetData
   const ms = missionsFor({ sessions: src.sessions, checkins: src.checkins, practicesDone: src.practicesDone, goalMin: src.goalMin, claimed: src.missionsClaimed }, now);
   const a = src.active;
   const elapsed = a ? Math.max(0, Math.min(now - a.startedAt, a.targetMs)) : 0;
-  const energyToday = src.checkins.find((c) => c.day === dayKey(now));
   const week = offlineDays(src.sessions, src.offlineLog ?? {}, { sleepMin: src.sleepMin ?? 360, includeAuto: src.autoOffline ?? true }, 7, now);
   const top = Math.max(60, ...week.map((d) => d.totalMin));
   const todayOffline = week[week.length - 1].totalMin;
@@ -88,7 +89,6 @@ export function buildWidgetData(src: WidgetSource, now = Date.now()): WidgetData
     coins: src.coins,
     today: { minutes: Math.round(today.minutes), goal: src.goalMin, percent: Math.min(100, Math.round((today.minutes / src.goalMin) * 100)) },
     missions: { done: ms.filter((m) => m.done).length, total: ms.length },
-    energy: energyToday?.energy ?? null,
     offline: {
       todayMin: todayOffline,
       todayText: minutesLabel(todayOffline),
