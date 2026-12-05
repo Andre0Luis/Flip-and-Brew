@@ -254,7 +254,7 @@ export const pt: Content = {
       ]
     },
     "ma-847": {
-      "text": "Se algo externo te aflige, não é a coisa que te perturba, mas o teu julgamento sobre ela. E está em teu poder apagá-lo.",
+      "text": "Se algo externo aflige você, não é a coisa que perturba, mas o seu julgamento sobre ela. E está em seu poder apagá-lo.",
       "author": "Marco Aurélio",
       "source": "Meditações, 8.47",
       "context": "Marco Aurélio devolve o poder à pessoa: se o incômodo vem do julgamento, o julgamento pode mudar. É um exercício diário, não um estado de calma permanente.",
@@ -264,7 +264,7 @@ export const pt: Content = {
       ]
     },
     "ep-8": {
-      "text": "Não peças que os acontecimentos aconteçam como queres. Quer que aconteçam como acontecem, e viverás bem.",
+      "text": "Não peça que os acontecimentos sejam como você quer. Queira que sejam como são, e você viverá bem.",
       "author": "Epicteto",
       "source": "Manual, 8",
       "context": "Aceitar não é desistir. É parar de gastar energia contra o que já aconteceu e dirigi-la ao que ainda dá para fazer. Quando o copo é interrompido, o próximo ainda pode ser feito.",
