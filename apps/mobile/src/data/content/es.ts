@@ -20,9 +20,9 @@ export const es: Content = {
         "Con el acceso de uso (en iPhone, Tiempo en pantalla), el tiempo con la pantalla bloqueada se vuelve tiempo offline solo. No hace falta abrir la app ni empezar una taza.",
         "Mirar la hora o una notificación en la pantalla de bloqueo no lo rompe: solo cuenta como uso el tiempo desbloqueado.",
         "Solo queda fuera tu sueño mínimo (6 h por defecto; cámbialo en Ajustes, de 4 a 9 h). El tiempo de las tazas no cuenta dos veces.",
-        "Ese tiempo aparece en Inicio, en el registro de Bienestar y en el ranking semanal. La meta, la racha y el equilibrio siguen contando solo las tazas.",
-        "En iPhone el tiempo de pantalla es una estimación de 15 en 15 minutos y no hay conteo de desbloqueos."
-      ]
+        "Ese tiempo aparece en Inicio, en el registro de Bienestar y en el ranking semanal. La meta, la racha y el equilibrio siguen contando solo las tazas."
+      ],
+      "ios": ["En iPhone el tiempo de pantalla es una estimación de 15 en 15 minutos y no hay conteo de desbloqueos."]
     },
     {
       "id": "coins",
@@ -39,10 +39,11 @@ export const es: Content = {
       "title": "Avisos",
       "body": [
         "En Ajustes activas la frase de la mañana, el recordatorio del check-in y el resumen del día a las 20 h.",
-        "En Android hay además un aviso a los 100 desbloqueos y una taza fija que muestra su nivel.",
         "Los me gusta y comentarios llegan sin decir quién fue.",
-        "Con la app cerrada el sistema decide cuándo actualizar, así que un aviso puede tardar. En iPhone puede tardar más."
-      ]
+        "Con la app cerrada, el sistema decide cuándo actualizar, así que un aviso puede retrasarse."
+      ],
+      "android": ["Hay además un aviso a los 100 desbloqueos y una taza fija que muestra cómo se llena."],
+      "ios": ["En iPhone el retraso puede llegar a unas horas. Abrir la app actualiza al momento."]
     },
     {
       "id": "community",
@@ -86,9 +87,10 @@ export const es: Content = {
       "id": "widgets",
       "title": "Widgets",
       "body": [
-        "Hay cinco widgets: frase del día, taza en curso, racha y monedas, meta de hoy y misiones.",
-        "En Android, mantén pulsado un hueco de la pantalla de inicio y elige Widgets. En iPhone, mantén pulsada la pantalla, toca Editar y luego Añadir widget."
-      ]
+        "Hay cinco widgets: frase del día, taza en curso, racha y monedas, meta de hoy y misiones."
+      ],
+      "android": ["Para añadirlo, mantén pulsado un hueco de la pantalla de inicio y elige Widgets."],
+      "ios": ["Para añadirlo, mantén pulsada la pantalla de inicio, toca Editar y luego Añadir widget."]
     },
     {
       "id": "tips",
@@ -118,7 +120,7 @@ export const es: Content = {
       { heading: 'Quién la hace', text: 'Soy André Luis, ingeniero de plataforma. Mi trabajo es construir la base que nadie ve, para que todo lo demás funcione sin fricción. Fuera del trabajo hago trekkings cortos y largos, de todo tipo. En el sendero solo existe el siguiente paso, y nunca sé cuál será: es imprevisible. Eso es lo que me da tranquilidad: salir de mi zona de confort.' },
       { heading: 'La frase en el brazo', text: 'Tengo esta frase tatuada. No es un cartel de motivación. Es una cuenta simple: el tiempo es el único recurso que no vuelve. La duda, el ruido y la ilusión gastan el mismo reloj que todo lo demás.' },
       { heading: 'El giro', text: 'El fin de un ciclo me mostró cuánto tiempo y energía le venía dando a algo sin futuro. Estoy agradecido por eso. Fue lo que me quitó la venda y me devolvió el control de mi propio reloj.' },
-      { heading: 'Qué es esta app', text: 'Flip & Brew no quiere tu atención. No tiene trucos para retenerte. Los avisos son solo los que actives: taza lista, la frase de la mañana y el recordatorio del check-in, sin sonido ni vibración. Hay un banner discreto al final de algunas pantallas, que quitas para siempre con una compra única. La app existe para lo contrario: dejas el móvil, el café se hace y el tiempo va a lo que importa fuera de la pantalla.' }
+      { heading: 'Qué es esta app', text: 'Flip & Brew no quiere tu atención. No tiene trucos para retenerte. Los avisos nacen en tu propio móvil, sin sonido ni vibración, y puedes desactivar cada uno en Ajustes. Hay un banner discreto al final de algunas pantallas, que quitas para siempre con una compra única. La app existe para lo contrario: dejas el móvil, el café se hace y el tiempo va a lo que importa fuera de la pantalla.' }
     ],
     closing: 'Buena travesía.',
     signature: 'André Luis'
@@ -1377,7 +1379,7 @@ export const es: Content = {
       title: 'Tiempo de pantalla: ¿cuánto es demasiado?',
       summary: 'Lo que importa más que el número de horas.',
       oneLine: 'Menos importante que cuánto tiempo es lo que haces con él y lo que dejas de hacer.',
-      inApp: 'Bienestar muestra tu tiempo de pantalla y los desbloqueos en Android, para que mires el número sin juicio.',
+      inApp: 'Bienestar muestra tu tiempo de pantalla, para que mires el número sin juicio.',
       body: [
         'No existe un número mágico de horas de pantalla que sirva para todos. Lo que señalan las investigaciones es que lo que más pesa es el tipo de uso y lo que sustituye. Usar la pantalla para hablar con alguien querido o aprender algo es distinto de desplazarse sin fin. Y el problema mayor suele ser lo que la pantalla quita: sueño, movimiento y conversaciones.',
         'Señales de que el uso se pasó: agarrar el móvil sin decidirlo, sentir ansiedad cuando está lejos, perder la hora, dormir peor, dejar de hacer cosas que te gustan. Señales de uso saludable: tú decides cuándo y para qué usarlo, y puedes parar sin esfuerzo.',

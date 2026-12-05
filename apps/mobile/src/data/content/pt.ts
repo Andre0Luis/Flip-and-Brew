@@ -19,9 +19,9 @@ export const pt: Content = {
         "Com o acesso ao uso (no iPhone, o Tempo de Uso), o tempo com a tela bloqueada vira tempo offline sozinho. Não precisa abrir o app nem começar um copo.",
         "Olhar a hora ou uma notificação na tela de bloqueio não quebra a conta: só vale como uso o tempo desbloqueado.",
         "Só o seu sono mínimo fica de fora (6 h por padrão; ajuste em Ajustes, de 4 a 9 h). O tempo dos copos não conta duas vezes.",
-        "Esse tempo aparece no Início, no registro do Bem-estar e no ranking da semana. Meta, sequência e equilíbrio continuam contando só os copos.",
-        "No iPhone o tempo de tela é uma estimativa de 15 em 15 minutos, e não há contagem de desbloqueios."
-      ]
+        "Esse tempo aparece no Início, no registro do Bem-estar e no ranking da semana. Meta, sequência e equilíbrio continuam contando só os copos."
+      ],
+      "ios": ["No iPhone o tempo de tela é uma estimativa de 15 em 15 minutos, e não há contagem de desbloqueios."]
     },
     {
       "id": "coins",
@@ -38,10 +38,11 @@ export const pt: Content = {
       "title": "Avisos",
       "body": [
         "Em Ajustes você liga a frase da manhã, o lembrete do check-in e o resumo do dia às 20h.",
-        "No Android há também o alerta aos 100 desbloqueios e o copo fixo na barra, que mostra o nível enchendo.",
         "Curtidas e comentários chegam sem o nome de quem foi.",
-        "Com o app fechado, o sistema decide quando atualizar, então um aviso pode atrasar. No iPhone isso pode levar mais tempo."
-      ]
+        "Com o app fechado, o sistema decide quando atualizar, então um aviso pode atrasar."
+      ],
+      "android": ["Há também o alerta aos 100 desbloqueios e o copo fixo na barra, que mostra o nível enchendo."],
+      "ios": ["No iPhone, esse atraso pode chegar a algumas horas. Abrir o app atualiza na hora."]
     },
     {
       "id": "community",
@@ -85,9 +86,10 @@ export const pt: Content = {
       "id": "widgets",
       "title": "Widgets",
       "body": [
-        "Há cinco widgets: frase do dia, copo em andamento, sequência e moedas, meta de hoje e missões.",
-        "No Android, segure um espaço vazio da tela inicial e escolha Widgets. No iPhone, segure a tela, toque em Editar e depois em Adicionar widget."
-      ]
+        "Há cinco widgets: frase do dia, copo em andamento, sequência e moedas, meta de hoje e missões."
+      ],
+      "android": ["Para adicionar, segure um espaço vazio da tela inicial e escolha Widgets."],
+      "ios": ["Para adicionar, segure a tela inicial, toque em Editar e depois em Adicionar widget."]
     },
     {
       "id": "tips",
@@ -117,7 +119,7 @@ export const pt: Content = {
       { "heading": "Quem faz", "text": "Sou André Luis, engenheiro de plataforma. Meu trabalho é construir a base que ninguém vê, para que o resto funcione sem atrito. Fora do trabalho, faço trekkings curtos e longos, de todos os tipos. Na trilha só existe o próximo passo, e eu nunca sei qual vai ser: é imprevisível. É isso que me traz conforto, sair da minha zona de conforto." },
       { "heading": "A frase no braço", "text": "Tenho essa frase tatuada. Não é cartaz de motivação. É uma conta simples: tempo é o único recurso que não volta. Hesitação, ruído e ilusão gastam o mesmo relógio que tudo o mais." },
       { "heading": "A virada", "text": "Um fim de ciclo me mostrou quanto tempo e energia eu vinha dando a algo sem futuro. Sou grato por isso. Foi o que tirou a venda e me devolveu o controle do meu próprio relógio." },
-      { "heading": "O que este app é", "text": "O Flip & Brew não quer a sua atenção. Não tem truque para te prender. Os avisos são só os que você ligar: copo pronto, a frase da manhã e o lembrete do check-in, sem som e sem vibração. Há um banner discreto no fim de algumas telas, que você remove para sempre com uma compra única. O app existe para o contrário: você larga o celular, o café se faz, e o tempo vai para o que importa fora da tela." }
+      { "heading": "O que este app é", "text": "O Flip & Brew não quer a sua atenção. Não tem truque para te prender. Os avisos nascem no próprio aparelho, sem som e sem vibração, e cada um desliga em Ajustes. Há um banner discreto no fim de algumas telas, que você remove para sempre com uma compra única. O app existe para o contrário: você larga o celular, o café se faz, e o tempo vai para o que importa fora da tela." }
     ],
     "closing": "Boa travessia.",
     "signature": "André Luis"
@@ -1753,7 +1755,7 @@ export const pt: Content = {
       "title": "Tempo de tela: quanto é demais?",
       "summary": "O que importa mais do que o número de horas.",
       "oneLine": "Menos importante que quanto tempo é o que você faz com ele e o que deixa de fazer.",
-      "inApp": "O Bem-estar mostra o seu tempo de tela e os desbloqueios no Android, para você olhar o número sem julgamento.",
+      "inApp": "O Bem-estar mostra o seu tempo de tela, para você olhar o número sem julgamento.",
       "body": [
         "Não existe um número mágico de horas de tela que sirva para todo mundo. O que as pesquisas apontam é que o que mais pesa é o tipo de uso e o que ele substitui. Usar a tela para falar com alguém querido ou aprender algo é diferente de rolar sem fim. E o problema maior costuma ser o que a tela tira: sono, movimento e conversas.",
         "Sinais de que o uso passou do ponto: pegar o celular sem decidir, sentir ansiedade quando ele está longe, perder a hora, dormir pior, deixar de fazer coisas de que gosta. Sinais de uso saudável: você decide quando usar, e para quê, e consegue parar sem esforço.",

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { Platform, Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Button, Card, Screen, Txt } from '@/components/ui';
 import { Icon } from '@/components/Icon';
@@ -40,7 +40,7 @@ export default function Ajuda() {
               </View>
             </Pressable>
             {on &&
-              topic.body.map((line) => (
+              [...topic.body, ...((Platform.OS === 'ios' ? topic.ios : topic.android) ?? [])].map((line) => (
                 <View key={line} style={{ flexDirection: 'row', gap: 10 }}>
                   <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: c.accent, marginTop: 8 }} />
                   <Txt v="body" color="muted" style={{ flex: 1 }}>
