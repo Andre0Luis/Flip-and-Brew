@@ -2,6 +2,8 @@
 
 **Status:** Aceita · **Data:** 2026-11 · **Complementa:** ADR-0002 (moedas só pelo copo), ADR-0007 (uso do sistema)
 
+> **Atualização (ADR-0033):** o teto de 60 moedas por dia **foi removido**; o tempo bloqueado agora também entra nos registros e no ranking, e o total semanal de tempo offline vai para o servidor.
+
 ## Contexto
 Até aqui as moedas só vinham de copos, ou seja, a pessoa precisava abrir o app e virar o celular. O módulo `usage-stats` (Android) já lê o tempo de tela ligada por dia, de onde sai o tempo com a tela bloqueada (`lockedMs`). O dono quer pagar também esse tempo, mas dormir não pode render moeda como se fosse esforço.
 

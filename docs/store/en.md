@@ -25,7 +25,8 @@ WELLBEING THAT SHOWS THE PATTERN
 • A daily energy check-in on a cup scale, with history and a month calendar.
 • The hours you manage to put the phone down, which days work best and what usually interrupts you.
 • Daily missions with coin rewards.
-• Optional: Android unlocks and screen time, read and kept only on your device.
+• Optional: a phone left alone counts as offline time on its own, using Android unlocks and screen time. Details stay on the device; only the weekly total goes to the ranking.
+• Daily summary at 8 pm and a notice at 100 unlocks.
 
 LATTE ART
 • Learn milk prep, pouring and the heart, tulip and rosetta designs.
@@ -78,7 +79,8 @@ WELLBEING THAT SHOWS THE PATTERN
 • A daily energy check-in on a cup scale, with history and a month calendar.
 • The hours you manage to put the phone down, which days work best and what usually interrupts you.
 • Daily missions with coin rewards.
-• Optional: iPhone screen time (Screen Time), estimated and kept only on your device.
+• Optional: an iPhone left alone counts as offline time on its own, using Screen Time. Details stay on the device; only the weekly total goes to the ranking.
+• Daily summary at 8 pm.
 
 LATTE ART
 • Learn milk prep, pouring and the heart, tulip and rosetta designs.

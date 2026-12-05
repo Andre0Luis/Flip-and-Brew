@@ -6,7 +6,7 @@ O Flip & Brew funciona sem conta. Sem conta, copos, moedas, itens, humor, energi
 
 ## Acesso ao uso e Tempo de Uso (opcional)
 
-Se você permitir, o app lê do Android quantas vezes o celular foi desbloqueado e por quanto tempo a tela ficou ligada. No iPhone, com a autorização do Tempo de Uso, o app recebe só uma estimativa do tempo de tela de cada dia, de 15 em 15 minutos, que uma extensão do próprio app grava no aparelho. Esses números ficam no aparelho e não mostram quais apps você usa. Com eles o app calcula, no próprio aparelho, as moedas pelo tempo com a tela bloqueada. Você pode revogar a permissão a qualquer momento nas configurações do Android ou, no iPhone, em Ajustes › Tempo de Uso.
+Se você permitir, o app lê do Android quando a tela ligou, apagou, foi bloqueada e desbloqueada, para saber quantas vezes o celular foi desbloqueado e por quanto tempo foi usado. No iPhone, com a autorização do Tempo de Uso, o app recebe só uma estimativa do tempo de tela de cada dia, de 15 em 15 minutos, que uma extensão do próprio app grava no aparelho. Esses detalhes ficam no aparelho e não mostram quais apps você usa. Com eles o app calcula, no próprio aparelho, o tempo offline e as moedas. Se você usa a Comunidade e deixa ligada a opção de somar o tempo automático no ranking, só o total de minutos offline da semana é enviado ao servidor, nunca o tempo de tela, os desbloqueios ou os horários. Você pode desligar essa opção em Ajustes e revogar a permissão a qualquer momento nas configurações do Android ou, no iPhone, em Ajustes › Tempo de Uso.
 
 ## Sensor de movimento
 
@@ -14,7 +14,7 @@ O acelerômetro serve só para saber se o celular está virado para baixo. As le
 
 ## Notificações (opcional)
 
-Os avisos (copo pronto, frase do dia de manhã e lembrete do check-in) são notificações locais, criadas no próprio aparelho, sem passar por servidor. Cada um liga e desliga em Ajustes.
+Os avisos (copo pronto, frase da manhã, lembrete do check-in, resumo do dia, alerta de 100 desbloqueios, copo fixo na barra e novidades da comunidade) são criados no próprio aparelho. Para os da comunidade, o app consulta o nosso servidor de tempos em tempos e o aviso não diz quem curtiu ou comentou. Cada um liga e desliga em Ajustes.
 
 ## Compras
 
@@ -38,7 +38,7 @@ O app mostra um banner de anúncio no fim de algumas telas, fornecido pelo Googl
 
 ## Comunidade, fotos e ranking
 
-Na Comunidade você escolhe um apelido, adiciona amigos e publica posts com título, legenda e até 3 fotos. As fotos são reduzidas e compactadas no seu aparelho antes do envio e ficam num armazenamento privado: só você e os seus amigos as veem, por links que vencem em uma hora. Você pode apagar os seus posts e comentários quando quiser. O ranking da semana usa o seu tempo offline e o número de copos da semana; entre amigos ele aparece sempre, e no ranking geral só se você ligar essa opção. Você pode bloquear alguém, e quem você bloqueia deixa de ver o que você publica.
+Na Comunidade você escolhe um apelido, adiciona amigos e publica posts com título, legenda e até 3 fotos. As fotos são reduzidas e compactadas no seu aparelho antes do envio e ficam num armazenamento privado: só você e os seus amigos as veem, por links que vencem em uma hora. Você pode apagar os seus posts e comentários quando quiser. O ranking da semana usa o seu tempo offline (os copos e, se você deixar, o tempo com o celular guardado) e o número de copos da semana; entre amigos ele aparece sempre, e no ranking geral só se você ligar essa opção. Você pode bloquear alguém, e quem você bloqueia deixa de ver o que você publica.
 
 ## Onde os dados ficam
 

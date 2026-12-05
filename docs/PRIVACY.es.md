@@ -6,7 +6,7 @@ Flip & Brew funciona sin cuenta. Sin ella, tazas, monedas, objetos, ánimo, ener
 
 ## Acceso al uso y Tiempo de uso (opcional)
 
-Si lo permites, la app lee de Android cuántas veces se desbloqueó el móvil y cuánto tiempo estuvo encendida la pantalla. En el iPhone, con la autorización de Tiempo de uso, la app solo recibe una estimación del tiempo de pantalla de cada día, de 15 en 15 minutos, que una extensión de la propia app guarda en el dispositivo. Esos números se quedan en el dispositivo y no muestran qué apps usas. Con ellos la app calcula, en el propio dispositivo, las monedas por el tiempo con la pantalla bloqueada. Puedes revocar el permiso en cualquier momento en los ajustes de Android o, en el iPhone, en Ajustes › Tiempo de uso.
+Si lo permites, la app lee de Android cuándo la pantalla se encendió, se apagó, se bloqueó y se desbloqueó, para saber cuántas veces se desbloqueó el móvil y cuánto tiempo se usó. En iPhone, con el permiso de Tiempo en pantalla, la app recibe solo una estimación del tiempo de pantalla de cada día, de 15 en 15 minutos, que una extensión de la propia app guarda en el aparato. Esos detalles se quedan en el aparato y no muestran qué apps usas. Con ellos la app calcula en el aparato el tiempo offline y las monedas. Si usas la Comunidad y dejas activada la opción de sumar el tiempo automático al ranking, solo se envía al servidor el total de minutos offline de la semana, nunca el tiempo de pantalla, los desbloqueos ni los horarios. Puedes desactivarlo en Ajustes y revocar el permiso cuando quieras en los ajustes de Android o, en iPhone, en Ajustes › Tiempo en pantalla.
 
 ## Sensor de movimiento
 
@@ -14,7 +14,7 @@ El acelerómetro sirve solo para saber si el móvil está boca abajo. Las lectur
 
 ## Notificaciones (opcional)
 
-Los avisos (taza lista, frase del día por la mañana y recordatorio del check-in) son notificaciones locales, creadas en el propio dispositivo, sin pasar por un servidor. Activas o desactivas cada uno en Ajustes.
+Los avisos (taza lista, frase de la mañana, recordatorio del check-in, resumen del día, 100 desbloqueos, taza fija y novedades de la comunidad) se crean en el aparato. Para los de la comunidad, la app consulta nuestro servidor cada cierto tiempo y el aviso nunca dice quién dio me gusta o comentó. Cada uno se activa o desactiva en Ajustes.
 
 ## Compras
 
@@ -38,7 +38,7 @@ La app muestra un banner de anuncio al final de algunas pantallas, proporcionado
 
 ## Comunidad, fotos y ranking
 
-En la Comunidad eliges un apodo, añades amigos y publicas entradas con título, descripción y hasta 3 fotos. Las fotos se reducen y comprimen en tu dispositivo antes de enviarlas y se guardan en un almacenamiento privado: solo tú y tus amigos las ven, mediante enlaces que caducan en una hora. Puedes borrar tus publicaciones y comentarios cuando quieras. El ranking semanal usa tu tiempo sin móvil y el número de vasos de la semana; entre amigos aparece siempre, y en el ranking general solo si activas esa opción. Puedes bloquear a alguien, y quien bloqueas deja de ver lo que publicas.
+En la Comunidad eliges un apodo, añades amigos y publicas entradas con título, descripción y hasta 3 fotos. Las fotos se reducen y comprimen en tu dispositivo antes de enviarlas y se guardan en un almacenamiento privado: solo tú y tus amigos las ven, mediante enlaces que caducan en una hora. Puedes borrar tus publicaciones y comentarios cuando quieras. El ranking semanal usa tu tiempo sin móvil (las tazas y, si lo permites, el tiempo con el móvil guardado) y el número de vasos de la semana; entre amigos aparece siempre, y en el ranking general solo si activas esa opción. Puedes bloquear a alguien, y quien bloqueas deja de ver lo que publicas.
 
 ## Dónde están los datos
 
