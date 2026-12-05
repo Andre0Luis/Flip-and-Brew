@@ -29,6 +29,9 @@ export async function syncWidgets(now = Date.now()): Promise<void> {
       goalMin: st.settings.goalMin,
       active: st.active,
       language: st.settings.language,
+      offlineLog: st.offlineLog,
+      sleepMin: st.settings.sleepMin,
+      autoOffline: st.settings.autoOffline,
     },
     now,
   );
@@ -45,7 +48,7 @@ export async function syncWidgets(now = Date.now()): Promise<void> {
       const { WIDGETS } = require('@/widgets/android/widgets') as typeof import('@/widgets/android/widgets');
       for (const name of ANDROID_WIDGETS) {
         const Widget = WIDGETS[name];
-        await requestWidgetUpdate({ widgetName: name, renderWidget: () => <Widget data={withLiveBrew(data)} /> });
+        await requestWidgetUpdate({ widgetName: name, renderWidget: (info) => <Widget data={withLiveBrew(data)} width={info.width} height={info.height} /> });
       }
     } else if (Platform.OS === 'ios') {
       // eslint-disable-next-line @typescript-eslint/no-require-imports

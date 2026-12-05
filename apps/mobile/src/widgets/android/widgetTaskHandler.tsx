@@ -8,7 +8,9 @@ import { WIDGETS, WidgetError, type WidgetName } from './widgets';
 export function readWidgetData(): WidgetData {
   try {
     const raw = appStorage.getItem(WIDGET_DATA_KEY);
-    if (typeof raw === 'string') return withLiveBrew(JSON.parse(raw) as WidgetData);
+    const saved = typeof raw === 'string' ? (JSON.parse(raw) as WidgetData) : null;
+    // um retrato de uma versão antiga não tem os campos novos: espera o app gravar outro
+    if (saved?.v === 2) return withLiveBrew(saved);
   } catch {
     // cai no padrão
   }
@@ -24,7 +26,7 @@ export async function widgetTaskHandler(props: WidgetTaskHandlerProps) {
     case 'WIDGET_UPDATE':
     case 'WIDGET_RESIZED':
       try {
-        props.renderWidget(<Widget data={readWidgetData()} />);
+        props.renderWidget(<Widget data={readWidgetData()} width={props.widgetInfo.width} height={props.widgetInfo.height} />);
       } catch (e) {
         // Um widget em branco não diz nada. Se a montagem falhar, o próprio widget mostra o motivo.
         props.renderWidget(<WidgetError message={e instanceof Error ? e.message : String(e)} />);

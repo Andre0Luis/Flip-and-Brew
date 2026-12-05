@@ -63,3 +63,15 @@ test('o widget do copo tem o texto do horário de término e a dica do estado oc
     assert.ok(d.labels.idleHint.length > 0);
   }
 });
+
+test('o retrato traz o offline do dia (copos mais tela apagada) e os últimos 7 dias', () => {
+  const dayStart = new Date(2026, 9, 14).getTime();
+  const offlineLog = { '2026-10-14': { dayStart, until: NOW, screenMin: 60, unlocks: 10 } };
+  const d = buildWidgetData({ ...base, sessions: [sess(8, 60)], offlineLog, sleepMin: 360, autoOffline: true }, NOW);
+  // 720 min passados - 60 de tela - 360 de sono = 300 (o copo de 60 está dentro e não conta duas vezes)
+  assert.equal(d.offline.todayMin, 300);
+  assert.equal(d.offline.todayText, '5h');
+  assert.equal(d.offline.days.length, 7);
+  assert.deepEqual(d.offline.days[6], { label: d.offline.days[6].label, pct: 100, streak: true, today: true });
+  assert.equal(buildWidgetData({ ...base, sessions: [sess(8, 60)], offlineLog, autoOffline: false }, NOW).offline.todayMin, 60);
+});
