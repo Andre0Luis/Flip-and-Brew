@@ -19,6 +19,7 @@ const PATHS = {
   bell: 'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0',
   comment: 'M4 5h16v11H9l-5 4z',
   plus: 'M12 5v14M5 12h14',
+  latte: 'M4 10h13v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 4.5c0 1.2 1.2 1.6 1.2 2.8M12 4.5c0 1.2 1.2 1.6 1.2 2.8',
   trash: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
 } as const;
 

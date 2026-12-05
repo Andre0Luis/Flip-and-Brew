@@ -15,6 +15,76 @@ export const en: Content = {
     closing: 'Safe travels.',
     signature: 'André Luis'
   },
+  latte: {
+    "milk": {
+      "title": "The milk: the base of everything",
+      "summary": "Without well-made microfoam, no design shows up.",
+      "steps": [
+        "Use very cold whole milk in a clean pitcher, filled only halfway.",
+        "Steam with the tip just under the surface for 2 to 3 seconds, only to let a little air in (a soft hiss, no bubble noise).",
+        "Sink the tip and let the milk spin in a whirlpool until the pitcher is hot in your hand, near 140 °F (60 °C).",
+        "Tap the pitcher on the counter to pop bubbles and swirl until the milk is shiny, like wet paint."
+      ],
+      "tips": [
+        "Boiled milk loses its sweetness and will not draw. Stop when the pitcher is too hot to hold.",
+        "If it has big bubbles, discard it and start over: there is no fixing it."
+      ]
+    },
+    "pour": {
+      "title": "The pour: height and flow",
+      "summary": "The same milk makes different designs just by changing how you pour.",
+      "steps": [
+        "Tilt the cup about 20 degrees and start with the pitcher high and a thin stream, in the middle of the coffee. The milk sinks and makes the brown base.",
+        "When the cup is half full, level it slowly and bring the spout close to the surface.",
+        "Increase the flow a little: the milk starts to float and the white appears.",
+        "Finish with a quick straight line, which pulls the design and gives it its final shape."
+      ],
+      "tips": [
+        "Too close at the start shows white too early and ruins the base.",
+        "In the simulator, holding your finger still grows the pool; moving fast thins the line."
+      ]
+    },
+    "heart": {
+      "title": "Heart",
+      "summary": "The first design: a round pool with a pulled tip.",
+      "steps": [
+        "Hold your finger in the middle of the cup, a bit above the center, and let the pool grow for about 2 seconds.",
+        "When it is the size of a large coin, drag your finger out of the pool and down, in a straight, fast line.",
+        "Go to near the cup edge, passing through the middle of the pool."
+      ],
+      "tips": [
+        "A pool that is too small becomes a dot; too large fills the whole cup.",
+        "The pull must be straight and fast. If slow, the white spreads instead of thinning."
+      ]
+    },
+    "tulip": {
+      "title": "Tulip",
+      "summary": "Several stacked layers of milk, joined by a line through the middle.",
+      "steps": [
+        "Make a small pool and pause for a moment.",
+        "Move your finger forward a little and make another pool over the last one, then a third, always on the same axis.",
+        "Finish with a straight line through all the layers."
+      ],
+      "tips": [
+        "Each layer is smaller than the previous one. The pause between them is what creates the petals.",
+        "If the layers come out crooked, bring your finger back to the middle axis before each pool."
+      ]
+    },
+    "rosetta": {
+      "title": "Rosetta",
+      "summary": "Leaves formed by a side-to-side wiggle while you move back.",
+      "steps": [
+        "Start with a small pool at the far end of the cup.",
+        "Wiggle your finger right and left in short, quick moves while slowly moving back toward the middle of the cup.",
+        "Make six to ten wiggles, keeping the same width.",
+        "Finish with a quick straight line back through the middle to close the leaves."
+      ],
+      "tips": [
+        "The wiggle comes from the wrist, not the arm. Too big a motion blurs the leaves.",
+        "Move back slowly: if you go fast, the leaves come out spaced and thin."
+      ]
+    }
+  },
   quotes: {
     'sq-13': {
       text: 'We suffer more often in imagination than in reality.',

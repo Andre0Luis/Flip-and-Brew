@@ -1,5 +1,15 @@
 // Regras puras do RevenueCat, sem importar o SDK, para testar em Node.
 
+/**
+ * Assinaturas (Pro mensal, anual e vitalício) ficam DESLIGADAS por enquanto (ADR-0030).
+ * A Apple recusou a versão 1.0.0 (5) por citar assinaturas cujos produtos não foram enviados à revisão.
+ * Por ora o app vende só moedas e a compra única "Remover anúncios". Para voltar com o Pro:
+ * 1) criar o grupo de assinaturas e os produtos na App Store Connect e no Play Console, com captura de tela de revisão;
+ * 2) ligar os produtos ao entitlement e ao offering no RevenueCat e conferir o paywall;
+ * 3) trocar esta chave para true, fazer um build e enviar os produtos junto com ele à revisão.
+ */
+export const SUBSCRIPTIONS_ENABLED = false;
+
 /** Entitlement que o RevenueCat libera para lifetime, yearly e monthly. */
 export const PRO_ENTITLEMENT = 'flip_and_brew_pro';
 

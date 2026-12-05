@@ -15,6 +15,76 @@ export const es: Content = {
     closing: 'Buena travesía.',
     signature: 'André Luis'
   },
+  latte: {
+    "milk": {
+      "title": "La leche: la base de todo",
+      "summary": "Sin una microespuma bien hecha, ningún dibujo aparece.",
+      "steps": [
+        "Usa leche entera bien fría y una jarra limpia, llena solo hasta la mitad.",
+        "Vaporiza con la punta justo bajo la superficie durante 2 a 3 segundos, solo para que entre un poco de aire (un siseo suave, sin ruido de burbujas).",
+        "Hunde la punta y deja que la leche gire en remolino hasta que la jarra esté caliente en la mano, cerca de 60 °C.",
+        "Golpea la base de la jarra en la encimera para romper burbujas y gira la leche hasta que quede brillante, como pintura."
+      ],
+      "tips": [
+        "La leche hervida pierde dulzor y no dibuja. Para cuando la jarra esté demasiado caliente para sostenerla.",
+        "Si tiene burbujas grandes, deséchala y empieza de nuevo: no tiene arreglo."
+      ]
+    },
+    "pour": {
+      "title": "El vertido: altura y flujo",
+      "summary": "La misma leche hace dibujos distintos solo cambiando cómo viertes.",
+      "steps": [
+        "Inclina la taza unos 20 grados y empieza con la jarra alta y un hilo fino, en medio del café. La leche se hunde y forma la base marrón.",
+        "Cuando la taza esté por la mitad, enderézala despacio y acerca el pico a la superficie.",
+        "Aumenta un poco el flujo: la leche empieza a flotar y aparece el blanco.",
+        "Termina con un trazo recto y rápido, que arrastra el dibujo y le da la forma final."
+      ],
+      "tips": [
+        "Demasiado cerca al principio muestra el blanco antes de tiempo y estropea la base.",
+        "En el simulador, mantener el dedo quieto hace crecer la mancha; moverlo rápido afina el trazo."
+      ]
+    },
+    "heart": {
+      "title": "Corazón",
+      "summary": "El primer dibujo: una mancha redonda con la punta arrastrada.",
+      "steps": [
+        "Mantén el dedo en medio de la taza, un poco encima del centro, y deja crecer la mancha unos 2 segundos.",
+        "Cuando tenga el tamaño de una moneda grande, saca el dedo de la mancha hacia abajo, en línea recta y rápido.",
+        "Llega cerca del borde de la taza, pasando por el medio de la mancha."
+      ],
+      "tips": [
+        "Una mancha muy pequeña queda como un punto; muy grande ocupa toda la taza.",
+        "El arrastre debe ser recto y rápido. Si es lento, el blanco se esparce en vez de afinarse."
+      ]
+    },
+    "tulip": {
+      "title": "Tulipán",
+      "summary": "Varias capas de leche apiladas, unidas por un trazo en el medio.",
+      "steps": [
+        "Haz una mancha pequeña y pausa un instante.",
+        "Avanza un poco el dedo y haz otra mancha sobre la anterior, y luego una tercera, siempre en el mismo eje.",
+        "Termina con un trazo recto que atraviese todas las capas."
+      ],
+      "tips": [
+        "Cada capa es menor que la anterior. La pausa entre ellas es lo que crea los pétalos.",
+        "Si las capas salen torcidas, vuelve el dedo al eje central antes de cada mancha."
+      ]
+    },
+    "rosetta": {
+      "title": "Rosetta",
+      "summary": "Hojas formadas por un vaivén de lado a lado mientras retrocedes.",
+      "steps": [
+        "Empieza con una mancha pequeña al fondo de la taza.",
+        "Mueve el dedo a derecha e izquierda en movimientos cortos y rápidos, mientras retrocedes despacio hacia el medio de la taza.",
+        "Haz de seis a diez vaivenes, manteniendo el mismo ancho.",
+        "Termina con un trazo recto y rápido de vuelta por el medio para cerrar las hojas."
+      ],
+      "tips": [
+        "El vaivén sale de la muñeca, no del brazo. Un movimiento muy grande difumina las hojas.",
+        "Retrocede despacio: si vas rápido, las hojas quedan separadas y finas."
+      ]
+    }
+  },
   quotes: {
     'sq-13': {
       text: 'Sufrimos más en la imaginación que en la realidad.',

@@ -1,3 +1,4 @@
+import { LESSON_IDS } from './latte';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CONTENT } from './content';
@@ -64,5 +65,17 @@ test('o texto do criador existe e está preenchido nos três idiomas', () => {
     for (const f of [c.title, c.byline, c.motto, c.closing, c.signature]) assert.ok(filled(f), `${l}: criador`);
     assert.equal(c.blocks.length, CONTENT.pt.creator.blocks.length, `${l}: blocos do criador`);
     for (const b of c.blocks) assert.ok(filled(b.heading) && filled(b.text), `${l}: bloco`);
+  }
+});
+
+test('as lições de latte art existem e têm os mesmos passos nos três idiomas', () => {
+  for (const id of LESSON_IDS) {
+    for (const l of LANGS) {
+      const x = CONTENT[l].latte[id];
+      assert.ok(x && filled(x.title) && filled(x.summary), `${l}: ${id}`);
+      assert.equal(x.steps.length, CONTENT.pt.latte[id].steps.length, `${l}: ${id} passos`);
+      assert.equal(x.tips.length, CONTENT.pt.latte[id].tips.length, `${l}: ${id} dicas`);
+      for (const t of [...x.steps, ...x.tips]) assert.ok(filled(t), `${l}: ${id} texto`);
+    }
   }
 });
