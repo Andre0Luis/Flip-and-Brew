@@ -2,6 +2,8 @@
 
 **Status:** Aceita; preços e itens substituídos em parte pelo [ADR-0018](0018-checkin-perfil-cafeteiras-e-descontos.md) · **Data:** 2026-10
 
+**Nota (2026-12):** as assinaturas do Pro estão desligadas ([ADR-0030](0030-assinatura-desligada-so-compras.md)) e os preços caíram pela metade ([ADR-0032](0032-aba-latte-art-precos-e-novidades.md)).
+
 ## Contexto
 A loja usa moedas ganhas offline. O usuário quer manter compra de moedas por dinheiro (IAP) e cosméticos. O código antigo tinha um **mock que concedia moedas de graça**.
 

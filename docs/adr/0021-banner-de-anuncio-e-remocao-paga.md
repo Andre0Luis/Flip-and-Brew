@@ -2,6 +2,8 @@
 
 **Status:** Aceita · **Data:** 2026-11 · **Substitui em parte:** ADR-0009 (regra "sem publicidade")
 
+**Nota (2026-12):** o Pro (que também removia o banner) está desligado ([ADR-0030](0030-assinatura-desligada-so-compras.md)); a compra única continua.
+
 ## Contexto
 O app foi pensado sem anúncio (ADR-0009) e as lojas diziam "sem anúncios". O dono decidiu monetizar com **um banner**, posto **no fim das páginas** para não atrapalhar o uso, e vender a remoção por **R$ 19,98, para sempre**.
 
