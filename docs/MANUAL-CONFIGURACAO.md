@@ -281,12 +281,12 @@ A Play Store exige uma **URL da política de privacidade** e uma **URL de exclus
    - **Segurança dos dados**: use `docs/store/data-safety.md` como base.
    - **Permissões sensíveis**: `PACKAGE_USAGE_STATS` (Acesso ao uso). Se o Play Console pedir uma declaração, justifique: lê desbloqueios e tempo de tela do dia para o painel de bem-estar e para dar moedas pelo tempo com a tela bloqueada (ADR-0023), só no aparelho, opcional.
 5. **Enviar o app**. Duas formas:
-   - **Manual**: `eas build --platform android --profile production` gera o `.aab`; baixe e envie em Teste › Teste interno › Criar versão.
+   - **Manual**: `eas build --platform android --profile store` gera o `.aab` (o `production` sai sem o backend próprio, ADR-0034); baixe e envie em Teste › Teste interno › Criar versão.
    - **Automática** (`eas submit`): precisa de uma **conta de serviço** do Google:
      1. Google Cloud › IAM › Contas de serviço › criar › crie uma **chave JSON** e baixe.
      2. Play Console › Configurações › **Acesso à API** (ou Usuários e permissões) › convide o e-mail da conta de serviço com permissão para publicar nos apps.
-     3. **Não coloque o JSON no git.** Guarde fora do repositório e aponte `submit.production.android.serviceAccountKeyPath` em `eas.json`, ou cadastre-o como arquivo de segredo no EAS. O `.gitignore` já bloqueia `*service-account*.json`.
-     4. `eas submit --platform android --profile production`.
+     3. **Não coloque o JSON no git.** Guarde fora do repositório e aponte `submit.store.android.serviceAccountKeyPath` em `eas.json`, ou cadastre-o como arquivo de segredo no EAS. O `.gitignore` já bloqueia `*service-account*.json`.
+     4. `eas submit --platform android --profile store`.
 6. **Assinatura de app do Google Play**: aceite o padrão. O SHA-1 de **assinatura de app** (Integridade do app) é o que vai no cliente Android do Google (seção 6, linha "Instalado pela Play Store").
 7. Fluxo: **Teste interno** → **Teste fechado** → **Produção**.
 

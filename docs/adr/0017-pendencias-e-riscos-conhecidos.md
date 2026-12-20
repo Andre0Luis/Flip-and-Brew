@@ -93,6 +93,7 @@ Este arquivo é a **lista viva do que ainda não está pronto ou verificado**. Q
 
 - [ ] **Build de iOS com a extensão `ScreenTimeMonitor`:** em modo não interativo o EAS não cria o perfil dela. O último build de iOS é anterior à extensão, então o tempo offline do iPhone ainda não está em nenhum build. Rodar uma vez `eas build -p ios --profile store` com login da Apple.
 - [ ] **R8 no release do Android:** validar no teste interno da Play (widgets, módulo `usage-stats`, compras e login com Google) antes de promover.
+- [ ] **Build 17 do Android sem comunidade** (perfil `production`, sem as variáveis do backend próprio): corrigido no código com o perfil `store` no workflow e a checagem no build (ADR-0034). Falta gerar e subir um AAB novo pelo `store`, e só então validar o R8 com login e comunidade.
 - [ ] **Bibliotecas nativas do Dependabot** (reanimated, worklets, gesture-handler, safe-area-context, react-native-svg) fogem das versões do Expo SDK 57: ficam abertas até a próxima troca de SDK.
 - [ ] **Cache do Gradle versionado** em `apps/mobile/modules/usage-stats/android/.gradle`: tirar do repositório e ignorar.
 - [x] **Widgets do iPhone sem dados** (campo `null` no retrato) e com texto cortado (margem dupla): corrigidos em 2026-12-05 e vistos no simulador.
