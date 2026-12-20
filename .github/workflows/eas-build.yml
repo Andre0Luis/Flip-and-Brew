@@ -1,6 +1,8 @@
 name: EAS Build
 
-# Depois de um merge na main que MEXA NO APP, dispara no EAS um APK de preview e um AAB de produção (Android).
+# Depois de um merge na main que MEXA NO APP, dispara no EAS um APK de preview e o AAB das lojas (Android, perfil `store`).
+# O AAB sai do perfil `store`, que usa o ambiente `preview` do EAS, onde estão as variáveis do backend próprio. O perfil
+# `production` usa o ambiente `production`, sem elas: o app sairia sem login e com a Comunidade em "Em breve" (ADR-0034).
 # Mudança só no backend (apps/api), no pacote compartilhado, em documentação ou em outros workflows não gasta build nem sobe versão.
 # O app fica em apps/mobile (o EAS roda a partir dessa pasta).
 # Precisa do segredo EXPO_TOKEN no GitHub (Settings > Secrets and variables > Actions).
@@ -29,7 +31,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [preview, production]
+        profile: [preview, store]
     steps:
       - uses: actions/checkout@v7
 

@@ -66,6 +66,7 @@
     "test": "node --import tsx --test \"src/**/*.test.ts\"",
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm run lint && npm test",
+    "eas-build-post-install": "tsx scripts/check-build-env.ts",
     "docs:privacy": "tsx scripts/gen-privacy.ts",
     "seed:test-user": "node --env-file=.env --import tsx scripts/seed-test-user.ts",
     "seed:test-user:dry": "node --import tsx scripts/seed-test-user.ts --dry",
