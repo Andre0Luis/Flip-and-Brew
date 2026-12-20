@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, useWindowDimensions } from 'react-native';
 import { Bar, Button, Card, Chip, Header, Screen, Segmented, Txt } from '@/components/ui';
+import { LatteDemo } from '@/components/LatteDemo';
 import { LatteSim } from '@/components/LatteSim';
 import { TopStatus } from '@/components/TopStatus';
 import { LESSON_IDS, isPattern, lessonText } from '@/data/latte';
@@ -8,7 +9,8 @@ import { useI18n, type Key } from '@/i18n';
 import { PATTERNS, type Parts, type PatternId, type Result } from '@/lib/latte';
 import { useApp } from '@/store/useApp';
 
-type Mode = 'learn' | 'practice';
+/** Aprender (leitura), Assistir (tutorial acompanhado, o app despeja sozinho) e Treinar (simulador). */
+type Mode = 'learn' | 'watch' | 'practice';
 /** Quais partes da nota valem para cada desenho (as demais têm peso zero). */
 const SHOWN: Record<PatternId, (keyof Parts)[]> = {
   heart: ['size', 'center', 'symmetry', 'pull', 'pools'],
@@ -53,6 +55,7 @@ export default function Latte() {
       <Segmented<Mode>
         options={[
           { value: 'learn', label: t('latte.learn') },
+          { value: 'watch', label: t('latte.watch') },
           { value: 'practice', label: t('latte.practice') },
         ]}
         value={mode}
@@ -90,17 +93,50 @@ export default function Latte() {
                 </Txt>
               ))}
               {isPattern(id) && (
-                <Button
-                  label={t('latte.tryIt')}
-                  onPress={() => {
-                    restart(id);
-                    setMode('practice');
-                  }}
-                />
+                <>
+                  <Button
+                    label={t('latte.demo.watchIt')}
+                    tone="quiet"
+                    onPress={() => {
+                      restart(id);
+                      setMode('watch');
+                    }}
+                  />
+                  <Button
+                    label={t('latte.tryIt')}
+                    onPress={() => {
+                      restart(id);
+                      setMode('practice');
+                    }}
+                  />
+                </>
               )}
             </Card>
           );
         })
+      ) : mode === 'watch' ? (
+        <>
+          <Txt v="small" color="muted">
+            {t('latte.demo.intro')}
+          </Txt>
+          <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
+            {PATTERNS.map((p) => (
+              <Chip key={p} label={t(`latte.pattern.${p}` as Key)} on={pattern === p} onPress={() => restart(p)} />
+            ))}
+            <Chip label={t('latte.guide')} on={guide} onPress={() => setGuide((g) => !g)} />
+            <Chip label={t('latte.sound')} on={sound} onPress={() => setSettings({ latteSound: !sound })} />
+          </View>
+          <LatteDemo
+            key={`${pattern}-${round}`}
+            pattern={pattern}
+            guide={guide}
+            size={size}
+            onPractice={() => {
+              restart();
+              setMode('practice');
+            }}
+          />
+        </>
       ) : (
         <>
           <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>

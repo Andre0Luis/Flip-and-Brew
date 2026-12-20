@@ -1,8 +1,11 @@
 import React, { useId } from 'react';
 import Svg, { Circle, Defs, Ellipse, Path, RadialGradient, Stop } from 'react-native-svg';
 
-/** Copo de café visto de cima, com o leite (um caminho SVG) e, se pedido, o contorno-guia. Coordenadas: o café tem raio 1. */
-export function LatteCup({ size, milk, guide, cut }: { size: number; milk: string; guide?: string; cut?: string }) {
+/**
+ * Copo de café visto de cima, com o leite (um caminho SVG) e, se pedido, o contorno-guia. Coordenadas: o café tem raio 1.
+ * `spout` marca o bico da jarra (no tutorial acompanhado, onde o leite está caindo agora).
+ */
+export function LatteCup({ size, milk, guide, cut, spout }: { size: number; milk: string; guide?: string; cut?: string; spout?: { x: number; y: number } | null }) {
   const u = useId().replace(/[^a-zA-Z0-9]/g, '');
   return (
     <Svg width={size} height={size} viewBox="-1.3 -1.3 2.6 2.6" pointerEvents="none">
@@ -30,6 +33,13 @@ export function LatteCup({ size, milk, guide, cut }: { size: number; milk: strin
       ) : null}
       {cut ? <Path d={cut} fill="none" stroke="#6B3F24" strokeWidth="0.026" strokeLinecap="round" strokeLinejoin="round" opacity={0.5} /> : null}
       {guide ? <Path d={guide} fill="none" stroke="#FFFFFF" strokeWidth="0.022" strokeDasharray="0.05 0.06" strokeLinecap="round" opacity={0.7} /> : null}
+      {spout ? (
+        <>
+          <Circle cx={spout.x + 0.03} cy={spout.y + 0.04} r="0.1" fill="#000" opacity={0.18} />
+          <Circle cx={spout.x} cy={spout.y} r="0.1" fill="none" stroke="#FFFFFF" strokeWidth="0.025" opacity={0.9} />
+          <Circle cx={spout.x} cy={spout.y} r="0.035" fill="#FFFFFF" />
+        </>
+      ) : null}
     </Svg>
   );
 }
