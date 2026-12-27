@@ -1,8 +1,9 @@
-import React, { useCallback, useState } from 'react';
-import { Pressable, Share, Switch, View } from 'react-native';
+import React, { useCallback, useRef, useState } from 'react';
+import { FlatList, Pressable, Share, Switch, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { Button, Card, Field, Header, Screen, Segmented, Txt } from '@/components/ui';
 import { PostCard } from '@/components/PostCard';
+import { AdBanner } from '@/components/AdBanner';
 import { Icon } from '@/components/Icon';
 import { PersonRow } from '@/components/PersonRow';
 import { useI18n, type Key } from '@/i18n';
@@ -10,9 +11,9 @@ import { getBackend } from '@/lib/cloud';
 import type { CommunityApi, Friend, FriendRequest, MyCommunityProfile, Person, PostCard as Post, Ranking } from '@/lib/cloud/apiClient';
 import { minutesLabel } from '@/lib/format';
 import { isoWeekOf } from '@/lib/week';
-import { pushWeek, readUsage } from '@/lib/offlineSync';
+import { pushWeek, refreshUsage } from '@/lib/offlineSync';
 import { weekOffline } from '@/lib/offline';
-import { mergeFeed, type FeedCache } from '@/lib/communityCache';
+import { appendFeed, mergeFeed, takeTailStale, type FeedCache } from '@/lib/communityCache';
 import { useCached } from '@/hooks/useCached';
 import { useNow } from '@/hooks/useNow';
 import { accountName, communityErrorKey, isValidHandle, sanitizeHandle, searchTerm, suggestHandle, type CommunityErrorKey } from '@/lib/community';
@@ -85,6 +86,8 @@ function CommunityHome({ api }: { api: CommunityApi }) {
   const [busy, setBusy] = useState(false);
   const [tab, setTab] = useState<'feed' | 'friends' | 'ranking'>('feed');
   const [unread, setUnread] = useState(0);
+  const showFeed = tab === 'feed' && !!me?.handle;
+  const feed = useFeed(api, uid, showFeed);
 
   const load = useCallback(async () => {
     // Avisos à parte: se falharem, o resto da comunidade continua.
@@ -127,9 +130,10 @@ function CommunityHome({ api }: { api: CommunityApi }) {
   };
 
   const open = (p: Person) => p.handle && router.push({ pathname: '/pessoa/[handle]', params: { handle: p.handle } });
+  const openComments = useCallback((p: Post) => router.push({ pathname: '/post/[id]', params: { id: p.id, title: p.title, mine: p.mine ? '1' : '0' } }), [router]);
 
-  return (
-    <Screen ads>
+  const top = (
+    <>
       <Header
         title={t('community.title')}
         right={
@@ -170,7 +174,7 @@ function CommunityHome({ api }: { api: CommunityApi }) {
               { value: 'ranking', label: t('community.tabRanking') },
             ]}
           />
-          {tab === 'feed' && <FeedTab api={api} uid={uid} />}
+          {tab === 'feed' && <FeedTop posts={feed.posts} error={feed.error} />}
           {tab === 'ranking' && <RankingTab api={api} uid={uid} onOpen={open} />}
           {tab === 'friends' && (
         <>
@@ -230,6 +234,37 @@ function CommunityHome({ api }: { api: CommunityApi }) {
           )}
         </>
       )}
+    </>
+  );
+
+  // Uma lista só para as três abas: monta apenas os posts perto da tela, e trocar de aba não recarrega o topo nem o anúncio.
+  return (
+    <Screen scroll={false} pad={false}>
+      <FlatList
+        data={showFeed ? (feed.posts ?? NO_POSTS) : NO_POSTS}
+        keyExtractor={(p) => p.id}
+        renderItem={({ item }) => (
+          <View style={{ marginBottom: 16 }}>
+            <PostCard post={item} onLike={feed.toggleLike} onComments={openComments} onDelete={feed.remove} />
+          </View>
+        )}
+        initialNumToRender={3}
+        maxToRenderPerBatch={3}
+        windowSize={7}
+        onEndReached={showFeed ? () => void feed.more() : undefined}
+        onEndReachedThreshold={1}
+        contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 24 }}
+        showsVerticalScrollIndicator={false}
+        ListHeaderComponent={top}
+        ListHeaderComponentStyle={{ gap: 16, marginBottom: 16 }}
+        ListFooterComponent={
+          <>
+            {showFeed && !!feed.next && <Button label={t('feed.more')} tone="quiet" onPress={() => void feed.more()} />}
+            <AdBanner />
+          </>
+        }
+        ListFooterComponentStyle={{ gap: 16 }}
+      />
     </Screen>
   );
 }
@@ -338,20 +373,22 @@ function BellIcon({ unread }: { unread: number }) {
   );
 }
 
-/** Meus posts e os dos amigos. Curtir é otimista: muda na hora e desfaz se o servidor recusar. */
-function FeedTab({ api, uid }: { api: CommunityApi; uid: string }) {
-  const { t } = useI18n();
-  const router = useRouter();
+const NO_POSTS: Post[] = [];
+
+/** Meus posts e os dos amigos. Curtir é otimista: muda na hora e desfaz se o servidor recusar. Só busca com a aba do feed aberta. */
+function useFeed(api: CommunityApi, uid: string, active: boolean) {
   const [feed, setFeed] = useCached<FeedCache>(uid, 'feed');
-  const posts = feed?.posts ?? null;
   const next = feed?.next ?? null;
   const setPosts = useCallback((fn: (list: Post[]) => Post[]) => setFeed((f) => ({ next: f?.next ?? null, urlsAt: f?.urlsAt ?? {}, posts: fn(f?.posts ?? []) })), [setFeed]);
   const [error, setError] = useState<CommunityErrorKey | null>(null);
+  const loadingMore = useRef(false);
 
   const load = useCallback(async () => {
     try {
       const f = await api.feed();
-      setFeed((prev) => mergeFeed(prev, f.posts, f.nextBefore, Date.now()));
+      const keepTail = !takeTailStale();
+      const now = Date.now();
+      setFeed((prev) => mergeFeed(prev, f.posts, f.nextBefore, now, keepTail));
       setError(null);
     } catch (e) {
       setError(communityErrorKey(e));
@@ -360,40 +397,56 @@ function FeedTab({ api, uid }: { api: CommunityApi; uid: string }) {
 
   useFocusEffect(
     useCallback(() => {
-      void load();
-    }, [load]),
+      if (active) void load();
+    }, [active, load]),
   );
 
-  const more = async () => {
-    if (!next) return;
+  const more = useCallback(async () => {
+    if (!next || loadingMore.current) return;
+    loadingMore.current = true;
     try {
       const f = await api.feed(next);
-      setFeed((prev) => ({ posts: [...(prev?.posts ?? []), ...f.posts], next: f.nextBefore, urlsAt: prev?.urlsAt ?? {} }));
+      const now = Date.now();
+      setFeed((prev) => (prev ? appendFeed(prev, next, f.posts, f.nextBefore, now) : { posts: f.posts, next: f.nextBefore, urlsAt: {} }));
     } catch (e) {
       setError(communityErrorKey(e));
     }
-  };
+    loadingMore.current = false;
+  }, [api, next, setFeed]);
 
-  const toggleLike = async (post: Post) => {
-    const flip = (p: Post): Post => (p.id === post.id ? { ...p, likedByMe: !p.likedByMe, likeCount: p.likeCount + (p.likedByMe ? -1 : 1) } : p);
-    setPosts((list) => list.map(flip));
-    try {
-      await (post.likedByMe ? api.unlike(post.id) : api.like(post.id));
-    } catch (e) {
+  const toggleLike = useCallback(
+    async (post: Post) => {
+      const flip = (p: Post): Post => (p.id === post.id ? { ...p, likedByMe: !p.likedByMe, likeCount: p.likeCount + (p.likedByMe ? -1 : 1) } : p);
       setPosts((list) => list.map(flip));
-      setError(communityErrorKey(e));
-    }
-  };
+      try {
+        await (post.likedByMe ? api.unlike(post.id) : api.like(post.id));
+      } catch (e) {
+        setPosts((list) => list.map(flip));
+        setError(communityErrorKey(e));
+      }
+    },
+    [api, setPosts],
+  );
 
-  const remove = async (post: Post) => {
-    try {
-      await api.deletePost(post.id);
-      setPosts((list) => list.filter((p) => p.id !== post.id));
-    } catch (e) {
-      setError(communityErrorKey(e));
-    }
-  };
+  const remove = useCallback(
+    async (post: Post) => {
+      try {
+        await api.deletePost(post.id);
+        setPosts((list) => list.filter((p) => p.id !== post.id));
+      } catch (e) {
+        setError(communityErrorKey(e));
+      }
+    },
+    [api, setPosts],
+  );
 
+  return { posts: feed?.posts ?? null, next, error, more, toggleLike, remove };
+}
+
+/** O que vem antes dos posts: publicar, erro, carregando e feed vazio. */
+function FeedTop({ posts, error }: { posts: Post[] | null; error: CommunityErrorKey | null }) {
+  const { t } = useI18n();
+  const router = useRouter();
   return (
     <>
       <Button label={t('feed.new')} onPress={() => router.push('/post/novo')} />
@@ -402,30 +455,19 @@ function FeedTab({ api, uid }: { api: CommunityApi; uid: string }) {
           {t(`community.err.${error}` as Key)}
         </Txt>
       )}
-      {posts === null ? (
-        !error && (
-          <Txt v="body" color="muted">
-            {t('community.loading')}
-          </Txt>
-        )
-      ) : posts.length === 0 ? (
-        <Card>
-          <Txt v="body" color="muted">
-            {t('feed.empty')}
-          </Txt>
-        </Card>
-      ) : (
-        posts.map((p) => (
-          <PostCard
-            key={p.id}
-            post={p}
-            onLike={() => void toggleLike(p)}
-            onComments={() => router.push({ pathname: '/post/[id]', params: { id: p.id, title: p.title, mine: p.mine ? '1' : '0' } })}
-            onDelete={p.mine ? () => void remove(p) : undefined}
-          />
-        ))
-      )}
-      {!!next && <Button label={t('feed.more')} tone="quiet" onPress={() => void more()} />}
+      {posts === null
+        ? !error && (
+            <Txt v="body" color="muted">
+              {t('community.loading')}
+            </Txt>
+          )
+        : posts.length === 0 && (
+            <Card>
+              <Txt v="body" color="muted">
+                {t('feed.empty')}
+              </Txt>
+            </Card>
+          )}
     </>
   );
 }
@@ -455,7 +497,7 @@ function RankingTab({ api, uid, onOpen }: { api: CommunityApi; uid: string; onOp
     try {
       await fetchRanking();
       // Os meus números vão sozinhos; se mudaram agora, a lista é pedida de novo.
-      readUsage();
+      refreshUsage();
       if (await pushWeek()) await fetchRanking();
     } catch (e) {
       setError(communityErrorKey(e));
