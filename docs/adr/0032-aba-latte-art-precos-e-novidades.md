@@ -1,6 +1,6 @@
 # ADR-0032 · Aba Latte art, preços da loja pela metade e aviso de novidades
 
-**Status:** Aceita · **Data:** 2026-12 · **Complementa:** ADR-0018 (preços), ADR-0011 (itens)
+**Status:** Aceita (simulador substituído em parte pela [ADR-0035](0035-leite-que-se-move-no-latte-art.md)) · **Data:** 2026-12 · **Complementa:** ADR-0018 (preços), ADR-0011 (itens)
 
 ## Contexto
 Os testers acharam a loja cara e difícil, o dono quis uma aba nova que ensine e simule latte art, e faltava um jeito de contar as melhorias a quem atualiza o app.
