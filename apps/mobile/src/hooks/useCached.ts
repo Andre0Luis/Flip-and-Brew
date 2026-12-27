@@ -11,6 +11,7 @@ export function useCached<T>(uid: string, key: string): [T | null, (next: T | ((
       setBox((b) => {
         const prev = b.key === key ? b.value : readCache<T>(uid, key);
         const value = typeof next === 'function' ? (next as (p: T | null) => T)(prev) : next;
+        if (b.key === key && value === prev) return b;
         writeCache(uid, key, value);
         return { key, value };
       });

@@ -7,6 +7,7 @@ import { formatDateShort, useI18n, type Key } from '@/i18n';
 import { getBackend } from '@/lib/cloud';
 import type { PublicProfile } from '@/lib/cloud/apiClient';
 import { communityErrorKey, personInitial, personName, type CommunityErrorKey } from '@/lib/community';
+import { markTailStale } from '@/lib/communityCache';
 import { useTheme } from '@/theme/ThemeProvider';
 
 /** Perfil público de alguém da comunidade, com pedir amizade, aceitar, desfazer e bloquear. */
@@ -181,7 +182,10 @@ export default function Pessoa() {
                 <Txt v="body" color="good">
                   {t('person.friends')}
                 </Txt>
-                <Button label={t('person.unfriend')} tone="quiet" disabled={busy} onPress={() => void act(() => api!.unfriend(p.id))} />
+                <Button label={t('person.unfriend')} tone="quiet" disabled={busy} onPress={() => void act(async () => {
+                    await api!.unfriend(p.id);
+                    markTailStale();
+                  })} />
               </>
             )}
           </Card>
@@ -199,6 +203,7 @@ export default function Pessoa() {
                   onPress={() =>
                     void act(async () => {
                       await api!.block(p.id);
+                      markTailStale();
                       back();
                     })
                   }

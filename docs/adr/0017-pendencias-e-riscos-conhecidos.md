@@ -75,6 +75,8 @@ Este arquivo é a **lista viva do que ainda não está pronto ou verificado**. Q
 - [ ] **Tempo offline automático** (ADR-0033): validar por alguns dias no Android (manhã sem tocar, ranking atualizando com o app fechado, resumo das 20h, 100 desbloqueios, copo fixo) e num iPhone. Economia de bateria de alguns fabricantes pode segurar a tarefa em segundo plano.
 - [ ] **Rótulos de privacidade:** declarar nas duas lojas que o total de tempo offline (derivado do uso) vai para a conta. Risco de a Apple questionar o uso do Tempo de Uso no ranking.
 - [ ] **Moedas sem teto** (ADR-0033): até 108 a 120 por dia só com o celular guardado; conferir se a economia segue equilibrada com os testadores.
+- [ ] **Fluidez da comunidade:** o feed virou uma lista que só monta os posts perto da tela, o cache grava uma vez só e o ranking não relê o uso do aparelho a cada abertura. Medido só no navegador; falta conferir num Android com fotos de verdade.
+- [ ] **Leitura do uso no Android é síncrona** (`getScreenEvents`, 7 dias de eventos): roda ao abrir o app e a cada 5 minutos e pode travar qualquer tela por um instante. A saída é uma `AsyncFunction` no módulo `usage-stats`.
 - [ ] **Avisos da comunidade são por consulta**, não push: atrasam. Push de verdade precisa de credenciais FCM e APNs.
 - [x] **Kotlin do módulo `usage-stats` compila** (build debug do Android passou em 2026-11-07, `:usage-stats:compileDebugKotlin`). Falta rodar num aparelho ou emulador e ver os números reais.
 

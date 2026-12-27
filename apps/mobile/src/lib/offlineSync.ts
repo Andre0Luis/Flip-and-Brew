@@ -13,11 +13,19 @@ import { offlineToday, weekOffline } from './offline';
 import { dayKey, todayStats } from './stats';
 
 const USAGE_DAYS = 7;
+const USAGE_EVERY_MS = 5 * 60_000;
 const PUSH_EVERY_MS = 10 * 60_000;
 const COMMUNITY_EVERY_MS = 2 * 60_000;
 
+let readAt = 0;
+/** Como `readUsage`, mas só se a última leitura já passou do intervalo: ler 7 dias de eventos trava a tela por um instante. */
+export function refreshUsage(now = Date.now()): void {
+  if (now - readAt >= USAGE_EVERY_MS) readUsage(now);
+}
+
 /** Lê o sistema, registra os dias e paga as moedas dos dias terminados. */
 export function readUsage(now = Date.now()): void {
+  readAt = now;
   if (!isUsageStatsAvailable || !hasUsageStatsPermission()) return;
   const days = getDailyUsage(USAGE_DAYS, now);
   if (!days.length) return;
