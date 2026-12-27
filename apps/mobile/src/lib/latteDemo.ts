@@ -1,6 +1,6 @@
 // Tutorial acompanhado de latte art: um despejo de exemplo, roteirizado, que passa pelo mesmo simulador do treino.
 // Funções puras, sem React: a tela só escolhe o instante e desenha o que sai daqui.
-import { MAX_POUR_SEC, depositPart, newPour, pourStep, pullPath, scoreLatte, type PatternId, type Result, type Sample } from './latte';
+import { MAX_POUR_SEC, dwellsOf, milkPath, newPour, pourStep, pullOf, scoreLatte, type PatternId, type Point, type Pour, type Result, type Sample } from './latte';
 
 /** Quadros por segundo do roteiro (o mesmo ritmo do relógio do gesto). */
 export const DEMO_DT = 33;
@@ -15,24 +15,25 @@ const line = (step: DemoStepId, ms: number, x0: number, y0: number, x1: number, 
   ms,
   at: (u) => ({ x: x0 + (x1 - x0) * u, y: y0 + (y1 - y0) * u }),
 });
-const sway = (step: DemoStepId, ms: number, amp: number, cycles: number, y0: number, y1: number): Seg => ({
+/** O balanço começa largo e vai fechando: as folhas de baixo são as maiores. */
+const sway = (step: DemoStepId, ms: number, amp0: number, amp1: number, cycles: number, y0: number, y1: number): Seg => ({
   step,
   ms,
-  at: (u) => ({ x: amp * Math.sin(u * cycles * 2 * Math.PI), y: y0 + (y1 - y0) * u }),
+  at: (u) => ({ x: (amp0 + (amp1 - amp0) * u) * Math.sin(u * cycles * 2 * Math.PI), y: y0 + (y1 - y0) * u }),
 });
 
 /** Roteiro de cada desenho. y cresce para baixo (para perto de quem segura a xícara). */
 const SCRIPTS: Record<PatternId, Seg[]> = {
-  heart: [hold('start', 500, 0, -0.25), hold('grow', 1300, 0, -0.25), line('pull', 450, 0, -0.25, 0, 0.85)],
+  heart: [hold('start', 600, 0, -0.3), hold('grow', 1700, 0, -0.3), line('pull', 500, 0, -0.3, 0, 0.85)],
   tulip: [
-    hold('pool1', 900, 0, 0.35),
-    line('pool2', 150, 0, 0.35, 0, 0),
-    hold('pool2', 700, 0, 0),
-    line('pool3', 150, 0, 0, 0, -0.3),
-    hold('pool3', 600, 0, -0.3),
-    line('pull', 450, 0, -0.3, 0, 0.85),
+    hold('pool1', 1100, 0, 0.12),
+    line('pool2', 150, 0, 0.12, 0, -0.2),
+    hold('pool2', 900, 0, -0.2),
+    line('pool3', 150, 0, -0.2, 0, -0.52),
+    hold('pool3', 700, 0, -0.52),
+    line('pull', 500, 0, -0.52, 0, 0.85),
   ],
-  rosetta: [hold('base', 500, 0, 0.55), sway('wiggle', 2600, 0.28, 7, 0.55, -0.35), line('pull', 450, 0, -0.35, 0, 0.85)],
+  rosetta: [hold('base', 300, 0, 0.25), sway('wiggle', 3000, 0.32, 0.15, 5, 0.25, -0.55), hold('wiggle', 250, 0, -0.55), line('pull', 500, 0, -0.55, 0, 0.85)],
 };
 
 export type DemoStep = { id: DemoStepId; /** início do passo, em ms */ at: number };
@@ -43,14 +44,10 @@ export type Demo = {
   /** passo de cada amostra (índice em `steps`) */
   stepOf: number[];
   steps: DemoStep[];
-  /** caminho SVG do leite inteiro; `milkLen[i]` diz até onde ele vai depois da amostra i */
-  milk: string;
-  milkLen: number[];
-  /** leite que sobra na jarra depois de cada amostra (0 a 1) */
-  left: number[];
-  /** o corte da puxada e a nota, que aparecem no fim */
-  cut: string;
-  result: Result;
+  /** o leite no copo depois da amostra i (caminho SVG em milésimos) e o que sobra na jarra (0 a 1) */
+  at: (i: number) => { milk: string; left: number };
+  /** nota do exemplo */
+  result: () => Result;
   /** duração total, em ms */
   total: number;
 };
@@ -72,25 +69,26 @@ export function buildDemo(pattern: PatternId): Demo {
     }
     t += n * DEMO_DT;
   }
-  const pour = newPour();
-  let milk = '';
-  const milkLen: number[] = [];
-  const left: number[] = [];
-  for (const s of samples) {
-    for (const d of pourStep(pour, s)) milk += depositPart(d);
-    milkLen.push(milk.length);
-    left.push(Math.max(0, 1 - pour.poured / MAX_POUR_SEC));
-  }
+  // O leite é calculado conforme o vídeo avança e fica guardado, para abrir a tela sem espera e poder voltar.
+  const pour: Pour = newPour();
+  const frames: { milk: string; left: number }[] = [];
+  const at = (i: number) => {
+    while (frames.length <= i) {
+      pourStep(pour, samples[frames.length]);
+      frames.push({ milk: milkPath(pour), left: Math.max(0, 1 - pour.poured / MAX_POUR_SEC) });
+    }
+    return frames[i];
+  };
   return {
     pattern,
     samples,
     stepOf,
     steps,
-    milk,
-    milkLen,
-    left,
-    cut: pullPath(pour.samples),
-    result: scoreLatte(pattern, pour.samples, pour.deposits),
+    at,
+    result: () => {
+      at(samples.length - 1);
+      return scoreLatte(pattern, pour);
+    },
     total: t,
   };
 }
@@ -115,7 +113,6 @@ export type DemoFrame = {
   /** posição do bico da jarra, ou null quando o despejo acabou */
   spout: { x: number; y: number } | null;
   left: number;
-  cut: string;
   done: boolean;
 };
 
@@ -123,14 +120,47 @@ export type DemoFrame = {
 export function frameAt(demo: Demo, ms: number): DemoFrame {
   const i = sampleAt(demo, ms);
   const done = ms >= demo.total;
-  if (i < 0) return { step: 0, milk: '', spout: null, left: 1, cut: '', done: false };
+  if (i < 0) return { step: 0, milk: '', spout: null, left: 1, done: false };
   const s = demo.samples[i];
   return {
     step: demo.stepOf[i],
-    milk: demo.milk.slice(0, demo.milkLen[i]),
+    milk: demo.at(i).milk,
     spout: done ? null : { x: s.x, y: s.y },
-    left: demo.left[i],
-    cut: done ? demo.cut : '',
+    left: demo.at(i).left,
     done,
   };
+}
+
+/** Um gesto do guia: segurar num ponto, ou andar por uma linha. `steps` diz em quais passos ele é a vez. */
+export type GuideMark = { kind: 'hold'; at: Point; steps: DemoStepId[] } | { kind: 'sway' | 'pull'; path: Point[]; steps: DemoStepId[] };
+
+/** O guia mostra o gesto (onde segurar, por onde balançar, para onde puxar), nunca o contorno do desenho. */
+export function guideMarks(pattern: PatternId): GuideMark[] {
+  const marks: GuideMark[] = [];
+  for (const s of SCRIPTS[pattern]) {
+    const a = s.at(0), b = s.at(1), mid = s.at(0.13);
+    if (s.step === 'pull') marks.push({ kind: 'pull', path: [a, b], steps: ['pull'] });
+    else if (Math.abs(mid.x - a.x) > 0.05) marks.push({ kind: 'sway', path: Array.from({ length: 81 }, (_, i) => s.at(i / 80)), steps: ['base', 'wiggle'] });
+    else if (a.y === b.y && pattern !== 'rosetta') {
+      const same = marks.find((m) => m.kind === 'hold' && m.at.y === a.y);
+      if (same) same.steps.push(s.step);
+      else marks.push({ kind: 'hold', at: a, steps: [s.step] });
+    }
+  }
+  return marks;
+}
+
+/** Durante o treino, qual é o próximo gesto. A tela mostra a mesma legenda do tutorial e acende essa parte do guia. */
+export function cueOf(pattern: PatternId, { samples, poured }: Pour): DemoStepId {
+  const pull = pullOf(samples);
+  if (pull && !pull.up) return 'pull';
+  if (pattern === 'heart') return poured < 0.6 ? 'start' : poured < 2.2 ? 'grow' : 'pull';
+  if (pattern === 'rosetta') {
+    // O ponto mais alto a que o dedo chegou: descer na puxada não volta a dica para o balanço.
+    const top = Math.min(...samples.map((s) => s.y));
+    return poured < 0.3 ? 'base' : top > -0.45 ? 'wiggle' : 'pull';
+  }
+  const pools = dwellsOf(samples);
+  const full = pools.filter((p) => p.ms >= 650).length;
+  return full === 0 ? 'pool1' : full === 1 ? 'pool2' : full === 2 ? 'pool3' : 'pull';
 }

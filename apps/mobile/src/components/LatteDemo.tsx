@@ -3,8 +3,9 @@ import { Pressable, View } from 'react-native';
 import { LatteCup } from '@/art/LatteCup';
 import { Bar, Button, Chip, Txt } from '@/components/ui';
 import { useI18n, type Key } from '@/i18n';
-import { DEMO_DT, buildDemo, frameAt } from '@/lib/latteDemo';
-import { GUIDE, type PatternId } from '@/lib/latte';
+import { LATTE_SHAPES } from '@/data/latteShapes';
+import { DEMO_DT, buildDemo, frameAt, guideMarks } from '@/lib/latteDemo';
+import type { PatternId } from '@/lib/latte';
 import { createLatteSounds } from '@/lib/sounds';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useApp } from '@/store/useApp';
@@ -17,6 +18,7 @@ export function LatteDemo({ pattern, guide, size, onPractice }: { pattern: Patte
   const { t } = useI18n();
   const { c, r } = useTheme();
   const [demo] = useState(() => buildDemo(pattern));
+  const [marks] = useState(() => guideMarks(pattern));
   const [ms, setMs] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [slow, setSlow] = useState(false);
@@ -38,7 +40,7 @@ export function LatteDemo({ pattern, guide, size, onPractice }: { pattern: Patte
 
   const f = frameAt(demo, ms);
   const current = demo.steps[f.step];
-  const caption = f.done ? t('latte.demo.done', { n: demo.result.score }) : t(`latte.demo.${pattern}.${current.id}` as Key);
+  const caption = f.done ? t('latte.demo.done') : t(`latte.demo.${pattern}.${current.id}` as Key);
   const toggle = () => {
     if (ms >= demo.total) setMs(0);
     setPlaying((p) => (ms >= demo.total ? true : !p));
@@ -51,7 +53,7 @@ export function LatteDemo({ pattern, guide, size, onPractice }: { pattern: Patte
   return (
     <View style={{ alignItems: 'center', gap: 12, alignSelf: 'stretch' }}>
       <View accessible accessibilityLabel={t('latte.demo.a11y')} style={{ width: size, height: size }}>
-        <LatteCup size={size} milk={f.milk} cut={f.cut} guide={guide ? GUIDE[pattern] : undefined} spout={f.spout} />
+        <LatteCup size={size} milk={f.milk} guide={guide && !f.done ? { shape: LATTE_SHAPES[pattern], marks, step: current.id } : undefined} spout={f.spout} />
       </View>
       <View style={{ alignSelf: 'stretch', gap: 8 }}>
         <Txt v="title" style={{ textAlign: 'center' }} accessibilityLiveRegion="polite">
