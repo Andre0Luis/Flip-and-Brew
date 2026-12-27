@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Pressable, View } from 'react-native';
+import { useIsFocused } from 'expo-router';
 import { LatteCup } from '@/art/LatteCup';
 import { Bar, Button, Chip, Txt } from '@/components/ui';
 import { useI18n, type Key } from '@/i18n';
@@ -23,6 +24,8 @@ export function LatteDemo({ pattern, guide, size, onPractice }: { pattern: Patte
   const soundOn = useApp((s) => s.settings.latteSound);
   const [sounds] = useState(createLatteSounds);
   const running = playing && ms < demo.total;
+  // A aba continua montada ao trocar de tela: sem isto o leite seguiria soando fora dela.
+  const audible = useIsFocused() && soundOn && running;
 
   useEffect(() => {
     if (!running) return;
@@ -32,9 +35,9 @@ export function LatteDemo({ pattern, guide, size, onPractice }: { pattern: Patte
   }, [running, slow, demo.total]);
   useEffect(() => sounds.dispose, [sounds]);
   useEffect(() => {
-    if (soundOn && running) sounds.pour();
+    if (audible) sounds.pour();
     else sounds.stop();
-  }, [sounds, soundOn, running]);
+  }, [sounds, audible]);
 
   const f = frameAt(demo, ms);
   const current = demo.steps[f.step];
